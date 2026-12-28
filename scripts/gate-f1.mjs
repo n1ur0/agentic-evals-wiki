@@ -85,6 +85,10 @@ if (conflictPages.join('|') !== expectedConflict.join('|')) {
   fail(`${conflictLine}, expected [${expectedConflict.join(', ') || 'none'}]`)
 }
 for (const rel of expectedConflict) {
+  if (!existsSync(path.join(dist, ...rel.split('/')))) {
+    fail(`${rel} missing`)
+    continue
+  }
   const html = readHtml(rel)
   const id = rel.split('/')[1]
   const fw = catalogueFrameworks.find((item) => item.id === id)

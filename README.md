@@ -9,3 +9,14 @@ The build reads `WIKI_CONTENT_DIR` (default `content`) and writes one directory 
 ## Content schema
 
 The dataset lives in `content/` (`frameworks.json`, `metrics.json`, `sources.json`, with fetched excerpts in `content/.sources/`). The full data model, including the optional `evidence_note` (framework) and `formula_note` (metric or source) fields, is documented in [`docs/content-schema.md`](docs/content-schema.md). The "sources disagree" aside is the framework's `conflicts` field, not a prose detector: each entry renders one aside (the note, then a link to each cited source), and a framework with no entries renders none.
+
+## Commit identity
+
+Each worker commits as its own profile. The repo-local `user.name` / `user.email` is the orchestrator's and is not for worker commits. Before committing, set a per-worker identity:
+
+```
+git config user.name <profile>
+git config user.email <profile>@local
+```
+
+Or pass it for one commit: `git -c user.name=<profile> -c user.email=<profile>@local commit`. Do not rewrite history to fix an old author; add a `Co-authored-by: <profile> <profile>@local` trailer on later commits instead.

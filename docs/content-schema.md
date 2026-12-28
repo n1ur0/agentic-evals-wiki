@@ -146,19 +146,14 @@ index `conflicts[i]` and the offending value):
   listed in the framework's `source_ids` (same semantics as
   `rule2b-evidence-subset`) and the referenced source's `tier` must be in
   `OFFICIAL_TIERS`.
-- `OFFICIAL_TIERS` = `official-docs`, `official-repo`, `official-blog` — the
-  tier set `disagreement()` in `src/render.mjs` (a437bfa) treats as official
-  (its predicate is `tier.startsWith("official-")`); the heuristic has no
-  explicit tier list, so the set is derived from the rule 1 tier enum and
-  mirrored as `OFFICIAL_TIERS` in `tools/validate.mjs`.
+- `OFFICIAL_TIERS` = `official-docs`, `official-repo`, `official-blog`.
+  At a437bfa, `disagreement()` in `src/render.mjs` treated a tier as official
+  when `tier.startsWith("official-")` and kept no explicit list, so this set
+  is derived from the rule 1 tier enum and mirrored as `OFFICIAL_TIERS` in
+  `tools/validate.mjs`. That heuristic is deleted; nothing renders from it.
 - `note`: non-empty string of at most 600 chars.
 
-Rendered as one 'Sources disagree' aside per entry in the framework's Capabilities section: the note, then one link per source id. Nothing fires from prose.
-
-Until the frontend card replaces it, `src/render.mjs` still renders the
-temporary licence-gated `disagreement()` heuristic (Phoenix shape:
-`evidence.license` quotes a non-OSI licence — Elastic License / ELv2 — and
-another official cited quote says "open-source").
+Rendered as one 'Sources disagree' aside per entry in the framework's Capabilities section: the note, then one link per source id. Nothing fires from prose. The aside comes only from `conflicts`.
 
 ## Records at a glance
 
