@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajectory match (tool sequence) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Trajectory match (tool sequence)</h1>
+<p>Also called trajectory:tool-sequence, trajectory match, tool sequence match.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Asserts on the recorded agent trajectory that tool calls occur in the expected order, checking the path taken rather than only the final answer.</p><blockquote>Ensure traced tool usage happened in the expected order</blockquote><details class="context"><summary>Context</summary><p>s expected skills trajectory :tool-used Ensure a traced agent trajectory used specific tools trajectory :tool-args-match Ensure traced tool calls used the expected arguments trajectory :tool-sequence Ensure traced tool usage happened in the expected order trajectory :step-count Count normalized trajectory steps by type or name pattern guardrails Grade the target's guardrail signal and fail on a reported missing check Trace span-name and trajectory com</p></details><p><a class="source-link" href="https://www.promptfoo.dev/docs/configuration/expected-outputs/">source: Assertions and metrics: trajectory:tool-sequence</a></p></section>
+
+<section><h2>What it measures</h2><p>Ordering and presence of steps in an agent&#39;s execution trace.</p></section>
+<section><h2>When to use</h2><ul><li>Regression tests on agent trajectories captured from tracing</li><li>Enforcing process constraints such as verify-before-write</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Brittle if the agent legitimately solves the task by another path</li><li>Requires trajectory capture or tracing instrumentation</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/bedrock-agentcore-evaluations/index.html">Amazon Bedrock AgentCore Evaluations</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

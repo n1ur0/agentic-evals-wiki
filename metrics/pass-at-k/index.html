@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pass@k | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
+<h1>pass@k</h1>
+<p>Also called pass@k, pass at k, pass_at_k.</p>
+<p><a href="../category/outcome/index.html">Outcome</a></p>
+<section class="claim"><h2>Definition</h2><p>Unbiased estimate of the probability that at least one of k independent samples for a task passes its unit tests, averaged across the task set (Chen et al., 2021).</p><blockquote>a problem is considered solved if any sample passes the unit tests, and the total fraction of problems solved is reported.</blockquote><details class="context"><summary>Context</summary><p>ion of new code is usually dependent on creating and passing unit tests. Kulal et al. (2019) evaluate functional correctness using the pass@kk metric, where kk code samples are generated per problem, a problem is considered solved if any sample passes the unit tests, and the total fraction of problems solved is reported. However, computing pass@kk in this way can have high variance. Instead, to evaluate pass@kk, we generate n≥kn\geq k samples per task (in this paper, we use n=200n=200 and k≤100k\leq 100), count the n</p></details><p><a class="source-link" href="https://arxiv.org/html/2107.03374v2">source: Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2, HTML)</a></p></section>
+<section class="claim"><h2>Formula</h2><p class="formula">pass@k = E_problems[ 1 − C(n − c, k) / C(n, k) ], where n ≥ k samples are drawn per task and c of them pass</p><blockquote>Calculates 1 - comb(n - c, k) / comb(n, k).</blockquote><details class="context"><summary>Context</summary><p>ndarray], num_correct: Union[List[int], np.ndarray], k: int ) -&gt; np.ndarray: """ Estimates pass@k of each problem and returns them in an array. """ def estimator(n: int, c: int, k: int) -&gt; float: """ Calculates 1 - comb(n - c, k) / comb(n, k). """ if n - c &lt; k: return 1.0 return 1.0 - np.prod(1.0 - k / np.arange(n - c + 1, n + 1)) if isinstance(num_samples, int): num_samples_it = itertools.repeat(num_samples, len(num_correct)) else: assert</p></details><p><a class="source-link" href="https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py">source: human_eval/evaluation.py — estimator docstring</a></p><p class="note"><strong>Formula note:</strong> Chen et al. (arXiv:2107.03374v2, section 2.1 Functional Correctness) give the unbiased estimator as display eq. (1) on p. 3: pass@k := E_Problems[ 1 - C(n-c, k)/C(n, k) ], followed by Figure 3&#39;s numerically stable numpy code. Eq. (1) is not quoted linearly: arXiv HTML (LaTeXML) duplicates every math token (n≥kn, k≤100k), and pdftotext drops the ≥/≤ glyphs and flattens the equation to &#39;pass@k := E 1 - kn&#39;. The estimator is quoted from OpenAI&#39;s human-eval code instead.</p></section>
+<section><h2>What it measures</h2><p>Whether a model can produce at least one functionally correct solution when given k attempts.</p></section>
+<section><h2>When to use</h2><ul><li>Code-generation and other sampling-based benchmarks where any correct attempt counts</li><li>Comparing models at a fixed k and sampling budget</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Grows mechanically with k — never compare pass@k across different k values</li><li>The naive 1 − (1 − p)^k plug-in estimate is biased; the paper uses an unbiased estimator with n ≥ k samples</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/lighteval/index.html">Lighteval</a></li><li><a href="../../frameworks/tau-bench/index.html">τ-bench</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

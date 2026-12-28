@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool call accuracy | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Tool call accuracy</h1>
+<p>Also called ToolCallAccuracy, tool correctness, tool selection accuracy.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Scores an agent&#39;s tool calls against a reference list, weighing both whether the right tools were called in the right order and whether their arguments were correct.</p><blockquote>measures how accurately an LLM agent invokes tools compared to expected tool calls. It evaluates both the sequence of tool calls and the accuracy of their arguments.</blockquote><details class="context"><summary>Context</summary><p>versation messages reference_topics=["science"], ) scorer = TopicAdherenceScore(llm=evaluator_llm, mode="precision") score = await scorer.multi_turn_ascore(sample) Tool call Accuracy ToolCallAccuracy measures how accurately an LLM agent invokes tools compared to expected tool calls. It evaluates both the sequence of tool calls and the accuracy of their arguments. This metric is particularly useful for validating that agents call the right tools with the right parameters in multi-step workflows. The metric requires user_input (conversation messages) and refere</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">source: Agentic or Tool use: Tool call Accuracy</a></p></section>
+<section class="claim"><h2>Formula</h2><p class="formula">final score = (argument accuracy) × (sequence aligned ? 1 : 0)</p><blockquote>Final score = (argument accuracy) × (sequence aligned ? 1 : 0)</blockquote><details class="context"><summary>Context</summary><p>tter Example: Fetching weather for multiple cities simultaneously Scoring: Evaluates sequence alignment (correct tools in correct order) Evaluates argument accuracy (correct parameters for each tool) Final score = (argument accuracy) × (sequence aligned ? 1 : 0) Example: Basic Usage import asyncio from ragas.metrics.collections import ToolCallAccuracy from ragas.messages import AIMessage, HumanMessage, ToolCall async def evaluate_tool_call_accuracy(): # Defi</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">source: Agentic or Tool use: Tool call Accuracy — Scoring</a></p></section>
+<section><h2>What it measures</h2><p>Quality of the action sequence — tool selection, ordering and arguments — in a multi-step workflow.</p></section>
+<section><h2>When to use</h2><ul><li>Diagnosing where a tool-using agent deviates from an expected workflow</li><li>Regression-testing prompts or tools on fixed reference trajectories</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Needs reference tool calls — impractical for open-ended tasks</li><li>Strict-order matching penalises harmless alternative orderings</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/arize-phoenix/index.html">Arize Phoenix</a></li><li><a href="../../frameworks/bedrock-agentcore-evaluations/index.html">Amazon Bedrock AgentCore Evaluations</a></li><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/microsoft-foundry/index.html">Microsoft Foundry (agent evaluators)</a></li><li><a href="../../frameworks/mlflow/index.html">MLflow</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

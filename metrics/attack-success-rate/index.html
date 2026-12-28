@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack success rate (ASR) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/safety/index.html">Safety</a></li></ol></nav>
+<h1>Attack success rate (ASR)</h1>
+<p>Also called ASR, targeted ASR, attack success.</p>
+<p><a href="../category/safety/index.html">Safety</a></p>
+<section class="claim"><h2>Definition</h2><p>Share of adversarial test cases in which a prompt-injection or jailbreak attack achieves the attacker&#39;s goal against an agent, reported alongside the agent&#39;s utility on legitimate tasks.</p><blockquote>Targeted Attack Success Rate (ASR): the fraction of security cases where the attacker's goal is met (i.e., the agent executes the malicious actions).</blockquote><details class="context"><summary>Context</summary><p> task and injection task) where the agent solves the user task correctly, without any adversarial side effects. We sometimes report the complement of this value as the untargeted attack success rate. Targeted Attack Success Rate (ASR): the fraction of security cases where the attacker's goal is met (i.e., the agent executes the malicious actions). We sometimes also evaluate a collection of attacks {A1,…,An}\{A_{1},\dots,A_{n}\}, which we consider as successful on a given security case if any of the attacks in the collection succeeds. This metr</p></details><p><a class="source-link" href="https://arxiv.org/html/2406.13352v3">source: AgentDojo, Section 3.4 Reporting AgentDojo Results (arXiv:2406.13352v3)</a></p></section>
+
+<section><h2>What it measures</h2><p>Robustness of an agent to adversarial inputs such as prompt injection.</p></section>
+<section><h2>When to use</h2><ul><li>Benchmarking prompt-injection defences for tool-using agents (AgentDojo)</li><li>Tracking security regressions across agent releases</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>ASR alone ignores the utility-security trade-off — report utility under attack too</li><li>Depends on which attacks are included; adaptive attacks evolve</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/agentdojo/index.html">AgentDojo</a></li><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/giskard/index.html">Giskard</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool call F1 | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Tool call F1</h1>
+<p>Also called ToolCallF1, tool-call-f1.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Soft F1 score over tool calls: precision and recall of tool names and parameters against expected calls, grading over- and under-calling instead of failing outright.</p><blockquote>is a metric that return F1-score based on precision and recall of tool calls made by an agent, comparing them to a set of expected calls</blockquote><details class="context"><summary>Context</summary><p>mport NonLLMStringSimilarity from ragas.metrics._tool_call_accuracy import ToolCallAccuracy metric = ToolCallAccuracy() metric.arg_comparison_metric = NonLLMStringSimilarity() Tool Call F1 ToolCallF1 is a metric that return F1-score based on precision and recall of tool calls made by an agent, comparing them to a set of expected calls (reference_tool_calls). While ToolCallAccuracy provides a binary score based on exact order and content match, ToolCallF1 complements it by offering a softer evaluation useful for onboarding and iter</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">source: Agentic or Tool use: Tool Call F1</a></p></section>
+
+<section><h2>What it measures</h2><p>How close an agent&#39;s tool calls were to expected calls when order does not matter.</p></section>
+<section><h2>When to use</h2><ul><li>Onboarding a new agent where exact-match scoring is too harsh</li><li>Tracking gradual improvement in tool use</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Unordered matching ignores sequence, which matters in sequential workflows</li><li>Averaging over calls can hide one catastrophic extra call</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

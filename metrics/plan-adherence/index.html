@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan adherence | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Plan adherence</h1>
+<p>Also called PlanAdherenceMetric, plan adherence.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Agentic LLM-judged metric that checks whether an agent followed the plan it generated while executing the task.</p><blockquote>Plan Adherence: Assesses whether the agent followed its generated plan during execution.</blockquote><details class="context"><summary>Context</summary><p>ion works together: Task Completion: Assesses whether the agent successfully completed its task. Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps. Plan Adherence: Assesses whether the agent followed its generated plan during execution. Plan Quality: Assesses whether the generated plan was logical, complete, and efficient. Component-level action metrics evaluate individual LLM tool-calling decisions: Tool Correctness: Assesses wheth</p></details><p><a class="source-link" href="https://deepeval.com/docs/metrics-introduction">source: Introduction to LLM Evaluation Metrics: AI Agents (Plan Adherence)</a></p></section>
+
+<section><h2>What it measures</h2><p>Fidelity of execution to the agent&#39;s own plan.</p></section>
+<section><h2>When to use</h2><ul><li>Planning-then-acting agents where plan drift is a failure mode</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Rewards following a bad plan — pair it with plan quality assessment</li><li>Requires the plan to be present in the trace</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

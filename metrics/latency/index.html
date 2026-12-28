@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latency (p50/p95) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/efficiency/index.html">Efficiency</a></li></ol></nav>
+<h1>Latency (p50/p95)</h1>
+<p>Also called latency, response latency, p95 latency.</p>
+<p><a href="../category/efficiency/index.html">Efficiency</a></p>
+<section class="claim"><h2>Definition</h2><p>Time taken for a model or agent call to return, summarised as medians or tail percentiles across requests and tracked per trace or step to catch slow paths.</p><blockquote>The core of this is application tracing — structured logs of every request that capture the exact prompt sent, the model's response, token usage, latency, and any tools or retrieval steps in between.</blockquote><details class="context"><summary>Context</summary><p>you the tools to understand what's happening inside your application and why. It also gives your evaluations real production traces to run on, so you can continuously measure and improve your system. The core of this is application tracing - structured logs of every request that capture the exact prompt sent, the model's response, token usage, latency, and any tools or retrieval steps in between. Here's an example of a trace in the Langfuse UI: 🎥 Watch this walkthrough of Langfuse Observability and how to integrate it with your application. Getting Started Start by setting up your first trac</p></details><p><a class="source-link" href="https://langfuse.com/docs/observability/overview">source: AI Observability &amp; Application Tracing</a></p></section>
+
+<section><h2>What it measures</h2><p>Speed and tail responsiveness of an application or agent step.</p></section>
+<section><h2>When to use</h2><ul><li>Monitoring user-facing responsiveness</li><li>Budgeting multi-step agent runtime in CI</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Mean latency hides tail slowness — report percentiles</li><li>Agent latency includes tool and network time, not just the model</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/arize-phoenix/index.html">Arize Phoenix</a></li><li><a href="../../frameworks/langfuse/index.html">Langfuse</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li><li><a href="../../frameworks/weave/index.html">W&amp;B Weave</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

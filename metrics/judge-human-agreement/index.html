@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge-human agreement | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/judge-quality/index.html">Judge quality</a></li></ol></nav>
+<h1>Judge-human agreement</h1>
+<p>Also called human-vs-AI annotation agreement, judge alignment.</p>
+<p><a href="../category/judge-quality/index.html">Judge quality</a></p>
+<section class="claim"><h2>Definition</h2><p>Measured agreement between an LLM judge&#39;s labels and human labels on the same items — percentage agreement, Cohen&#39;s κ, Pearson correlation or F1 — used to validate the judge before trusting it.</p><blockquote>Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation</blockquote><details class="context"><summary>Context</summary><p>judges) to measure agreement and ensure reliability Out-of-the-Box Insights: Visualize distributions, track trends, and discover correlations without custom dashboard configuration Statistical Rigor: Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation For advanced analyses requiring custom metrics or complex comparisons, use the experiment SDK for deeper investigation. Getting Started Prerequisites Ensure you have score data in your Langfuse proje</p></details><p><a class="source-link" href="https://langfuse.com/docs/evaluation/scores/score-analytics">source: Score Analytics: Why use Score Analytics?</a></p></section>
+
+<section><h2>What it measures</h2><p>Whether an automated judge reproduces human labels.</p></section>
+<section><h2>When to use</h2><ul><li>Before shipping an LLM-as-judge scorer to evaluate models</li><li>When human annotations exist alongside judge scores</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>High agreement on easy items can mask failure on hard ones</li><li>Raw agreement depends on class balance; report κ or correlation alongside it</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/langfuse/index.html">Langfuse</a></li><li><a href="../../frameworks/mlflow/index.html">MLflow</a></li><li><a href="../../frameworks/openai-evals/index.html">OpenAI Evals</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

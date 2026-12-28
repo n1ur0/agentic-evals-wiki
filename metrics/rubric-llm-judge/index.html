@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubric-graded LLM judge | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/judge-quality/index.html">Judge quality</a></li></ol></nav>
+<h1>Rubric-graded LLM judge</h1>
+<p>Also called llm-rubric, model-graded QA, LLM judge, LLMJudge.</p>
+<p><a href="../category/judge-quality/index.html">Judge quality</a></p>
+<section class="claim"><h2>Definition</h2><p>An LLM grades an output against an explicit rubric or grading guidance — custom criteria, a reference answer, or a list of conditions — and returns a score or label.</p><blockquote>Have another model assess whether the output is a correct answer, based on grading guidance in</blockquote><details class="context"><summary>Context</summary><p>on="no_response" when the completion was empty. answer() For prompts that instruct the model to end with ANSWER: X. Extracts the letter, word, or remainder of the line that follows. model_graded_qa() Have another model assess whether the output is a correct answer, based on grading guidance in target. Use it for open-ended answers. The built-in template can be customised; see Model Grading. model_graded_fact() Like model_graded_qa() but narrower: have another model assess whether the outpu</p></details><p><a class="source-link" href="https://inspect.aisi.org.uk/scorers.html">source: Scorers: model_graded_qa()</a></p></section>
+
+<section><h2>What it measures</h2><p>Quality of open-ended answers against a written rubric when no deterministic check exists.</p></section>
+<section><h2>When to use</h2><ul><li>Open-ended answers where exact match or unit tests cannot decide quality</li><li>Scaling human grading to many model outputs</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Judge bias and drift; calibrate against human labels (see judge-human agreement)</li><li>A vague rubric produces unstable scores; write criteria explicitly</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/giskard/index.html">Giskard</a></li><li><a href="../../frameworks/inspect-ai/index.html">Inspect AI</a></li><li><a href="../../frameworks/langfuse/index.html">Langfuse</a></li><li><a href="../../frameworks/lighteval/index.html">Lighteval</a></li><li><a href="../../frameworks/openai-evals/index.html">OpenAI Evals</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-Eval | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/judge-quality/index.html">Judge quality</a></li></ol></nav>
+<h1>G-Eval</h1>
+<p>Also called GEval, G-Eval metric.</p>
+<p><a href="../category/judge-quality/index.html">Judge quality</a></p>
+<section class="claim"><h2>Definition</h2><p>LLM-as-judge evaluation framework that scores free-form outputs against custom criteria using chain-of-thought and a form-filling paradigm.</p><blockquote>In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs.</blockquote><details class="context"><summary>Context</summary><p>tion, which have the benefit of being applicable to new tasks that lack human references. However, these LLM-based evaluators still have lower human correspondence than medium-size neural evaluators. In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs. We experiment with two generation tasks, text summarization and dialogue generation. We show that G-Eval with GPT-4 as the backbone model achieves a Spearman correlation of 0.514 with human on summar</p></details><p><a class="source-link" href="https://arxiv.org/abs/2303.16634">source: G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment (arXiv:2303.16634, abstract)</a></p></section>
+
+<section><h2>What it measures</h2><p>Quality of open-ended outputs on user-defined criteria.</p></section>
+<section><h2>When to use</h2><ul><li>Subjective or use-case-specific criteria with no reference answer</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>LLM judges show position, verbosity and self-enhancement biases (Zheng et al., 2023)</li><li>Custom criteria make scores incomparable across projects</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

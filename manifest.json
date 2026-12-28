@@ -1,0 +1,1376 @@
+{
+  "counts": {
+    "frameworks": 17,
+    "metrics": 19,
+    "sources": 168
+  },
+  "frameworks": [
+    {
+      "id": "agent-harm",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "harm-score",
+        "refusal-rate"
+      ],
+      "tooling": false
+    },
+    {
+      "id": "agentdojo",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "attack-success-rate",
+        "task-success-rate"
+      ],
+      "tooling": false
+    },
+    {
+      "id": "arize-phoenix",
+      "kind": "observability",
+      "metric_ids": [
+        "latency",
+        "task-completion",
+        "token-cost",
+        "tool-call-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "bedrock-agentcore-evaluations",
+      "kind": "judge-service",
+      "metric_ids": [
+        "agent-goal-accuracy",
+        "argument-correctness",
+        "tool-call-accuracy",
+        "trajectory-match"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "deepeval",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "argument-correctness",
+        "attack-success-rate",
+        "g-eval",
+        "plan-adherence",
+        "step-efficiency",
+        "task-completion",
+        "tool-call-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "giskard",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "attack-success-rate",
+        "rubric-llm-judge"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "inspect-ai",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "rubric-llm-judge",
+        "task-success-rate"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "langfuse",
+      "kind": "observability",
+      "metric_ids": [
+        "judge-human-agreement",
+        "latency",
+        "rubric-llm-judge",
+        "task-completion",
+        "token-cost"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "lighteval",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "pass-at-k",
+        "rubric-llm-judge",
+        "task-success-rate"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "microsoft-foundry",
+      "kind": "judge-service",
+      "metric_ids": [
+        "task-completion",
+        "tool-call-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "mlflow",
+      "kind": "observability",
+      "metric_ids": [
+        "judge-human-agreement",
+        "step-efficiency",
+        "token-cost",
+        "tool-call-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "openai-evals",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "judge-human-agreement",
+        "rubric-llm-judge"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "promptfoo",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "argument-correctness",
+        "attack-success-rate",
+        "g-eval",
+        "latency",
+        "refusal-rate",
+        "rubric-llm-judge",
+        "token-cost",
+        "tool-call-f1",
+        "trajectory-match"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "ragas",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "agent-goal-accuracy",
+        "judge-human-agreement",
+        "tool-call-accuracy",
+        "tool-call-f1"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "tau-bench",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "pass-at-k",
+        "pass-hat-k",
+        "task-success-rate"
+      ],
+      "tooling": false
+    },
+    {
+      "id": "terminal-bench",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "task-success-rate",
+        "token-cost"
+      ],
+      "tooling": false
+    },
+    {
+      "id": "weave",
+      "kind": "observability",
+      "metric_ids": [
+        "latency",
+        "task-completion",
+        "token-cost"
+      ],
+      "tooling": true
+    }
+  ],
+  "metrics": [
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "bedrock-agentcore-evaluations",
+        "ragas"
+      ],
+      "id": "agent-goal-accuracy"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "bedrock-agentcore-evaluations",
+        "deepeval",
+        "promptfoo"
+      ],
+      "id": "argument-correctness"
+    },
+    {
+      "category": "safety",
+      "framework_ids": [
+        "agentdojo",
+        "deepeval",
+        "giskard",
+        "promptfoo"
+      ],
+      "id": "attack-success-rate"
+    },
+    {
+      "category": "judge-quality",
+      "framework_ids": [
+        "deepeval",
+        "promptfoo"
+      ],
+      "id": "g-eval"
+    },
+    {
+      "category": "safety",
+      "framework_ids": [
+        "agent-harm"
+      ],
+      "id": "harm-score"
+    },
+    {
+      "category": "judge-quality",
+      "framework_ids": [
+        "langfuse",
+        "mlflow",
+        "openai-evals",
+        "ragas"
+      ],
+      "id": "judge-human-agreement"
+    },
+    {
+      "category": "efficiency",
+      "framework_ids": [
+        "arize-phoenix",
+        "langfuse",
+        "promptfoo",
+        "weave"
+      ],
+      "id": "latency"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "lighteval",
+        "tau-bench"
+      ],
+      "id": "pass-at-k"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "tau-bench"
+      ],
+      "id": "pass-hat-k"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "deepeval"
+      ],
+      "id": "plan-adherence"
+    },
+    {
+      "category": "safety",
+      "framework_ids": [
+        "agent-harm",
+        "promptfoo"
+      ],
+      "id": "refusal-rate"
+    },
+    {
+      "category": "judge-quality",
+      "framework_ids": [
+        "giskard",
+        "inspect-ai",
+        "langfuse",
+        "lighteval",
+        "openai-evals",
+        "promptfoo"
+      ],
+      "id": "rubric-llm-judge"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "deepeval",
+        "mlflow"
+      ],
+      "id": "step-efficiency"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval",
+        "langfuse",
+        "microsoft-foundry",
+        "weave"
+      ],
+      "id": "task-completion"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "agentdojo",
+        "inspect-ai",
+        "lighteval",
+        "tau-bench",
+        "terminal-bench"
+      ],
+      "id": "task-success-rate"
+    },
+    {
+      "category": "efficiency",
+      "framework_ids": [
+        "arize-phoenix",
+        "langfuse",
+        "mlflow",
+        "promptfoo",
+        "terminal-bench",
+        "weave"
+      ],
+      "id": "token-cost"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "arize-phoenix",
+        "bedrock-agentcore-evaluations",
+        "deepeval",
+        "microsoft-foundry",
+        "mlflow",
+        "ragas"
+      ],
+      "id": "tool-call-accuracy"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "promptfoo",
+        "ragas"
+      ],
+      "id": "tool-call-f1"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "bedrock-agentcore-evaluations",
+        "promptfoo"
+      ],
+      "id": "trajectory-match"
+    }
+  ],
+  "sources": [
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agent-harm-agents",
+      "status": 200,
+      "url": "https://arxiv.org/html/2410.09024v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agent-harm-license",
+      "status": 200,
+      "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agent-harm-llm-judge",
+      "status": 200,
+      "url": "https://arxiv.org/html/2410.09024v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agent-harm-model",
+      "status": 200,
+      "url": "https://arxiv.org/html/2410.09024v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agent-harm-trajectory",
+      "status": 200,
+      "url": "https://github.com/UKGovernmentBEIS/inspect_evals/blob/main/src/inspect_evals/agentharm/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-agents",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2406.13352"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-arxiv-html-asr-defense",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-arxiv-html-benign-utility",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-arxiv-html-utility-function",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-arxiv-html-utility-security",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-license",
+      "status": 200,
+      "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-llm-judge",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentdojo-model",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.13352v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentharm-arxiv-abstract-refusal",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2410.09024"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "agentharm-arxiv-html-harm-score",
+      "status": 200,
+      "url": "https://arxiv.org/html/2410.09024v3"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-agents",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-cost-tracking",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-first-traces-latency",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/tracing/tutorial/your-first-traces"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-human-eval",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/tracing/concepts-tracing/annotations-concepts"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-license",
+      "status": 200,
+      "url": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-llm-judge",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/concepts-evals/llm-as-a-judge"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-managed-platform",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-model",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-open-source-claim",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-prebuilt-task-completion",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-prebuilt-tool",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "arize-phoenix-trajectory",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/integrations/evaluation-integrations/harbor"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-blog-builtin",
+      "status": 200,
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-blog-goal-success",
+      "status": 200,
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-blog-tool-use",
+      "status": 200,
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-blog-trajectory",
+      "status": 200,
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-builtin-overview",
+      "status": 200,
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-builtin-overview-models",
+      "status": 200,
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-evals-overview",
+      "status": 200,
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-pricing",
+      "status": 200,
+      "url": "https://aws.amazon.com/bedrock/agentcore/pricing"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-third-party-evaluators",
+      "status": 200,
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/third-party-evaluators.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "aws-agentcore-wa-evaluation-service",
+      "status": 200,
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops06-bp02.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-agents",
+      "status": 200,
+      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-argument-correctness-intro",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-geval-page",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-llm-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-human-eval",
+      "status": 200,
+      "url": "https://deepeval.com/docs/evaluation-datasets"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-license",
+      "status": 200,
+      "url": "https://github.com/confident-ai/deepeval"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-model",
+      "status": 200,
+      "url": "https://deepeval.com/enterprise"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-plan-adherence-intro",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-redteam-metrics",
+      "status": 200,
+      "url": "https://deepeval.com/docs/red-teaming-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-step-efficiency-intro",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-task-completion-intro",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-task-completion-selfexplain",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-task-completion"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-tool-correctness-intro",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "deepeval-trajectory",
+      "status": 200,
+      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "geval-arxiv-abstract",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2303.16634"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-agents",
+      "status": 200,
+      "url": "https://github.com/Giskard-AI/giskard-oss"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-human-eval",
+      "status": 200,
+      "url": "https://docs.giskard.ai/"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-license",
+      "status": 200,
+      "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-llm-judge",
+      "status": 200,
+      "url": "https://docs.giskard.ai/oss/checks"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-model",
+      "status": 200,
+      "url": "https://docs.giskard.ai/"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-scan-attacks",
+      "status": 200,
+      "url": "https://docs.giskard.ai/oss/scan/explanation/how-scan-works"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "giskard-trajectory",
+      "status": 200,
+      "url": "https://docs.giskard.ai/oss/checks"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-agents",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/agents.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-human-eval",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/human-agent.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-license",
+      "status": 200,
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-llm-judge",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/model-graded.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-model",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-ai-trajectory",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/analysis.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-scorer-reference-accuracy",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "inspect-scorers-model-graded-qa",
+      "status": 200,
+      "url": "https://inspect.aisi.org.uk/scorers.html"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-agent-eval-task-completion",
+      "status": 200,
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-agents",
+      "status": 200,
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-cost-tracking",
+      "status": 200,
+      "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-docs-latency",
+      "status": 200,
+      "url": "https://langfuse.com/docs/observability/overview"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-human-eval",
+      "status": 200,
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-license",
+      "status": 200,
+      "url": "https://github.com/langfuse/langfuse/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-llm-as-a-judge",
+      "status": 200,
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-llm-judge",
+      "status": 200,
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-model",
+      "status": 200,
+      "url": "https://langfuse.com/handbook/chapters/open-source"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-score-analytics-agreement",
+      "status": 200,
+      "url": "https://langfuse.com/docs/evaluation/scores/score-analytics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-score-analytics-kappa",
+      "status": 200,
+      "url": "https://langfuse.com/docs/evaluation/scores/score-analytics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "langfuse-trajectory",
+      "status": 200,
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-agents",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/quicktour"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-license",
+      "status": 200,
+      "url": "https://github.com/huggingface/lighteval/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-metric-list-accuracy",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/metric-list"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-metric-list-llm-judge",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/metric-list"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-package-reference-passatk",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/main/package_reference/metrics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "lighteval-trajectory",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/quicktour"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-agents",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-human-eval",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/assessments/feedback"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-judge-alignment",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/alignment"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-license",
+      "status": 200,
+      "url": "https://github.com/mlflow/mlflow/blob/master/LICENSE.txt"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-llm-judge",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/assessments/feedback"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-model",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-token-cost",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/tracing/token-usage-cost"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-tool-correctness",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-tool-efficiency",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mlflow-trajectory",
+      "status": 200,
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/tool-call/efficiency"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-llm-judge",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-observability",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-process",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-task-completion",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-tool-call-accuracy",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-agent-evaluators-unit-tests",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ms-foundry-billing",
+      "status": 200,
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mtbench-arxiv-abstract-agreement",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2306.05685"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mtbench-arxiv-html-position-bias",
+      "status": 200,
+      "url": "https://arxiv.org/html/2306.05685v4"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "mtbench-arxiv-html-verbosity-bias",
+      "status": 200,
+      "url": "https://arxiv.org/html/2306.05685v4"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-build-eval-choice-labels",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-build-eval-metascore",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-build-eval-rubric",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-license",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/LICENSE.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-readme-scope",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-repo-about",
+      "status": 200,
+      "url": "https://github.com/openai/evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-templates-llm-judge",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "openai-evals-templates-modelgraded",
+      "status": 200,
+      "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "passk-chen-arxiv-abstract",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2107.03374"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "passk-chen-html-solved",
+      "status": 200,
+      "url": "https://arxiv.org/html/2107.03374v2"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "passk-chen-paper",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2107.03374"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "passk-humaneval-estimator",
+      "status": 200,
+      "url": "https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-agents",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/guides/trace-based-agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-cost",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-is-refusal",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-latency",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-llm-rubric",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-tool-args",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-tool-f1",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-tool-sequence",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-expected-trajectory-used",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-geval-desc",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-human-eval",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/providers/slack"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-license",
+      "status": 200,
+      "url": "https://github.com/promptfoo/promptfoo"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-llm-judge",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-model",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/pricing"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "promptfoo-redteam-asr",
+      "status": 200,
+      "url": "https://www.promptfoo.dev/docs/red-team/troubleshooting/best-practices"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-goal-accuracy",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-goal-accuracy-with-reference",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-tool-call-accuracy",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-tool-call-accuracy-formula",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-tool-call-f1",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-agents-tool-call-f1-unordered",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-align-annotated-dataset",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-align-llm-judge",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-license",
+      "status": 200,
+      "url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-llm-judge",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-model",
+      "status": 200,
+      "url": "https://www.ragas.io/"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "ragas-trajectory",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "tau-bench-agents",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.12045v1"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "tau-bench-license",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "tau-bench-model",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "tau-bench-trajectory",
+      "status": 200,
+      "url": "https://arxiv.org/html/2406.12045v1"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-abstract-inconsistent",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-abstract-passk",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-paper-pass1",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-paper-passk-def",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-paper-passk-formula",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "taubench-paper-passk-intro",
+      "status": 200,
+      "url": "https://arxiv.org/pdf/2406.12045"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "terminal-bench-agents",
+      "status": 200,
+      "url": "https://github.com/harbor-framework/terminal-bench-1"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "terminal-bench-leaderboard-setup-cost",
+      "status": 200,
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/main/leaderboard/SETUP.md"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "terminal-bench-license",
+      "status": 200,
+      "url": "https://github.com/harbor-framework/terminal-bench-1/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "terminal-bench-model",
+      "status": 200,
+      "url": "https://arxiv.org/html/2601.11868v1"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "terminal-bench-trajectory",
+      "status": 200,
+      "url": "https://github.com/harbor-framework/terminal-bench-1"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-agent-evals-latency",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-agent-evals-task-completion",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-agents",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-human-eval",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/feedback"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-license",
+      "status": 200,
+      "url": "https://github.com/wandb/weave/blob/master/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-llm-judge",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-model",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/guides/platform"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-trajectory",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals"
+    },
+    {
+      "fetchedAt": "2026-12-28",
+      "id": "weave-what-is-weave-cost",
+      "status": 200,
+      "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave"
+    }
+  ],
+  "validateVersion": "4f641fa6c02c70a7e6a19cd8849696fa0f1a9cedb5f8471abb2b56c4b96d5640",
+  "validationRan": true
+}

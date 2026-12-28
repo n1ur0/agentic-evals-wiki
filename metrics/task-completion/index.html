@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task completion | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
+<h1>Task completion</h1>
+<p>Also called TaskCompletionMetric, task completion score.</p>
+<p><a href="../category/outcome/index.html">Outcome</a></p>
+<section class="claim"><h2>Definition</h2><p>LLM-as-judge metric that reads an AI agent&#39;s full trace and judges how effectively the agent accomplished its task, returning a 0-1 score plus a reason.</p><blockquote>Task Completion: Assesses whether the agent successfully completed its task.</blockquote><details class="context"><summary>Context</summary><p>ocumentation pages. Default Metrics deepeval includes six metrics for evaluating AI agents. Choose them based on the scope you need: Trajectory metrics evaluate how the full execution works together: Task Completion: Assesses whether the agent successfully completed its task. Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps. Plan Adherence: Assesses whether the agent followed its generated plan during execution. Plan Qu</p></details><p><a class="source-link" href="https://deepeval.com/docs/metrics-introduction">source: Introduction to LLM Evaluation Metrics: AI Agents (Task Completion)</a></p></section>
+
+<section><h2>What it measures</h2><p>Whether an agent achieved the task goal, judged from its execution trace, with or without a strict reference.</p></section>
+<section><h2>When to use</h2><ul><li>Agents traced with instrumentation where no gold answer or database-state check exists</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Judge-based: sensitive to judge model choice and prompt</li><li>Requires tracing to be set up; without a trace there is nothing to judge</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/arize-phoenix/index.html">Arize Phoenix</a></li><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/langfuse/index.html">Langfuse</a></li><li><a href="../../frameworks/microsoft-foundry/index.html">Microsoft Foundry (agent evaluators)</a></li><li><a href="../../frameworks/weave/index.html">W&amp;B Weave</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

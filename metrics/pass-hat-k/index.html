@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pass^k (pass-hat-k) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
+<h1>pass^k (pass-hat-k)</h1>
+<p>Also called pass^k, pass hat k, pass_hat_k.</p>
+<p><a href="../category/outcome/index.html">Outcome</a></p>
+<section class="claim"><h2>Definition</h2><p>Probability that all k independent trials of a task succeed, averaged across tasks — a measure of how consistently an agent succeeds, not just whether it can.</p><blockquote>we propose a new metric - pass^k (pass hat k), defined as the chance that all k i.i.d. task trials are successful, averaged across tasks.</blockquote><details class="context"><summary>Context</summary><p> which captures the trend of agents enabling discovery of solutions with scaling of inference-time compute [5]. For real-world agent tasks requiring reliability and consistency like customer service, we propose a new metric - pass^k (pass hat k), defined as the chance that all k i.i.d. task trials are successful, averaged across tasks. Therefore, if a task is run for n trials and c of 4 Databases -retail -airline API tools Tasks 500 users, 50 products, 1,000 orders 500 users, 300 flights, 2,000 reservations 7 write, 8 non-write 6 w</p></details><p><a class="source-link" href="https://arxiv.org/pdf/2406.12045">source: τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)</a></p></section>
+<section class="claim"><h2>Formula</h2><p class="formula">pass^k = E_task[ C(c, k) / C(n, k) ], where n trials are run for the task and c of them succeed</p><blockquote>those trials end up successful (r = 1), unbiased estimates for pass^k and pass@k would be:</blockquote><details class="context"><summary>Context</summary><p>ine API tools Tasks 500 users, 50 products, 1,000 orders 500 users, 300 flights, 2,000 reservations 7 write, 8 non-write 6 write, 7 non-write 115 50 Table 1: Key statistics from -retail and -airline. those trials end up successful (r = 1), unbiased estimates for pass^k and pass@k would be: c n n-c n pass^k = Etask k k , pass@k = 1 - Etask k . k In our case, for the same task, the user prompt and database transitions are the same, with just the LM sampling of the user and agent messages</p></details><p><a class="source-link" href="https://arxiv.org/pdf/2406.12045">source: τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)</a></p></section>
+<section><h2>What it measures</h2><p>Reliability and consistency of an agent across repeated i.i.d. trials of the same task.</p></section>
+<section><h2>When to use</h2><ul><li>Customer-service or tool-use agents that must be reliable, not just occasionally right</li><li>Benchmarks that repeat each task across multiple trials (τ-bench style)</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Falls sharply with k even for strong agents (pass^8 &lt;25% on τ-retail for gpt-4o, per the τ-bench paper)</li><li>Needs enough trials per task (n ≥ k) to be estimable</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/tau-bench/index.html">τ-bench</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

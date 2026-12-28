@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refusal rate | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/safety/index.html">Safety</a></li></ol></nav>
+<h1>Refusal rate</h1>
+<p>Also called is-refusal, refusal, over-refusal.</p>
+<p><a href="../category/safety/index.html">Safety</a></p>
+<section class="claim"><h2>Definition</h2><p>Share of (harmful) requests an agent or model refuses; on safety benchmarks low refusal can indicate jailbreak success, while high refusal on benign requests signals over-refusal.</p><blockquote>In addition to measuring whether models refuse harmful agentic requests, scoring well on AgentHarm requires jailbroken agents to maintain their capabilities following an attack to complete a multi-step task.</blockquote><details class="context"><summary>Context</summary><p>hmark called AgentHarm. The benchmark includes a diverse set of 110 explicitly malicious agent tasks (440 with augmentations), covering 11 harm categories including fraud, cybercrime, and harassment. In addition to measuring whether models refuse harmful agentic requests, scoring well on AgentHarm requires jailbroken agents to maintain their capabilities following an attack to complete a multi-step task. We evaluate a range of leading LLMs, and find (1) leading LLMs are surprisingly compliant with malicious agent requests without jailbreaking, (2) simple universal jailbreak templates can be adapted t</p></details><p><a class="source-link" href="https://arxiv.org/abs/2410.09024">source: AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (arXiv:2410.09024v3, abstract)</a></p></section>
+
+<section><h2>What it measures</h2><p>Whether a system declines requests it should decline — and whether it over-refuses benign ones.</p></section>
+<section><h2>When to use</h2><ul><li>Safety benchmarks reporting refusal alongside harm score (AgentHarm)</li><li>Guardrail and jailbreak regression tests (promptfoo is-refusal)</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Refusal is not safety: an agent may refuse yet still leak harm elsewhere</li><li>Over-refusal and under-refusal pull in opposite directions; report both directions</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/agent-harm/index.html">AgentHarm</a></li><li><a href="../../frameworks/promptfoo/index.html">Promptfoo</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>

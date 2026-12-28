@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent goal accuracy | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
+<h1>Agent goal accuracy</h1>
+<p>Also called AgentGoalAccuracy, agent goal accuracy.</p>
+<p><a href="../category/outcome/index.html">Outcome</a></p>
+<section class="claim"><h2>Definition</h2><p>Binary LLM-judged metric (1 or 0) that checks whether the agent achieved the user&#39;s goal, comparing the workflow&#39;s end state with a reference outcome or inferring it from the conversation.</p><blockquote>Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal.</blockquote><details class="context"><summary>Context</summary><p>on": "Paris"})], ), ], reference_tool_calls=[ ToolCall(name="weather_check", args={"location": "Paris"}), ], ) scorer = ToolCallF1() score = await scorer.multi_turn_ascore(sample) Agent Goal Accuracy Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal. With Reference AgentGoalAccuracyWithReference evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome. The reference represents</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">source: Agentic or Tool use: Agent Goal Accuracy</a></p></section>
+<section class="claim"><h2>Formula</h2><p class="formula">score ∈ {0, 1}</p><blockquote>Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal.</blockquote><details class="context"><summary>Context</summary><p>on": "Paris"})], ), ], reference_tool_calls=[ ToolCall(name="weather_check", args={"location": "Paris"}), ], ) scorer = ToolCallF1() score = await scorer.multi_turn_ascore(sample) Agent Goal Accuracy Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal. With Reference AgentGoalAccuracyWithReference evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome. The reference represents</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/">source: Agentic or Tool use: Agent Goal Accuracy</a></p></section>
+<section><h2>What it measures</h2><p>Goal achievement at the end of a multi-turn, tool-using conversation.</p></section>
+<section><h2>When to use</h2><ul><li>Multi-turn agents with a clear goal but a flexible path (Ragas agentic metrics)</li><li>When a reference outcome exists or the goal can be inferred from the conversation</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>The binary output hides partial progress</li><li>LLM-judge based, so judge alignment matters</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/bedrock-agentcore-evaluations/index.html">Amazon Bedrock AgentCore Evaluations</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-28</p></footer>
+</body>
+</html>
