@@ -10,8 +10,8 @@ import http from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stripHtml } from "./normalise.mjs";
-import { hiddenSuspectLine, htmlMatchTexts, matchQuote, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
+import { normaliseQuote, pdfToText, stripHtml } from "./normalise.mjs";
+import { hiddenOnlyLine, htmlMatchTexts, matchQuote, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FETCH_SOURCES = join(HERE, "fetch-sources.mjs");
@@ -96,12 +96,11 @@ function hashTree(dir) {
   return h.digest("hex");
 }
 
-function makePdf(text) {
-  const stream = `BT /F1 12 Tf 20 100 Td (${text}) Tj ET`;
+function buildPdf(stream, mediaBox) {
   const objs = [
     "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
     "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 2000 144] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [${mediaBox}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n`,
     `4 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`,
     "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
   ];
@@ -116,6 +115,39 @@ function makePdf(text) {
   for (const off of offs) out += `${String(off).padStart(10, "0")} 00000 n \n`;
   out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
   return Buffer.from(out, "latin1");
+}
+
+function makePdf(text) {
+  return buildPdf(`BT /F1 12 Tf 20 100 Td (${text}) Tj ET`, "0 0 2000 144");
+}
+
+// Two-column page: a left-column paragraph wrapping mid-sentence beside a
+// right-column code listing.  pdftotext -layout puts a right-column line on
+// every left-column line, so the sentence is contiguous only in pdftotext
+// plain (non-layout) reading-order output — the Chen et al. arXiv:2107.03374
+// shape (the paper's pass@k body sentence sits beside the code listing).
+const TWO_COLUMN_QUOTE =
+  "we generate n >= k samples per task and count the number of correct samples which pass unit tests, and calculate the unbiased estimator.";
+
+function makeTwoColumnPdf() {
+  const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  const left = [
+    "Instead, to evaluate pass at k,",
+    "we generate n >= k samples per task",
+    "and count the number of correct",
+    "samples which pass unit tests, and",
+    "calculate the unbiased estimator.",
+  ];
+  const right = [
+    "def estimate(n: int, c: int, k: int):",
+    "    return 1.0 - comb(n - c, k)",
+    "    / comb(n, k)",
+    "print(estimate(200, 10, 1))",
+  ];
+  let ops = "";
+  for (const [i, line] of left.entries()) ops += `BT /F1 9 Tf 50 ${700 - i * 12} Td (${esc(line)}) Tj ET\n`;
+  for (const [i, line] of right.entries()) ops += `BT /F1 9 Tf 340 ${700 - i * 12} Td (${esc(line)}) Tj ET\n`;
+  return buildPdf(ops, "0 0 612 792");
 }
 
 const html = (body) => `<!doctype html><html><head><title>t</title></head><body>${body}</body></html>`;
@@ -302,7 +334,41 @@ test("fetch-sources: PDF is recognised by %PDF- magic bytes even at a .txt URL",
         assert.equal(r.status, 0, r.stdout + r.stderr);
         const ex = excerptOf(dir, "s1");
         assert.equal(ex.rendering, "pdf");
+        assert.equal(ex.variant, "layout");
         assert.ok(ex.excerpt.includes("PDF quote sentence survives."));
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+test("fetch-sources: two-column PDF — a sentence contiguous only in pdftotext plain matches with excerpt variant plain", async () => {
+  const pdf = makeTwoColumnPdf();
+  const layout = pdfToText(pdf, { layout: true });
+  const plain = pdfToText(pdf, { layout: false });
+  assert.ok(layout && plain, "pdftotext binary must be on PATH for the PDF tests");
+  assert.ok(normaliseQuote(plain).includes(normaliseQuote(TWO_COLUMN_QUOTE)), "fixture premise: plain carries the sentence");
+  assert.ok(
+    !normaliseQuote(layout).includes(normaliseQuote(TWO_COLUMN_QUOTE)),
+    "fixture premise: -layout interleaves the right-hand column",
+  );
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "application/pdf" });
+      res.end(pdf);
+    },
+    async (base) => {
+      const url = `${base}/paper.pdf`;
+      const dir = makeContentDir([{ id: "s-twocol", url, quote: TWO_COLUMN_QUOTE }]);
+      try {
+        const r = await runScript(FETCH_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.ok(r.lines.includes(`s-twocol | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        const ex = excerptOf(dir, "s-twocol");
+        assert.equal(ex.rendering, "pdf");
+        assert.equal(ex.variant, "plain");
+        assert.ok(ex.excerpt.includes(TWO_COLUMN_QUOTE));
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
@@ -469,11 +535,12 @@ test("fetch-sources: valid kebab ids still write (guard does not reject normal i
   );
 });
 
-// ── B3: hidden-DOM suspicion (warning only) ─────────────────────────────────
+// ── hidden-DOM rejection (hard failure) ─────────────────────────────────────
 
-test("hidden-DOM: quote in <template>/<noscript>/<head>/hidden/display:none/visibility:hidden is flagged; visible quote is not", () => {
+test("hidden-DOM: hidden-only matches are rejected with the container kind named; visible, <details> and class-hidden still match", () => {
   const page = html(
     "<p>The visible sentence is rendered.</p>" +
+      "<details><summary>More</summary><p>The details sentence is rendered text.</p></details>" +
       "<template><p>The template sentence is hidden.</p></template>" +
       "<noscript>The noscript sentence is hidden.</noscript>" +
       '<div style="display:none">The display-none sentence is hidden.</div>' +
@@ -482,31 +549,47 @@ test("hidden-DOM: quote in <template>/<noscript>/<head>/hidden/display:none/visi
       '<div class="hidden">The class-hidden sentence cannot be seen without a browser.</div>',
   );
   const texts = htmlMatchTexts(page);
-  const flagged = (q) => matchQuote(texts, q)?.hiddenSuspect;
-  assert.equal(flagged("The visible sentence is rendered."), false, "visible quote must not be flagged");
+  const hit = (q) => matchQuote(texts, q);
+  assert.deepEqual(hit("The visible sentence is rendered."), {
+    rendering: "html",
+    variant: "block-inline",
+    text: texts[0].text,
+  });
   for (const q of [
-    "The template sentence is hidden.",
-    "The noscript sentence is hidden.",
-    "The display-none sentence is hidden.",
-    "The visibility-hidden sentence is hidden.",
-    "The hidden-attribute sentence is hidden.",
+    "The details sentence is rendered text.", // <details> expands on click: rendered text
+    "The class-hidden sentence cannot be seen without a browser.", // documented limit
   ]) {
-    assert.equal(matchQuote(texts, q)?.rendering, "html", q);
-    assert.equal(flagged(q), true, `${q} must be flagged`);
+    assert.equal(hit(q)?.rendering, "html", q);
+    assert.equal(hit(q)?.hiddenOnly, undefined, q);
   }
-  // documented limit: class-based hiding is invisible without a browser
-  assert.equal(flagged("The class-hidden sentence cannot be seen without a browser."), false);
+  const containers = [
+    ["The template sentence is hidden.", "template"],
+    ["The noscript sentence is hidden.", "noscript"],
+    ["The display-none sentence is hidden.", "display:none"],
+    ["The visibility-hidden sentence is hidden.", "visibility:hidden"],
+    ["The hidden-attribute sentence is hidden.", "hidden"],
+  ];
+  for (const [q, kind] of containers) {
+    assert.deepEqual(hit(q), { rendering: null, hiddenOnly: kind }, q);
+  }
 
-  // <head> text matches the full text but not the reduced rendering
+  // <head> text is hidden-only too
   const headTexts = htmlMatchTexts("<html><head><title>Title sentence in head.</title></head><body><p>body</p></body></html>");
-  assert.equal(matchQuote(headTexts, "Title sentence in head.").hiddenSuspect, true);
+  assert.deepEqual(matchQuote(headTexts, "Title sentence in head."), { rendering: null, hiddenOnly: "head" });
+
+  // the same quote in a hidden container AND the visible body passes (visible wins)
+  const bothTexts = htmlMatchTexts(
+    html("<template><p>Duplicated sentence body.</p></template><p>Duplicated sentence body.</p>"),
+  );
+  assert.equal(matchQuote(bothTexts, "Duplicated sentence body.").rendering, "html");
+  assert.equal(matchQuote(bothTexts, "Duplicated sentence body.").hiddenOnly, undefined);
 
   // <script> bodies stay dropped everywhere: not a match at all (fail-safe)
   const scriptTexts = htmlMatchTexts("<p>body</p><script>var scriptOnly = 'script quote sentence';</script>");
   assert.equal(matchQuote(scriptTexts, "script quote sentence"), null);
 });
 
-test("hidden-DOM: stripHiddenHtml / visibleHtmlTexts / hiddenSuspectLine shape", () => {
+test("hidden-DOM: stripHiddenHtml / visibleHtmlTexts / hiddenOnlyLine shape", () => {
   const page =
     '<div><p>keep</p><div style="display: none"><span>drop me</span><div>nested drop</div></div><p>also keep</p></div>' +
     '<span data-x="a" aria-hidden="true">aria-hidden stays (not dropped)</span>';
@@ -516,16 +599,24 @@ test("hidden-DOM: stripHiddenHtml / visibleHtmlTexts / hiddenSuspectLine shape",
   assert.equal(stripHtml(page, "block-inline").includes("drop me"), true, "full text still includes hidden text");
   const vis = visibleHtmlTexts(page);
   assert.ok(!vis.blockInline.includes("drop me") && !vis.everyTag.includes("drop me"));
-  assert.equal(hiddenSuspectLine({ id: "x", hidden_suspect: true }), "x | hidden-suspect");
-  assert.equal(hiddenSuspectLine({ id: "x" }), null);
-  assert.equal(hiddenSuspectLine({ id: "x", hidden_suspect: false }), null);
+  // per-kind stripping drops only the requested container kind
+  const kindsPage = '<p>keep</p><template><p>tpl sentence</p></template><div style="display:none">dn sentence</div>';
+  assert.ok(stripHiddenHtml(kindsPage, ["display:none"]).includes("tpl sentence"));
+  assert.ok(!stripHiddenHtml(kindsPage, ["display:none"]).includes("dn sentence"));
+  assert.ok(!stripHiddenHtml(kindsPage, ["template"]).includes("tpl sentence"));
+  assert.ok(stripHiddenHtml(kindsPage, ["template"]).includes("dn sentence"));
+  assert.equal(hiddenOnlyLine({ id: "x", hidden_only: "template" }), "x | quote-missing (hidden-only: template)");
+  assert.equal(hiddenOnlyLine({ id: "x" }), null);
+  assert.equal(hiddenOnlyLine({ id: "x", hidden_only: null }), null);
 });
 
-test("fetch-sources: hidden-DOM quote is flagged (hidden_suspect: true, exit unchanged) and a visible quote is not", async () => {
+test("fetch-sources: hidden-only quotes are quote-missing (exit 1, never written, container named); visible, <details> and duplicate-in-both quotes pass", async () => {
   const page = html(
     "<p>This sentence is rendered for the reader.</p>" +
+      "<details><summary>More</summary><p>This sentence sits in an open details block.</p></details>" +
       '<div style="display:none">This sentence sits in a display-none panel.</div>' +
-      "<template><p>This sentence sits in a template.</p></template>",
+      "<template><p>This sentence sits in a template.</p></template>" +
+      "<template><p>This sentence is both hidden and visible.</p></template><p>This sentence is both hidden and visible.</p>",
   );
   await withServer(
     (req, res) => {
@@ -536,23 +627,31 @@ test("fetch-sources: hidden-DOM quote is flagged (hidden_suspect: true, exit unc
       const url = `${base}/page`;
       const dir = makeContentDir([
         { id: "s-visible", url, quote: "This sentence is rendered for the reader" },
+        { id: "s-details", url, quote: "This sentence sits in an open details block" },
+        { id: "s-both", url, quote: "This sentence is both hidden and visible" },
         { id: "s-display", url, quote: "This sentence sits in a display-none panel" },
         { id: "s-template", url, quote: "This sentence sits in a template" },
       ]);
       try {
         const r = await runScript(FETCH_SOURCES, dir);
-        assert.equal(r.status, 0, r.stdout + r.stderr);
-        assert.ok(r.lines.includes(`s-visible | ${url} | 200 | ok | ${TODAY}`), r.stdout);
-        assert.ok(r.lines.includes(`s-display | ${url} | 200 | ok | ${TODAY}`), r.stdout);
-        assert.ok(r.lines.includes(`s-template | ${url} | 200 | ok | ${TODAY}`), r.stdout);
-        assert.ok(r.lines.includes("s-display | hidden-suspect"), r.stdout);
-        assert.ok(r.lines.includes("s-template | hidden-suspect"), r.stdout);
-        assert.ok(!r.lines.includes("s-visible | hidden-suspect"), r.stdout);
-        assert.equal(excerptOf(dir, "s-display").hidden_suspect, true);
-        assert.equal(excerptOf(dir, "s-template").hidden_suspect, true);
-        assert.equal("hidden_suspect" in excerptOf(dir, "s-visible"), false);
-        assert.equal(excerptOf(dir, "s-visible").rendering, "html");
-        assert.match(r.stdout, /written 3 \/ kept-old 0/);
+        assert.equal(r.status, 1, r.stdout + r.stderr);
+        for (const id of ["s-visible", "s-details", "s-both"]) {
+          assert.ok(r.lines.includes(`${id} | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        }
+        for (const id of ["s-display", "s-template"]) {
+          assert.ok(r.lines.includes(`${id} | ${url} | 200 | quote-missing | ${TODAY}`), r.stdout);
+        }
+        assert.ok(r.lines.includes("s-display | quote-missing (hidden-only: display:none)"), r.stdout);
+        assert.ok(r.lines.includes("s-template | quote-missing (hidden-only: template)"), r.stdout);
+        assert.ok(!r.lines.some((l) => l.includes("s-visible") && l.includes("hidden-only")), r.stdout);
+        assert.match(r.stdout, /fetch-sources: written 3 \/ kept-old 2 \(s-display, s-template\)/);
+        for (const id of ["s-visible", "s-details", "s-both"]) {
+          const ex = excerptOf(dir, id);
+          assert.equal(ex.rendering, "html");
+          assert.equal("hidden_suspect" in ex, false);
+        }
+        assert.equal(existsSync(join(dir, ".sources", "s-display.json")), false);
+        assert.equal(existsSync(join(dir, ".sources", "s-template.json")), false);
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
@@ -560,7 +659,7 @@ test("fetch-sources: hidden-DOM quote is flagged (hidden_suspect: true, exit unc
   );
 });
 
-test("verify-sources: prints `id | hidden-suspect` for hidden-DOM quotes, exits 0 and stays read-only", async () => {
+test("verify-sources: hidden-only quote is quote-missing (exit 1), prints `(hidden-only: display:none)` and stays read-only", async () => {
   const page = html(
     '<p>Rendered sentence stays visible.</p><div style="display:none">Panel-only sentence is hidden.</div>',
   );
@@ -578,10 +677,13 @@ test("verify-sources: prints `id | hidden-suspect` for hidden-DOM quotes, exits 
       try {
         const before = hashTree(dir);
         const r = await runScript(VERIFY_SOURCES, dir);
-        assert.equal(r.status, 0, r.stdout + r.stderr);
-        assert.ok(r.lines.includes("s-hidden | hidden-suspect"), r.stdout);
-        assert.ok(!r.lines.includes("s-visible | hidden-suspect"), r.stdout);
-        assert.match(r.stdout, /verify-sources: 2 sources — 2 ok, 0 quote-missing, 0 http-error, 0 network-error — exit 0/);
+        assert.equal(r.status, 1, r.stdout + r.stderr);
+        assert.ok(r.lines.includes(`s-visible | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        assert.ok(r.lines.includes(`s-hidden | ${url} | 200 | quote-missing | ${TODAY}`), r.stdout);
+        assert.ok(r.lines.includes("s-hidden | quote-missing (hidden-only: display:none)"), r.stdout);
+        assert.ok(!r.lines.some((l) => l.includes("s-visible") && l.includes("hidden-only")), r.stdout);
+        assert.match(r.stdout, /verify-sources: 2 sources — 1 ok, 1 quote-missing, 0 http-error, 0 network-error — exit 1/);
+        assert.match(r.stdout, /verify-sources: failed ids: s-hidden/);
         assert.equal(hashTree(dir), before, "verify-sources must never write to the content dir");
       } finally {
         rmSync(dir, { recursive: true, force: true });

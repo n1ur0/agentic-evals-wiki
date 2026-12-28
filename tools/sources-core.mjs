@@ -13,17 +13,19 @@
 // Fetch discipline: one fetch per normalised URL; one retry on 429/5xx
 // honouring Retry-After; fixed UA; 30 s timeout.
 //
-// Hidden-DOM suspicion (WARNING ONLY, exit code unchanged): the two HTML
-// strippers are blind to CSS, so text in a display:none panel (e.g. a
-// Fumadocs "copy markdown" block) looks rendered.  A third, reduced rendering
-// drops <template>, <noscript>, <head>, and any element carrying a `hidden`
-// attribute or an inline style with display:none / visibility:hidden.  When
-// the quote matches the full HTML text but NOT this reduced rendering the
-// result (and the written excerpt) carries hidden_suspect: true and fetch /
-// verify print `id | hidden-suspect`.
+// Hidden-DOM rejection (hard failure — quote-missing): the two HTML strippers
+// are blind to CSS, so text in a display:none panel (e.g. a Fumadocs "copy
+// markdown" block) looks rendered.  A third, reduced rendering drops <head>,
+// <template>, <noscript>, and any element carrying a `hidden` attribute or an
+// inline style with display:none / visibility:hidden.  A quote must match this
+// reduced rendering under BOTH strippers: a quote that exists only in the full
+// HTML is classified quote-missing (exit 1) and fetch / verify print
+// `id | quote-missing (hidden-only: <container>)`.  A hidden-only quote is
+// never written to an excerpt.  <details> content IS rendered text (it expands
+// on click) and is never treated as hidden.
 // LIMITS: hiding by class (Tailwind `hidden`), external stylesheet, media
-// query, aria-hidden, collapsed <details> or off-screen position cannot be
-// seen without a browser — the rendered Ctrl-F gate at QA covers those.
+// query, aria-hidden or off-screen position cannot be seen without a browser —
+// the rendered Ctrl-F gate at QA covers those.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -138,7 +140,7 @@ function discourseMdUrl(url) {
   }
 }
 
-// ── hidden-DOM suspicion (warning only) ─────────────────────────────────────
+// ── hidden-DOM rejection (hard failure) ─────────────────────────────────────
 // Regex-level approximation: no browser, no CSS engine.  See the header for
 // what is dropped and what this cannot see (class-based hiding).
 
@@ -146,23 +148,40 @@ const VOID_TAGS = new Set([
   "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr",
 ]);
 
-function attrsSayHidden(attrs) {
-  // `hidden` attribute (not aria-hidden / data-hidden), bare or hidden="".
-  if (/(?:^|[\t\n\f\r ])hidden(?:[\t\n\f\r \/=>]|$)/i.test(attrs)) return true;
+// Container kinds that never render text for a reader.  <details> is
+// deliberately NOT here: its content is rendered text (it expands on click).
+// The order is the reporting order when more than one container could hide a
+// quote (outer/policy containers first, template/noscript last).
+export const HIDDEN_KINDS = ["head", "hidden", "display:none", "visibility:hidden", "template", "noscript"];
+
+function styleFromAttrs(attrs) {
   const m = attrs.match(/(?:^|[\t\n\f\r ])style[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r >]+))/i);
-  if (!m) return false;
-  const style = (m[1] ?? m[2] ?? m[3] ?? "").replace(/\/\*[\s\S]*?\*\//g, "");
-  return /(?:^|;|\s)display\s*:\s*none\b/i.test(style) || /(?:^|;|\s)visibility\s*:\s*hidden\b/i.test(style);
+  if (!m) return "";
+  return (m[1] ?? m[2] ?? m[3] ?? "").replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
-// Drops <head>, <template>, <noscript> and every element (with its subtree)
-// whose opening tag carries `hidden` or an inline display:none /
-// visibility:hidden style.  Unclosed hidden elements drop to end of document,
-// as a browser keeps them hidden.  Returns the reduced HTML string.
-export function stripHiddenHtml(html) {
-  let s = String(html)
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ");
+// The hidden container kinds an opening tag's attributes announce.
+function attrsHiddenKinds(attrs) {
+  const kinds = [];
+  // `hidden` attribute (not aria-hidden / data-hidden), bare or hidden="".
+  if (/(?:^|[\t\n\f\r ])hidden(?:[\t\n\f\r \/=>]|$)/i.test(attrs)) kinds.push("hidden");
+  const style = styleFromAttrs(attrs);
+  if (/(?:^|;|\s)display\s*:\s*none\b/i.test(style)) kinds.push("display:none");
+  if (/(?:^|;|\s)visibility\s*:\s*hidden\b/i.test(style)) kinds.push("visibility:hidden");
+  return kinds;
+}
+
+// Drops the hidden container kinds in `kinds` (default: all of HIDDEN_KINDS):
+// <head>, <template>, <noscript>, and every element (with its subtree) whose
+// opening tag carries `hidden` or an inline display:none / visibility:hidden
+// style.  Unclosed hidden elements drop to end of document, as a browser keeps
+// them hidden.  Returns the reduced HTML string.
+export function stripHiddenHtml(html, kinds = HIDDEN_KINDS) {
+  const set = new Set(kinds);
+  let s = String(html).replace(/<!--[\s\S]*?-->/g, " ");
+  for (const tag of ["head", "template", "noscript"]) {
+    if (set.has(tag)) s = s.replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?<\\/${tag}\\s*>`, "gi"), " ");
+  }
   const tagRe = /<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
   let out = "";
   let i = 0;
@@ -173,7 +192,7 @@ export function stripHiddenHtml(html) {
       out += s.slice(i);
       break;
     }
-    if (!attrsSayHidden(m[2])) {
+    if (!attrsHiddenKinds(m[2]).some((k) => set.has(k))) {
       out += s.slice(i, m.index + m[0].length);
       i = m.index + m[0].length;
       continue;
@@ -224,26 +243,38 @@ export function visibleHtmlTexts(html) {
 
 // normalise.mjs's shared stripper drops <template>/<noscript> bodies outright.
 // If the full-text renderings did the same, a quote inside <template> would be
-// a hard quote-missing before the reduced rendering could even see it.  For the
-// FULL-text renderings only, unmask those two containers as <div> so their
-// text is matchable; the reduced rendering drops them again and the match is
-// flagged hidden_suspect (warning, exit code unchanged).  <script>/<style>/<svg>
-// bodies stay dropped everywhere — they never render text.
+// indistinguishable from a quote that is not there at all.  For the FULL-text
+// renderings only, unmask those two containers as <div> so their text is
+// matchable; the reduced rendering drops them again and the match is reported
+// as hidden-only (quote-missing).  <script>/<style>/<svg> bodies stay dropped
+// everywhere — they never render text.
 function unmaskHiddenContainers(html) {
   return String(html).replace(/<(\/?)(template|noscript)\b([^>]*)>/gi, "<$1div$3>");
 }
 
-// The four HTML text renderings for one page: full text under both strippers
-// (match) plus the hidden-DOM reduced rendering under both strippers (flag).
+// The HTML text renderings for one page: full text under both strippers, the
+// hidden-DOM reduced rendering under both strippers (the gate), and per hidden
+// container kind the text with only that kind removed (names the container
+// when a quote is hidden-only).
 export function htmlMatchTexts(html) {
   const full = unmaskHiddenContainers(html);
   const visible = visibleHtmlTexts(html);
-  return [
+  const texts = [
     { rendering: "html", variant: "block-inline", text: stripHtml(full, "block-inline") },
     { rendering: "html", variant: "every-tag", text: stripHtml(full, "every-tag") },
     { rendering: "html", variant: "visible-block-inline", text: visible.blockInline },
     { rendering: "html", variant: "visible-every-tag", text: visible.everyTag },
   ];
+  for (const kind of HIDDEN_KINDS) {
+    const without = unmaskHiddenContainers(stripHiddenHtml(html, [kind]));
+    texts.push({
+      rendering: "html-hidden",
+      variant: kind,
+      blockInline: stripHtml(without, "block-inline"),
+      everyTag: stripHtml(without, "every-tag"),
+    });
+  }
+  return texts;
 }
 
 // Every text rendering of one fetched page, in match priority order.
@@ -252,7 +283,12 @@ async function renderingsFor(url, buf, fetchImpl) {
   if (isPdfBuffer(buf)) {
     const layout = pdfToText(buf, { layout: true });
     if (layout !== null) texts.push({ rendering: "pdf", variant: "layout", text: normaliseQuote(layout) });
-    texts.push({ rendering: "pdf", variant: "plain", text: normaliseQuote(buf.toString("utf8")) });
+    // pdftotext plain (non-layout) is the reading-order extraction: on a
+    // two-column paper -layout interleaves the right column line by line, so
+    // the plain variant is the only one that can carry column text.  Raw buffer
+    // bytes are a last resort when the pdftotext binary is unavailable.
+    const plain = pdfToText(buf, { layout: false });
+    texts.push({ rendering: "pdf", variant: "plain", text: normaliseQuote(plain ?? buf.toString("utf8")) });
     return texts;
   }
   const html = buf.toString("utf8");
@@ -281,24 +317,34 @@ async function loadPage(url, fetchImpl) {
   return { cls: CLASSES.OK, status: 200, error: null, texts: await renderingsFor(url, res.body, fetchImpl) };
 }
 
-// HTML must match under BOTH tag strippers (block-inline and every-tag);
-// PDF, script-payload and discourse-md match under any one of their texts.
-// An HTML match that does NOT survive the hidden-DOM reduced rendering is
-// returned with hiddenSuspect: true (warning only — never changes the class).
+// HTML must match under BOTH tag strippers (block-inline and every-tag) in the
+// hidden-DOM reduced rendering — that is rendered text.  A quote that matches
+// only the full HTML (hidden containers unmasked) is NOT rendered text: the
+// match returns { hiddenOnly: <container kind> } so the caller classifies it
+// quote-missing.  PDF, script-payload and discourse-md match under any one of
+// their texts and report which variant matched.
 export function matchQuote(texts, quote) {
   const q = normaliseQuote(quote);
   if (q.length === 0) return null;
-  const block = texts.find((t) => t.rendering === "html" && t.variant === "block-inline");
-  const every = texts.find((t) => t.rendering === "html" && t.variant === "every-tag");
+  const pick = (variant) => texts.find((t) => t.rendering === "html" && t.variant === variant);
+  const block = pick("block-inline");
+  const every = pick("every-tag");
+  const visBlock = pick("visible-block-inline");
+  const visEvery = pick("visible-every-tag");
+  if (visBlock && visEvery && visBlock.text.includes(q) && visEvery.text.includes(q)) {
+    return { rendering: "html", variant: "block-inline", text: block ? block.text : visBlock.text };
+  }
   if (block && every && block.text.includes(q) && every.text.includes(q)) {
-    const visBlock = texts.find((t) => t.rendering === "html" && t.variant === "visible-block-inline");
-    const visEvery = texts.find((t) => t.rendering === "html" && t.variant === "visible-every-tag");
-    const visible = Boolean(visBlock && visEvery && visBlock.text.includes(q) && visEvery.text.includes(q));
-    return { rendering: "html", text: block.text, hiddenSuspect: !visible };
+    // Hidden-only: the kind whose removal makes the quote disappear is the
+    // container hiding it (HIDDEN_KINDS order picks the outermost candidate).
+    const hiding = texts.find(
+      (t) => t.rendering === "html-hidden" && !(t.blockInline.includes(q) && t.everyTag.includes(q)),
+    );
+    return { rendering: null, hiddenOnly: hiding ? hiding.variant : "hidden" };
   }
   for (const name of ["pdf", "script-payload", "discourse-md"]) {
     for (const t of texts) {
-      if (t.rendering === name && t.text.includes(q)) return { rendering: name, text: t.text, hiddenSuspect: false };
+      if (t.rendering === name && t.text.includes(q)) return { rendering: name, variant: t.variant, text: t.text };
     }
   }
   return null;
@@ -316,9 +362,22 @@ function classifySource(source, normUrl, page) {
   if (!hit) {
     return { ...base, status: 200, cls: CLASSES.QUOTE_MISSING, rendering: null, excerpt: null, error: "quote not found" };
   }
+  if (hit.hiddenOnly) {
+    return {
+      ...base,
+      status: 200,
+      cls: CLASSES.QUOTE_MISSING,
+      rendering: null,
+      excerpt: null,
+      hidden_only: hit.hiddenOnly,
+      error: `quote only inside hidden container (${hit.hiddenOnly})`,
+    };
+  }
   const excerpt = excerptAround(hit.text, source.quote, 200);
   const r = { ...base, status: 200, cls: CLASSES.OK, rendering: hit.rendering, excerpt, error: null };
-  if (hit.hiddenSuspect) r.hidden_suspect = true;
+  // Which PDF variant matched (layout | plain) is recorded on the excerpt so an
+  // auditor sees the extraction path that produced it.
+  if (hit.rendering === "pdf" && hit.variant) r.variant = hit.variant;
   return r;
 }
 
@@ -366,9 +425,10 @@ export function reportLine(r, date = today()) {
   return `${r.id} | ${r.url} | ${r.status ?? "-"} | ${r.cls} | ${date}`;
 }
 
-// Extra warning line printed after the report line (never affects the exit code).
-export function hiddenSuspectLine(r) {
-  return r.hidden_suspect === true ? `${r.id} | hidden-suspect` : null;
+// Extra detail line printed after a quote-missing report line when the only
+// match was inside a hidden container (not rendered text — also quote-missing).
+export function hiddenOnlyLine(r) {
+  return r.hidden_only ? `${r.id} | quote-missing (hidden-only: ${r.hidden_only})` : null;
 }
 
 // Precedence 1 > 3 > 2; 0 only when every source is ok.

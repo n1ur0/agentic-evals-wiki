@@ -5,15 +5,15 @@
 //
 // Fetches every unique normalised URL once, classifies every source, prints the
 // full report (`id | url | status | class | date`) and only then exits.  A
-// source whose quote matches the full HTML but not the hidden-DOM reduced
-// rendering gets an extra `id | hidden-suspect` line right after its report
-// line (warning only — never changes the exit code).  It never writes a file:
-// excerpts are produced by tools/fetch-sources.mjs.
+// source whose quote matches only hidden containers (not rendered text) is
+// classified quote-missing: right after its report line verify prints
+// `id | quote-missing (hidden-only: <container>)` and exits 1.  It never writes
+// a file: excerpts are produced by tools/fetch-sources.mjs.
 //
 // Exit codes (precedence 1 > 3 > 2 decides which single code is printed;
 // every line is reported regardless):
 //   0 all quotes verified · 1 quote-missing · 3 HTTP status · 2 network error
-import { exitCodeFor, hiddenSuspectLine, reportLine, resolveContentDir, summaryLine, verifySources } from "./sources-core.mjs";
+import { exitCodeFor, hiddenOnlyLine, reportLine, resolveContentDir, summaryLine, verifySources } from "./sources-core.mjs";
 
 const contentDir = resolveContentDir();
 
@@ -23,8 +23,8 @@ try {
     contentDir,
     onSource: (r) => {
       console.log(reportLine(r));
-      const hs = hiddenSuspectLine(r);
-      if (hs) console.log(hs);
+      const ho = hiddenOnlyLine(r);
+      if (ho) console.log(ho);
     },
   });
 } catch (e) {

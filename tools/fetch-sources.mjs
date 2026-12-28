@@ -3,12 +3,14 @@
 //
 //   node tools/fetch-sources.mjs [contentDir]       # default $WIKI_CONTENT_DIR or ./content
 //
-// Writes <CONTENT_DIR>/.sources/<id>.json = { url, fetchedAt, rendering, status,
-// excerpt, hidden_suspect? } ONLY when the fetch returned 200 and the
-// normalised quote is contained in the page text.  On any failure that source's
-// excerpt is left untouched (never overwritten with a failure) and reported.
-// `hidden_suspect: true` (present only when flagged) marks a quote that matches
-// the full HTML but not the hidden-DOM reduced rendering — warning only.
+// Writes <CONTENT_DIR>/.sources/<id>.json = { url, fetchedAt, rendering,
+// status, excerpt, variant? } ONLY when the fetch returned 200 and the
+// normalised quote is contained in the rendered page text.  `variant` is
+// recorded for PDF sources (layout | plain) — the extraction path that matched.
+// On any failure that source's excerpt is left untouched (never overwritten
+// with a failure) and reported.  A quote that matches only hidden containers
+// (display:none panel, <template>, <head>, ...) is NOT rendered text: it is
+// classified quote-missing and never written.
 // Every source id must match ^[a-z0-9]+(-[a-z0-9]+)*$ BEFORE anything is
 // fetched or written: an id like `../../escaped` is rejected (exit 1) so no
 // write can escape .sources/.
@@ -19,7 +21,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   exitCodeFor,
-  hiddenSuspectLine,
+  hiddenOnlyLine,
   isSafeId,
   loadSources,
   reportLine,
@@ -55,8 +57,8 @@ let written = 0;
 const keptOld = [];
 for (const r of results) {
   console.log(reportLine(r, date));
-  const hs = hiddenSuspectLine(r);
-  if (hs) console.log(hs);
+  const ho = hiddenOnlyLine(r);
+  if (ho) console.log(ho);
   if (r.cls !== "ok" || !r.excerpt) {
     keptOld.push(r.id);
     continue;
@@ -66,7 +68,7 @@ for (const r of results) {
     process.exit(1);
   }
   const record = { url: r.url, fetchedAt: date, rendering: r.rendering, status: r.status, excerpt: r.excerpt };
-  if (r.hidden_suspect) record.hidden_suspect = true;
+  if (r.variant) record.variant = r.variant;
   writeFileSync(join(outDir, `${r.id}.json`), JSON.stringify(record, null, 2) + "\n");
   written++;
 }
