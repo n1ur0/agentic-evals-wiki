@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "ibuting Apache-2.0 license Security More items Evals, Red Teaming and Test Generation for Agentic Systems Modular, Lightweight, Dynamic and Async-first Docs • Website • Community Important Giskard v3 is a fresh rewrite designed for dynamic, multi-turn testing of AI agents. This release drops heavy dependencies for better efficiency while introducing a more powerful AI vulnerability scanner and enhanced RAG evaluation - both now shipping natively in giskard-scan, with n"
+  "excerpt": "on renovate.json renovate.json uv.lock uv.lock Evals, Red Teaming and Test Generation for Agentic Systems Modular, Lightweight, Dynamic and Async-first Docs • Website • Community Important Giskard v3 is a fresh rewrite designed for dynamic, multi-turn testing of AI agents. This release drops heavy dependencies for better efficiency while introducing a more powerful AI vulnerability scanner and enhanced RAG evaluation - both now shipping natively in giskard-scan, with n"
 }

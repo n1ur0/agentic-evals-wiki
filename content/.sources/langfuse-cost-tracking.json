@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "aryRoadmapLangfuse docs MCP server SDK & API References Security & Compliance ↗ Support ↗ Token & Cost Tracking Docs Observability Features Token & Cost Tracking Copy page Model Usage & Cost Tracking Langfuse tracks the usage and cost of every LLM call in your application, so you can monitor spend across models, use cases, and over time. For most users, cost tracking works out of the box. Langfuse ships with prices for popular models from OpenAI, Anthropic, and Google, and most integrations capture usage and cost automatically, so in"
+  "excerpt": "Docs Observability Features Token & Cost Tracking Model Usage & Cost Tracking Langfuse tracks the usage and cost of every LLM call in your application, so you can monitor spend across models, use cases, and over time. For most users, cost tracking works out of the box. Langfuse ships with prices for popular models from OpenAI, Anthropic, and Google, and most integrations capture usage and cost automatically, so in"
 }

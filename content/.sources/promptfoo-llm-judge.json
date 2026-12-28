@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "ontributing FAQ Release Notes Evals Assertions & metrics Model-graded metrics On this page Model-graded metrics promptfoo supports several types of model-graded assertions: Output-based: llm-rubric - Promptfoo's general-purpose grader; uses an LLM to evaluate outputs against custom criteria or rubrics. agent-rubric - Like llm-rubric, but uses a coding-agent grader that can inspect configured workspace and tool evidence. search-rubric - Like llm-rubric but with web search capabilities for verifying "
+  "excerpt": "Model-graded metrics promptfoo supports several types of model-graded assertions: Output-based: llm-rubric - Promptfoo's general-purpose grader; uses an LLM to evaluate outputs against custom criteria or rubrics. agent-rubric - Like llm-rubric, but uses a coding-agent grader that can inspect configured workspace and tool evidence. search-rubric - Like llm-rubric but with web search capabilities for verifying "
 }

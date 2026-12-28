@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "Miscellaneous Trajectory-Based Evals Trajectory-Based Evaluation Copy MarkdownOpen Trajectory-based evaluation assesses the entire chain of decisions and actions an AI agent takes to complete a task. It is designed for agents and long-horizon agents whose quality depends not only on the final answer, but also on the plans, tool calls, handoffs, and intermediate steps that produced it. What Are Trajectory-Based Evals? An agent trajectory is the ordered sequence of steps between receiving a task and producing a result. A trajectory may contain planning, LLM generations, tool calls, "
+  "excerpt": "Trajectory-Based Evaluation Trajectory-based evaluation assesses the entire chain of decisions and actions an AI agent takes to complete a task. It is designed for agents and long-horizon agents whose quality depends not only on the final answer, but also on the plans, tool calls, handoffs, and intermediate steps that produced it. What Are Trajectory-Based Evals? An agent trajectory is the ordered sequence of steps between receiving a task and producing a result. A trajectory may contain planning, LLM generations, tool calls, "
 }

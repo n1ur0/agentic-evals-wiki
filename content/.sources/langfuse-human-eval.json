@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "rojectGlossaryRoadmapLangfuse docs MCP server SDK & API References Security & Compliance ↗ Support ↗ Annotation Queues Docs Evaluation Evaluation Methods Annotation Queues Copy page Annotation Queues Annotation Queues are a manual evaluation method which is built for domain experts to add scores and comments to traces, observations or sessions. Human Annotation > \"New queue\": name it \"Error Analysis\", add the \"First Pass\" score config and click \"Create queue\". In Tracing, select three traces, choose \"Add to Annotation Queue\" in the selectio"
+  "excerpt": "Docs Evaluation Evaluation Methods Annotation Queues Annotation Queues Annotation Queues are a manual evaluation method which is built for domain experts to add scores and comments to traces, observations or sessions. Why use Annotation Queues? Manually explore application results and add scores and comments to them Allow domain experts to add scores and comments to a subset of traces Add corrected outputs to capt"
 }

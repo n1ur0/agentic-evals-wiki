@@ -228,6 +228,7 @@ export function renderAll(data, opts) {
       ...s,
       excerpt: ex.excerpt,
       fetchedAt: ex.fetchedAt,
+      rendering: ex.rendering,
       status: ex.status,
       normalUrl: normaliseUrl(s.url),
     }
@@ -510,6 +511,12 @@ ${formula}
       return `<section class="url-group"><h2><a href="${esc(url)}">${esc(url)}</a></h2><details><summary>${n} ${n === 1 ? 'quote' : 'quotes'}</summary><ul>${rows}</ul></details></section>`
     })
     .join('')
+  const pdfCount = [...groups.values()].flat().filter((s) => s.rendering === 'pdf').length
+  // QA not_covered: PDF quotes are verified with pdftotext only; a browser has
+  // no Ctrl-F path over PDF text, so say so where the quotes are listed.
+  const pdfNote = pdfCount
+    ? `<p class="note pdf-note">PDF sources (${pdfCount}): excerpts are pdftotext-verified only. The quoted text is matched against pdftotext output, and browsers offer no Ctrl-F over PDF text, so there is no in-browser find path for these quotes — use the PDF viewer's own search or the excerpt shown here.</p>`
+    : ''
   add(
     srcFile,
     shell({
@@ -520,7 +527,7 @@ ${formula}
       crumbs: crumbNav(srcFile, [{ file: 'index.html', label: 'Home' }]),
       fetched: maxFetched(sources.map((s) => s.id), excerpts),
       main: `<h1>Sources</h1>
-${sources.length ? `<p class="lede">${groups.size} ${groups.size === 1 ? 'page' : 'pages'}, ${sources.length} quotes.</p>${groupHtml}` : emptyBlock(relHref(srcFile, 'index.html'), 'Home')}`,
+${sources.length ? `<p class="lede">${groups.size} ${groups.size === 1 ? 'page' : 'pages'}, ${sources.length} quotes.</p>${pdfNote}${groupHtml}` : emptyBlock(relHref(srcFile, 'index.html'), 'Home')}`,
     }),
   )
 

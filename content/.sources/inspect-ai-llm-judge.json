@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "taset-driven criterion Example: fixed criterion (no per-sample target) Multiple Models Grading Robustness Reproducible Grading View source Report an issue Scoring Model Grading Model Grading Overview Model graded scorers are well suited to assessing open ended answers as well as factual answers that are embedded in a longer narrative. The built-in model graded scorers can be customised in several ways; you can also create entirely new model scorers (see the model graded example for a starting point). Here is the declaration for th"
+  "excerpt": "Model Grading Overview Model graded scorers are well suited to assessing open ended answers as well as factual answers that are embedded in a longer narrative. The built-in model graded scorers can be customised in several ways; you can also create entirely new model scorers (see the model graded example for a starting point). Here is the declaration for th"
 }

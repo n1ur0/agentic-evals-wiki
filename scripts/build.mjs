@@ -7,7 +7,7 @@ import { checkDist } from './links.mjs'
 import { CATEGORIES, KINDS, renderAll } from '../src/render.mjs'
 
 const root = process.cwd()
-const dist = path.join(root, 'dist')
+const dist = path.resolve(root, process.env.WIKI_DIST_DIR || 'dist')
 
 function fail(message) {
   console.error(message)

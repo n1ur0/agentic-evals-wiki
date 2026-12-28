@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normaliseQuote, pdfToText, stripHtml } from "./normalise.mjs";
-import { hiddenOnlyLine, htmlMatchTexts, matchQuote, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
+import { excerptBaseText, hiddenOnlyLine, htmlMatchTexts, matchQuote, stripChromeHtml, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FETCH_SOURCES = join(HERE, "fetch-sources.mjs");
@@ -536,6 +536,79 @@ test("fetch-sources: valid kebab ids still write (guard does not reject normal i
 });
 
 // ── hidden-DOM rejection (hard failure) ─────────────────────────────────────
+
+test("excerpt chrome: stripChromeHtml / excerptBaseText cut the window from the content scope", () => {
+  const page = html(
+    '<header><nav href="#">Site Home Docs</nav><button>Copy page</button></header>' +
+      '<main><header id="title-block"><h1>Title heading</h1></header><aside>On this page Next steps</aside>' +
+      "<p>Before sentence. The quoted sentence sits in the article body. After sentence.</p></main>" +
+      "<footer>Copyright footer text</footer>",
+  );
+  const texts = htmlMatchTexts(page);
+  const q = "The quoted sentence sits in the article body.";
+  const hit = matchQuote(texts, q);
+  assert.equal(hit.rendering, "html");
+  const base = excerptBaseText(texts, q, hit.text);
+  for (const chrome of ["Copy page", "Site Home", "On this page", "Copyright footer text"]) {
+    assert.ok(!base.includes(chrome), `chrome leaked: ${chrome}`);
+  }
+  assert.ok(base.includes("Title heading"), "header inside <main> is article content, not page chrome");
+  assert.ok(base.includes(q), "excerpt base still contains the quote");
+
+  // stripChromeHtml itself: page-level drops header/footer; scoped keeps them.
+  const stripped = stripChromeHtml(page);
+  assert.ok(!stripped.includes("Site Home") && !stripped.includes("Copyright footer text"));
+  assert.ok(!stripped.includes("On this page"));
+  const scoped = stripChromeHtml(page, { scoped: true });
+  assert.ok(scoped.includes("Title heading"));
+
+  // A quote that exists only inside dropped chrome still matches (matching is
+  // unchanged) and the excerpt falls back to the matched text, so the quoted
+  // sentence is never lost.
+  const navPage = html("<nav>Nav-only quoted sentence lives here.</nav><p>body</p>");
+  const navTexts = htmlMatchTexts(navPage);
+  const navQ = "Nav-only quoted sentence lives here.";
+  const navHit = matchQuote(navTexts, navQ);
+  assert.equal(navHit.rendering, "html");
+  assert.equal(excerptBaseText(navTexts, navQ, navHit.text), navHit.text);
+  assert.ok(navHit.text.includes(navQ));
+});
+
+test("fetch-sources: excerpt drops page chrome around the quote; a chrome-only quote still writes its sentence", async () => {
+  const page = html(
+    '<header><nav>Site banner Docs Blog Pricing</nav><button>Copy page</button></header>' +
+      '<div role="region" aria-label="Skip to main content"><a class="skipToContent_x">Skip to main content</a></div>' +
+      "<main><aside>On this page Overview Next steps</aside>" +
+      "<p>Lead in. The body quote sentence must be found by Ctrl-F. Lead out.</p></main>" +
+      "<footer>Copyright footer text</footer>",
+  );
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(page);
+    },
+    async (base) => {
+      const url = `${base}/page`;
+      const dir = makeContentDir([
+        { id: "s-body", url, quote: "The body quote sentence must be found by Ctrl-F" },
+        { id: "s-nav", url, quote: "Site banner Docs Blog Pricing" },
+      ]);
+      try {
+        const r = await runScript(FETCH_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        const body = excerptOf(dir, "s-body");
+        assert.ok(body.excerpt.includes("The body quote sentence must be found by Ctrl-F"));
+        for (const chrome of ["Site banner", "Copy page", "On this page", "Skip to main content", "Copyright footer text"]) {
+          assert.ok(!body.excerpt.includes(chrome), `chrome leaked into s-body excerpt: ${chrome}`);
+        }
+        const nav = excerptOf(dir, "s-nav");
+        assert.ok(nav.excerpt.includes("Site banner Docs Blog Pricing"), "fallback keeps the quoted sentence");
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
 
 test("hidden-DOM: hidden-only matches are rejected with the container kind named; visible, <details> and class-hidden still match", () => {
   const page = html(

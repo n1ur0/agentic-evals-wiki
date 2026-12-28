@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "ll Registry MCP Registry Agent Serving References MLflow MCP Server Concepts Request Features Managed MLflow Evaluation & Monitoring Running Evaluations Evaluate Agents On this page Evaluating Agents AI Agents are an emerging pattern of LLM applications that can use tools, make decisions, and execute multi-step workflows. However, evaluating the performance of those complex agents is challenging. MLflow provides a powerful toolkit to systematically evaluate the agent behavior precisely using traces and scorers. Evalua"
+  "excerpt": "Evaluating Agents AI Agents are an emerging pattern of LLM applications that can use tools, make decisions, and execute multi-step workflows. However, evaluating the performance of those complex agents is challenging. MLflow provides a powerful toolkit to systematically evaluate the agent behavior precisely using traces and scorers. Evalua"
 }

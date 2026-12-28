@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tools/budgets.mjs — the ONE committed budget measurement for the built site.
 //
-//   node tools/budgets.mjs [dir]          # default ./dist
+//   node tools/budgets.mjs [dir]          # default $WIKI_DIST_DIR or ./dist
 //
 // Per class (css / js / fonts / html) it prints uncompressed bytes and gzipped
 // bytes measured with Node's zlib.gzipSync at its default level (gzip -9
@@ -168,7 +168,7 @@ function isMain() {
 
 if (isMain()) {
   const arg = process.argv.slice(2).find((a) => !a.startsWith("--"));
-  const dir = resolve(process.cwd(), arg || "dist");
+  const dir = resolve(process.cwd(), arg || process.env.WIKI_DIST_DIR || "dist");
   if (!existsSync(dir) || !statSync(dir).isDirectory()) {
     console.error(`budgets: directory not found: ${dir}`);
     process.exit(1);

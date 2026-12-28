@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "Example ProjectGlossaryRoadmapLangfuse docs MCP server SDK & API References Security & Compliance ↗ Support ↗ LLM-as-a-Judge Docs Evaluation Evaluation Methods LLM-as-a-Judge Copy page LLM-as-a-Judge LLM-as-a-Judge is an evaluation methodology where an LLM is used to assess the quality of outputs produced by another LLM application. Instead of relying solely on human reviewers or simple heuristic metrics, you prompt a capable model (the \"judge\") to score and reason about application outputs against defined criteria. This approac"
+  "excerpt": "Docs Evaluation Evaluation Methods LLM-as-a-Judge LLM-as-a-Judge LLM-as-a-Judge is an evaluation methodology where an LLM is used to assess the quality of outputs produced by another LLM application. Instead of relying solely on human reviewers or simple heuristic metrics, you prompt a capable model (the \"judge\") to score and reason about application outputs against defined criteria. This approac"
 }

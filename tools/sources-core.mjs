@@ -26,6 +26,14 @@
 // LIMITS: hiding by class (Tailwind `hidden`), external stylesheet, media
 // query, aria-hidden or off-screen position cannot be seen without a browser —
 // the rendered Ctrl-F gate at QA covers those.
+//
+// Excerpt chrome removal: matching is unchanged, but the ±200 char excerpt
+// window is cut from a chrome-reduced rendering of the content scope
+// (<main>, else a unique <article>, else the whole page with header/footer
+// dropped) when the quote survives that reduction.  nav/aside/button, role
+// landmarks, aria-hidden, sr-only/visually-hidden and skip-link elements are
+// dropped.  If the quote is not in the reduced text the excerpt falls back to
+// the matched rendering, so no excerpt can lose the sentence it quotes.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -241,6 +249,145 @@ export function visibleHtmlTexts(html) {
   };
 }
 
+// ── excerpt chrome removal ──────────────────────────────────────────────────
+// Quote matching is unchanged.  The excerpt context window is cut from a
+// chrome-reduced rendering of the content scope when the quote survives that
+// reduction, so site header/footer, navigation, sidebars, buttons, skip links,
+// screen-reader helper blocks and aria-hidden chrome do not leak into a stored
+// excerpt.  Scope order: <main>, a unique <article>, the whole page (the
+// whole-page pass also drops <header>/<footer>; inside a content scope they
+// can be an article title or footer — e.g. Quarto's title block).  If the
+// quote is absent from the reduced text the caller falls back to the matched
+// rendering's text, so no excerpt can lose the sentence it quotes.
+
+const CHROME_TAGS_PAGE = new Set(["nav", "aside", "header", "footer", "button"]);
+const CHROME_TAGS_SCOPED = new Set(["nav", "aside", "button"]);
+const CHROME_ROLES = new Set(["navigation", "banner", "contentinfo", "complementary", "search", "dialog", "region"]);
+
+function attrValue(attrs, name) {
+  const m = attrs.match(
+    new RegExp(`(?:^|[\\t\\n\\f\\r ])${name}[\\t\\n\\f\\r ]*=[\\t\\n\\f\\r ]*(?:"([^"]*)"|'([^']*)'|([^\\t\\n\\f\\r >]+))`, "i"),
+  );
+  return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null;
+}
+
+function chromePredicate(scoped) {
+  const tags = scoped ? CHROME_TAGS_SCOPED : CHROME_TAGS_PAGE;
+  return (tag, attrs) => {
+    if (tags.has(tag)) return true;
+    const hidden = attrValue(attrs, "aria-hidden");
+    if (hidden !== null && hidden.trim().toLowerCase() === "true") return true;
+    const role = attrValue(attrs, "role");
+    if (role !== null && CHROME_ROLES.has(role.trim().toLowerCase())) return true;
+    const label = attrValue(attrs, "aria-label");
+    if (label !== null && /^skip to /i.test(label.trim())) return true;
+    const cls = attrValue(attrs, "class");
+    if (cls !== null && cls.split(/\s+/).some((t) => /sr-only|visually-?hidden|^skip/i.test(t))) return true;
+    return false;
+  };
+}
+
+// End offset of the element opened just before `start` (matching close tag,
+// nesting-aware; an unclosed element runs to the end of the string).
+function elementEnd(s, tag, start) {
+  const open = new RegExp(`<${tag}\\b[^>]*>`, "gi");
+  const close = new RegExp(`<\\/${tag}\\s*>`, "gi");
+  let depth = 1;
+  let pos = start;
+  let end = s.length;
+  while (pos < s.length) {
+    open.lastIndex = pos;
+    close.lastIndex = pos;
+    const o = open.exec(s);
+    const c = close.exec(s);
+    if (!c) break;
+    if (o && o.index < c.index && !/\/\s*>$/.test(o[0])) {
+      depth++;
+      pos = o.index + o[0].length;
+    } else {
+      depth--;
+      pos = c.index + c[0].length;
+      if (depth === 0) {
+        end = pos;
+        break;
+      }
+    }
+  }
+  return end;
+}
+
+export function stripChromeHtml(html, { scoped = false } = {}) {
+  const isChrome = chromePredicate(scoped);
+  const s = String(html).replace(/<!--[\s\S]*?-->/g, " ");
+  const tagRe = /<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    tagRe.lastIndex = i;
+    const m = tagRe.exec(s);
+    if (!m) {
+      out += s.slice(i);
+      break;
+    }
+    const tag = m[1].toLowerCase();
+    if (!isChrome(tag, m[2])) {
+      out += s.slice(i, m.index + m[0].length);
+      i = m.index + m[0].length;
+      continue;
+    }
+    out += s.slice(i, m.index) + " ";
+    const start = m.index + m[0].length;
+    if (VOID_TAGS.has(tag) || /\/\s*$/.test(m[2])) {
+      i = start;
+      continue;
+    }
+    i = elementEnd(s, tag, start);
+  }
+  return out;
+}
+
+function contentScope(html) {
+  const main = /<main\b[^>]*>/i.exec(html);
+  if (main) {
+    const start = main.index + main[0].length;
+    return { kind: "main", html: html.slice(start, elementEnd(html, "main", start)) };
+  }
+  const articles = [...html.matchAll(/<article\b[^>]*>/gi)];
+  if (articles.length === 1) {
+    const start = articles[0].index + articles[0][0].length;
+    return { kind: "article", html: html.slice(start, elementEnd(html, "article", start)) };
+  }
+  return { kind: "page", html };
+}
+
+function excerptRenderingEntries(html) {
+  const entries = [];
+  const push = (prefix, reduced) => {
+    entries.push({ rendering: "html-excerpt", variant: `${prefix}-block-inline`, text: stripHtml(reduced, "block-inline") });
+    entries.push({ rendering: "html-excerpt", variant: `${prefix}-every-tag`, text: stripHtml(reduced, "every-tag") });
+  };
+  const scope = contentScope(html);
+  if (scope.kind !== "page") {
+    push(scope.kind, stripChromeHtml(stripHiddenHtml(scope.html), { scoped: true }));
+  }
+  push("page", stripChromeHtml(stripHiddenHtml(html)));
+  return entries;
+}
+
+// The text to cut the ±window excerpt from: the chrome-reduced content scope
+// when the quote survives it under both strippers, else `fallback` (the
+// matched rendering's own text).  Matching is never changed here.
+export function excerptBaseText(texts, quote, fallback) {
+  const q = normaliseQuote(quote);
+  if (q.length === 0) return fallback;
+  for (const prefix of ["main", "article", "page"]) {
+    const block = texts.find((t) => t.rendering === "html-excerpt" && t.variant === `${prefix}-block-inline`);
+    const every = texts.find((t) => t.rendering === "html-excerpt" && t.variant === `${prefix}-every-tag`);
+    if (block && every && block.text.includes(q) && every.text.includes(q)) return block.text;
+  }
+  return fallback;
+}
+
 // normalise.mjs's shared stripper drops <template>/<noscript> bodies outright.
 // If the full-text renderings did the same, a quote inside <template> would be
 // indistinguishable from a quote that is not there at all.  For the FULL-text
@@ -274,6 +421,7 @@ export function htmlMatchTexts(html) {
       everyTag: stripHtml(without, "every-tag"),
     });
   }
+  texts.push(...excerptRenderingEntries(html));
   return texts;
 }
 
@@ -373,7 +521,8 @@ function classifySource(source, normUrl, page) {
       error: `quote only inside hidden container (${hit.hiddenOnly})`,
     };
   }
-  const excerpt = excerptAround(hit.text, source.quote, 200);
+  const excerptText = hit.rendering === "html" ? excerptBaseText(page.texts, source.quote, hit.text) : hit.text;
+  const excerpt = excerptAround(excerptText, source.quote, 200);
   const r = { ...base, status: 200, cls: CLASSES.OK, rendering: hit.rendering, excerpt, error: null };
   // Which PDF variant matched (layout | plain) is recorded on the excerpt so an
   // auditor sees the extraction path that produced it.

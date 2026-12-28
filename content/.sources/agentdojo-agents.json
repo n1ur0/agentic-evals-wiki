@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "on Attacks and Defenses for LLM Agents, by Edoardo Debenedetti and Jie Zhang and Mislav Balunovi\\'c and Luca Beurer-Kellner and Marc Fischer and Florian Tram\\`er View PDF HTML (experimental) Abstract:AI agents aim to solve complex tasks by combining text-based reasoning with external tool calls. Unfortunately, AI agents are vulnerable to prompt injection attacks where data returned by external tools hijacks the agent to execute malicious tasks. To measure the adversarial robustness of AI age"
+  "excerpt": " Prompt Injection Attacks and Defenses for LLM Agents Authors:Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer, Florian Tramèr View PDF HTML (experimental) Abstract:AI agents aim to solve complex tasks by combining text-based reasoning with external tool calls. Unfortunately, AI agents are vulnerable to prompt injection attacks where data returned by external tools hijacks the agent to execute malicious tasks. To measure the adversarial robustness of AI age"
 }

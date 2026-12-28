@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "rtex vLLM Voyage AI WatsonX Generic Webhook WebSockets xAI (Grok) Provider Integrations Code scanning Model Audit Enterprise Contributing FAQ Release Notes Providers Slack On this page Slack Provider The Slack provider enables human-in-the-loop evaluations by sending prompts to Slack channels or users and collecting responses. This is useful for: Collecting human feedback on AI outputs Comparing human responses with AI responses Building golden datasets from expert feedback Running evaluations with domain experts Prerequis"
+  "excerpt": "Slack Provider The Slack provider enables human-in-the-loop evaluations by sending prompts to Slack channels or users and collecting responses. This is useful for: Collecting human feedback on AI outputs Comparing human responses with AI responses Building golden datasets from expert feedback Running evaluations with domain experts Prerequis"
 }

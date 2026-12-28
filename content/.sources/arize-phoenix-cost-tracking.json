@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "guration Viewing cost data Trace-level costs Span-level costs Session-level costs Experiment-level costs Project-level analytics Next steps Observe Cost tracking Copy pageCopy page Copy pageCopy page Phoenix allows you to track token-based costs for LLM, decision-model, and embedding runs automatically. The costs are calculated from token counts and model pricing data, then rolled up to trace, session, experiment, and project costs. In most cases it is simplest to let Phoenix handle cost calculation"
+  "excerpt": "Observe Cost tracking Phoenix allows you to track token-based costs for LLM, decision-model, and embedding runs automatically. The costs are calculated from token counts and model pricing data, then rolled up to trace, session, experiment, and project costs. In most cases it is simplest to let Phoenix handle cost calculation"
 }

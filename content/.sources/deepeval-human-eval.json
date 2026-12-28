@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "SONFrom JSONLFrom CSV You can pull a dataset from Confident AI in one line of code. from deepeval.dataset import EvaluationDataset dataset = EvaluationDataset() dataset.pull(alias=\"My Evals Dataset\") On Confident AI, failing production traces are routed to the right annotators - engineers, QA, domain experts or PMs - and become goldens in the dataset you pull here. See the Confident AI datasets docs for details. You can loading an existing EvaluationDataset you might have generated elsewhere by supplying a file_path to your .json file as either test cases or go"
+  "excerpt": "ort for loading datasets stored in JSON, JSONL, CSV, and hugging face datasets into an EvaluationDataset as either test cases or goldens. You can pull a dataset from Confident AI in one line of code. On Confident AI, failing production traces are routed to the right annotators - engineers, QA, domain experts or PMs - and become goldens in the dataset you pull here. See the Confident AI datasets docs for details. You can loading an existing EvaluationDataset you might have generated elsewhere by supplying a file_path to your .json file as either test cases or go"
 }

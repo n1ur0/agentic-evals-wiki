@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "Model APIs Components Sandboxes Approvers Hooks Filesystems On this page Overview Agent Basics Example Using Agents Learning More View source Report an issue Agents Using Agents Using Agents Overview Agents combine planning, memory, and tool usage to pursue more complex tasks (e.g. a Capture the Flag challenge). Inspect supports a variety of approaches to agent evaluations, including: Using Inspect's built-in ReAct Agent. Using the Deep Agent for long-horizon tasks with subagent delegation, memory, and plann"
+  "excerpt": "Using Agents Overview Agents combine planning, memory, and tool usage to pursue more complex tasks (e.g. a Capture the Flag challenge). Inspect supports a variety of approaches to agent evaluations, including: Using Inspect's built-in ReAct Agent. Using the Deep Agent for long-horizon tasks with subagent delegation, memory, and plann"
 }

@@ -3,7 +3,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,6 +20,21 @@ const opts = { cssFile: 'assets/style.css', normaliseUrl: (url) => url }
 
 function excerpt(fetchedAt) {
   return { excerpt: 'quoted sentence', fetchedAt, status: 200 }
+}
+
+// path -> sha256 for every file under dir (missing dir -> {}).
+function snapshotDir(dir) {
+  const out = {}
+  const walk = (d) => {
+    if (!existsSync(d)) return
+    for (const name of readdirSync(d).sort()) {
+      const p = path.join(d, name)
+      if (statSync(p).isDirectory()) walk(p)
+      else out[path.relative(dir, p).split(path.sep).join('/')] = createHash('sha256').update(readFileSync(p)).digest('hex')
+    }
+  }
+  walk(dir)
+  return out
 }
 
 function source(id) {
@@ -149,6 +165,7 @@ test('a null evidence value is not required to be a source id', () => {
 
 test('build fails on a fixture whose evidence source is missing from source_ids', { timeout: 180000 }, () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'wiki-n8-'))
+  const distDir = mkdtempSync(path.join(tmpdir(), 'wiki-n8-dist-'))
   try {
     cpSync(path.join(root, 'tools', 'fixtures', 'valid'), dir, { recursive: true })
     const fwPath = path.join(dir, 'frameworks.json')
@@ -163,25 +180,71 @@ test('build fails on a fixture whose evidence source is missing from source_ids'
     fw.source_ids = fw.source_ids.filter((id) => id !== dropped)
     writeFileSync(fwPath, `${JSON.stringify(doc, null, 2)}\n`)
 
+    // Rule 2b rejects the bad entry at validation time, naming both ids.
     const validate = spawnSync(process.execPath, [path.join(root, 'tools', 'validate.mjs')], {
       cwd: root,
       env: { ...process.env, WIKI_CONTENT_DIR: dir },
       encoding: 'utf8',
     })
-    assert.equal(validate.status, 0, validate.stderr)
+    assert.equal(validate.status, 1, validate.stderr)
+    const rule2b = new RegExp(
+      `framework ${fw.id}: rule2b-evidence-subset: evidence\\.model references source "${dropped}" which is not listed in source_ids`,
+    )
+    assert.match(validate.stderr, rule2b)
 
+    // Build never reaches its own late check; it exits with the validator error.
+    const before = snapshotDir(path.join(root, 'dist'))
     const build = spawnSync(process.execPath, [path.join(root, 'scripts', 'build.mjs')], {
       cwd: root,
-      env: { ...process.env, WIKI_CONTENT_DIR: dir },
+      env: { ...process.env, WIKI_CONTENT_DIR: dir, WIKI_DIST_DIR: distDir },
       encoding: 'utf8',
       timeout: 150000,
     })
     const output = `${build.stdout || ''}\n${build.stderr || ''}`
     assert.notEqual(build.status, 0, output)
-    assert.match(output, new RegExp(`framework ${fw.id}: evidence source missing from source_ids:`))
-    assert.match(output, new RegExp(`evidence\\.model=${dropped}`))
-    assert.doesNotMatch(output, /validate: FAILED/)
+    assert.match(output, rule2b)
+    assert.doesNotMatch(output, /evidence source missing from source_ids/)
+    assert.deepEqual(snapshotDir(path.join(root, 'dist')), before, 'real dist/ must be untouched')
   } finally {
     rmSync(dir, { recursive: true, force: true })
+    rmSync(distDir, { recursive: true, force: true })
   }
+})
+
+test('build honours WIKI_DIST_DIR and leaves the real dist/ byte-identical', { timeout: 180000 }, () => {
+  const distDir = mkdtempSync(path.join(tmpdir(), 'wiki-dist-'))
+  const realDist = path.join(root, 'dist')
+  try {
+    const before = snapshotDir(realDist)
+    const build = spawnSync(process.execPath, [path.join(root, 'scripts', 'build.mjs')], {
+      cwd: root,
+      env: {
+        ...process.env,
+        WIKI_CONTENT_DIR: path.join(root, 'tools', 'fixtures', 'valid'),
+        WIKI_DIST_DIR: distDir,
+      },
+      encoding: 'utf8',
+      timeout: 150000,
+    })
+    assert.equal(build.status, 0, `${build.stdout || ''}\n${build.stderr || ''}`)
+    assert.ok(existsSync(path.join(distDir, 'index.html')), 'index.html written to WIKI_DIST_DIR')
+    assert.ok(existsSync(path.join(distDir, 'manifest.json')), 'manifest.json written to WIKI_DIST_DIR')
+    assert.deepEqual(snapshotDir(realDist), before, 'real dist/ must be byte-identical after a temp-dir build')
+  } finally {
+    rmSync(distDir, { recursive: true, force: true })
+  }
+})
+
+test('sources page documents the PDF pdftotext-only / no-browser-Ctrl-F limitation', () => {
+  const { data } = dataset()
+  const withoutPdf = page(renderAll(data, opts), 'sources/index.html')
+  assert.doesNotMatch(withoutPdf, /pdftotext|Ctrl-F/, 'no PDF note when no source excerpt is a PDF')
+  assert.doesNotMatch(withoutPdf, /class="note pdf-note"/)
+
+  data.excerpts.set('s-model', { ...data.excerpts.get('s-model'), rendering: 'pdf' })
+  const html = page(renderAll(data, opts), 'sources/index.html')
+  assert.match(html, /class="note pdf-note"/)
+  assert.match(html, /pdftotext-verified only/)
+  assert.match(html, /no Ctrl-F over PDF text/)
+  assert.match(html, /no in-browser find path/)
 })

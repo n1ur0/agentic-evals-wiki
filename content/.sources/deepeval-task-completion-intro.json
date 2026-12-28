@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "cs AI AgentsChatbotsRAGImagesSafety deepeval includes six metrics for evaluating AI agents. Choose them based on the scope you need: Trajectory metrics evaluate how the full execution works together: Task Completion: Assesses whether the agent successfully completed its task. Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps. Plan Adherence: Assesses whether the agent followed its generated plan during execution. Plan Qu"
+  "excerpt": "ocumentation pages. Default Metrics deepeval includes six metrics for evaluating AI agents. Choose them based on the scope you need: Trajectory metrics evaluate how the full execution works together: Task Completion: Assesses whether the agent successfully completed its task. Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps. Plan Adherence: Assesses whether the agent followed its generated plan during execution. Plan Qu"
 }

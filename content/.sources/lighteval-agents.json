@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "from a template Basic Usage To evaluate GPT-2 on the Truthful QA benchmark with 🤗 Accelerate, run: Copied lighteval accelerate \\ \"model_name=openai-community/gpt2\" \\ truthfulqa:mc Task Specification Tasks have a function applied at the sample level and one at the corpus level. For example, an exact match can be applied per sample, then averaged over the corpus to give the final score samples can be left untouched before applying Corpus BLEU at the corpus level etc. If the "
+  "excerpt": "w task from a template Basic Usage To evaluate GPT-2 on the Truthful QA benchmark with 🤗 Accelerate, run: lighteval accelerate \\ \"model_name=openai-community/gpt2\" \\ truthfulqa:mc Task Specification Tasks have a function applied at the sample level and one at the corpus level. For example, an exact match can be applied per sample, then averaged over the corpus to give the final score samples can be left untouched before applying Corpus BLEU at the corpus level etc. If the "
 }

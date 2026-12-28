@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": " Source Annotation Configuration Next steps Concepts Annotations Copy pageCopy page Copy pageCopy page An annotation is a label, score, or explanation attached to a span, trace, session, or document. Annotations record feedback from people, evaluators, and agents, so you can filter traces by quality and carry that quality into datasets. Annotation Types Depending on what you want to do with your annotations, you may want to configure a rubric for what your annotation represents - e.g. is it a category, number with a range (continuou"
+  "excerpt": "Concepts Annotations An annotation is a label, score, or explanation attached to a span, trace, session, or document. Annotations record feedback from people, evaluators, and agents, so you can filter traces by quality and carry that quality into datasets. Annotation Types Depending on what you want to do with your annotations, you may want to configure a rubric for what your annotation represents - e.g. is it a category, number with a range (continuou"
 }

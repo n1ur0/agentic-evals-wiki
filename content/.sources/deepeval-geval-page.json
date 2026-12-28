@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "rameworks Guardrails Others CLI SettingsEnvironment VariablesTroubleshootingFAQData PrivacyMiscellaneous G-Eval Custom G-Eval Copy MarkdownOpen LLM-as-a-judge Custom Single-turn Multi-turn Multimodal G-Eval is a framework that uses LLM-as-a-judge with chain-of-thoughts (CoT) to evaluate LLM outputs based on ANY custom criteria. The G-Eval metric is the most versatile type of metric deepeval has to offer, and is capable of evaluating almost any use case with human-like accuracy. Usually, a GEval metric w"
+  "excerpt": "Custom G-Eval LLM-as-a-judge Custom Single-turn Multi-turn Multimodal G-Eval is a framework that uses LLM-as-a-judge with chain-of-thoughts (CoT) to evaluate LLM outputs based on ANY custom criteria. The G-Eval metric is the most versatile type of metric deepeval has to offer, and is capable of evaluating almost any use case with human-like accuracy. Usually, a GEval metric w"
 }

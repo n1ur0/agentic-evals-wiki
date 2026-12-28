@@ -60,7 +60,7 @@ for (const [name, expectedFirstLine, expectedErrors] of NEGATIVES) {
     const r = runValidate(join(FIXTURES, name));
     assert.notEqual(r.status, 0, `expected a non-zero exit for ${name}`);
     assert.equal(r.lines[0], expectedFirstLine);
-    const ruleLines = r.lines.filter((l) => /: rule[1-6]-/.test(l));
+    const ruleLines = r.lines.filter((l) => /: rule[1-6][a-z0-9]*-/.test(l));
     assert.equal(ruleLines.length, expectedErrors, r.lines.join("\n"));
     assert.match(r.stderr, /validate: FAILED/);
   });
@@ -71,6 +71,64 @@ function copyValid() {
   cpSync(join(FIXTURES, "valid"), dir, { recursive: true });
   return dir;
 }
+
+test("rule2b: framework evidence id not listed in source_ids names the framework and the id", () => {
+  const dir = copyValid();
+  try {
+    const p = join(dir, "frameworks.json");
+    const doc = JSON.parse(readFileSync(p, "utf8"));
+    const fw = doc.frameworks.find((f) => f.id === "fw-01");
+    assert.deepEqual(fw.source_ids, ["fw-01-s1", "fw-01-s2"], "fixture precondition");
+    fw.evidence.model = "mt-01-src"; // resolves to a real source, but is not in fw-01.source_ids
+    writeFileSync(p, JSON.stringify(doc, null, 2) + "\n");
+    const r = runValidate(dir);
+    assert.equal(r.status, 1);
+    const ruleLines = r.lines.filter((l) => /: rule[1-6][a-z0-9]*-/.test(l));
+    assert.deepEqual(ruleLines, [
+      'framework fw-01: rule2b-evidence-subset: evidence.model references source "mt-01-src" which is not listed in source_ids',
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("rule2b: framework metric_evidence id not listed in source_ids names the framework and the id", () => {
+  const dir = copyValid();
+  try {
+    const p = join(dir, "frameworks.json");
+    const doc = JSON.parse(readFileSync(p, "utf8"));
+    const fw = doc.frameworks.find((f) => f.id === "fw-01");
+    fw.metric_evidence["mt-01"] = "mt-01-src";
+    writeFileSync(p, JSON.stringify(doc, null, 2) + "\n");
+    const r = runValidate(dir);
+    assert.equal(r.status, 1);
+    const ruleLines = r.lines.filter((l) => /: rule[1-6][a-z0-9]*-/.test(l));
+    assert.deepEqual(ruleLines, [
+      'framework fw-01: rule2b-evidence-subset: metric_evidence.mt-01 references source "mt-01-src" which is not listed in source_ids',
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("rule2b: metric evidence id not listed in source_ids names the metric and the id", () => {
+  const dir = copyValid();
+  try {
+    const p = join(dir, "metrics.json");
+    const doc = JSON.parse(readFileSync(p, "utf8"));
+    const metric = doc.metrics.find((m) => m.id === "mt-01");
+    metric.evidence.definition = "fw-01-s1"; // resolves to a source, not in mt-01.source_ids
+    writeFileSync(p, JSON.stringify(doc, null, 2) + "\n");
+    const r = runValidate(dir);
+    assert.equal(r.status, 1);
+    const ruleLines = r.lines.filter((l) => /: rule[1-6][a-z0-9]*-/.test(l));
+    assert.deepEqual(ruleLines, [
+      'metric mt-01: rule2b-evidence-subset: evidence.definition references source "fw-01-s1" which is not listed in source_ids',
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test("excerpt with a non-200 status fails rule 5", () => {
   const dir = copyValid();
@@ -118,7 +176,7 @@ test("duplicate (normalised url, normalised quote) across two ids fails rule 1",
     writeFileSync(join(dir, ".sources", "fw-01-s2.json"), JSON.stringify(ex, null, 2) + "\n");
     const r = runValidate(dir);
     assert.equal(r.status, 1);
-    const ruleLines = r.lines.filter((l) => /: rule[1-6]-/.test(l));
+    const ruleLines = r.lines.filter((l) => /: rule[1-6][a-z0-9]*-/.test(l));
     assert.equal(ruleLines.length, 1, r.lines.join("\n"));
     assert.equal(ruleLines[0], "source fw-01-s2: rule1-schema: duplicate (normalised url, normalised quote) — already source fw-01-s1");
   } finally {
