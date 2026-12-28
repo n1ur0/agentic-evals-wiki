@@ -113,9 +113,9 @@ test('one conflicts entry renders one aside with the note and both source links'
   assert.match(block, /<a class="source-link" href="https:\/\/example\.test\/s-terms">source: Terms page<\/a>/)
   assert.match(block, /<a class="source-link" href="https:\/\/example\.test\/s-docs">source: Docs page<\/a>/)
   assert.equal(block.includes('<blockquote>'), false)
-  const asideAt = html.indexOf('<aside class="conflict">')
-  const capsAt = html.indexOf('<h2>Capabilities</h2>')
-  assert.ok(asideAt !== -1 && asideAt < capsAt)
+  const section = html.match(/<section><h2>Capabilities<\/h2>[\s\S]*?<\/section>/)
+  assert.ok(section, 'capabilities section')
+  assert.ok(section[0].includes(block))
 })
 
 test('bedrock-agentcore-evaluations prose renders no aside when conflicts is absent', () => {

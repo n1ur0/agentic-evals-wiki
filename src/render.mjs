@@ -370,8 +370,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
         main: `<h1>${esc(fw.name)}</h1>
 <p class="lede">${esc(fw.summary)}</p>
 <dl class="rows">${facts.join('')}</dl>
-${conflictHtml}
-<section><h2>Capabilities</h2><dl class="rows">${capHtml}</dl>${noteHtml('Evidence note', fw.evidence_note)}</section>
+<section><h2>Capabilities</h2>${conflictHtml}<dl class="rows">${capHtml}</dl>${noteHtml('Evidence note', fw.evidence_note)}</section>
 <section><h2>Metrics</h2><ul>${metricHtml}</ul></section>
 <section><h2>Strengths</h2><ul>${(fw.strengths || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
 <section><h2>Limitations</h2><ul>${(fw.limitations || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
