@@ -393,11 +393,12 @@
         "arize-phoenix-prebuilt-task-completion",
         "arize-phoenix-prebuilt-tool",
         "arize-phoenix-trajectory",
-        "arize-phoenix-open-source-claim"
+        "arize-phoenix-open-source-claim",
+        "arize-phoenix-managed-platform"
       ],
       "evidence": {
         "license": "arize-phoenix-license",
-        "model": "arize-phoenix-open-source-claim",
+        "model": "arize-phoenix-managed-platform",
         "capabilities.agents": "arize-phoenix-agents",
         "capabilities.trajectory": "arize-phoenix-trajectory",
         "capabilities.llm_judge": "arize-phoenix-llm-judge",
@@ -413,7 +414,7 @@
           "note": "The docs page says \"Phoenix is an open-source platform to trace, evaluate, and improve AI agents.\"; the repository LICENSE file quotes Elastic License 2.0 (ELv2), which is source-available, not OSI-approved. The catalogue records license as Elastic-2.0."
         }
       ],
-      "evidence_note": "trajectory=false is indirect: none of the 729 URLs in the Phoenix docs sitemap or its llms.txt documents a trajectory-level evaluator. 'trajectory' appears only in the ATIF upload and Harbor pages, where an agent trajectory is stored as a trace and the Harbor verifier's reward becomes the evaluation; the trace-level evaluation cookbook entry redirects to the docs home. The cited Harbor line shows Phoenix storing runs, rewards and traces while the verifier grades. model=open-core cites the docs' open-source claim; ELv2 is source-available and Arize AX is the managed product.",
+      "evidence_note": "trajectory=false is indirect: none of the 729 URLs in the Phoenix docs sitemap or its llms.txt documents a trajectory-level evaluator. 'trajectory' appears only in the ATIF upload and Harbor pages, where an agent trajectory is stored as a trace and the Harbor verifier's reward becomes the evaluation; the trace-level evaluation cookbook entry redirects to the docs home. The cited Harbor line shows Phoenix storing runs, rewards and traces while the verifier grades. model=open-core stands on both docs lines together: the open-source claim and \"For a managed platform, use Arize AX.\"",
       "last_verified": "2026-12-28"
     },
     {

@@ -1503,6 +1503,15 @@
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "We publish the dataset and evaluation harness to assist developers and researchers in future work at tbench.ai"
+    },
+    {
+      "id": "arize-phoenix-managed-platform",
+      "publisher": "Arize AI",
+      "title": "What is Arize Phoenix?",
+      "url": "https://arize.com/docs/phoenix",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "For a managed platform, use Arize AX."
     }
   ]
 }
