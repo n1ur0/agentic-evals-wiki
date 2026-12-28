@@ -574,6 +574,65 @@ test("excerpt chrome: stripChromeHtml / excerptBaseText cut the window from the 
   assert.ok(navHit.text.includes(navQ));
 });
 
+test("excerpt chrome: GitHub blob file header (sticky header, size banner, per-file History link) is dropped", () => {
+  const page = html(
+    '<main><div id="StickyHeader" class="StickyHeader__WXzXSk"><nav id="repos-header-breadcrumb"><a href="#">evals</a></nav>' +
+      '<h1 id="file-name-id" class="filenameHeading__MTKryR">README.md</h1><button>Blame</button></div>' +
+      '<div class="d-flex flex-column border rounded-2 tmp-mb-3"><h2 class="sr-only">Latest commit</h2>' +
+      '<a data-component="LinkButton" href="/openai/evals/commits/main/README.md">History</a></div>' +
+      '<div class="d-flex flex-row"><div class="container blobContainer__ds2DJS">' +
+      '<div class="react-code-size-details-banner codeSizeDetails__TwyI5R"><span>101 lines (60 loc) · 6.31 KB</span></div>' +
+      '<div id="repos-sticky-header" class="react-blob-view-header-sticky stickyHeader__iOrrW6">' +
+      '<h1 id="sticky-file-name-id">README.md</h1><a data-component="LinkButton" href="https://github.com/openai/evals/raw/refs/heads/main/README.md" data-testid="raw-button">Raw</a>' +
+      "<span>101 lines (60 loc) · 6.31 KB</span></div>" +
+      "<article class=\"markdown-body\"><h1>OpenAI Evals</h1><p>Lead. The quoted sentence sits in the file body. Tail.</p></article>" +
+      "</div></div></main>",
+  );
+  const q = "The quoted sentence sits in the file body.";
+  const texts = htmlMatchTexts(page);
+  const hit = matchQuote(texts, q);
+  assert.equal(hit.rendering, "html");
+  const base = excerptBaseText(texts, q, hit.text);
+  assert.ok(base.includes(q), "excerpt base still contains the quote");
+  assert.ok(base.includes("OpenAI Evals"), "the file's own heading is article content");
+  for (const chrome of ["README.md", "History", "Raw", "Blame", "101 lines (60 loc)"]) {
+    assert.ok(!base.includes(chrome), `GitHub blob header chrome leaked: ${chrome}`);
+  }
+
+  // A repo-level commit-count link is not the per-file History action and stays.
+  const repoPage = html(
+    '<main><a data-component="LinkButton" href="/openai/evals/commits/main/">691 Commits</a>' +
+      "<p>The quoted sentence sits in the repository landing copy.</p></main>",
+  );
+  const repoQ = "The quoted sentence sits in the repository landing copy.";
+  const repoTexts = htmlMatchTexts(repoPage);
+  const repoHit = matchQuote(repoTexts, repoQ);
+  const repoBase = excerptBaseText(repoTexts, repoQ, repoHit.text);
+  assert.ok(repoBase.includes("691 Commits"), "a repository-level history link is not file-header chrome");
+});
+
+test("excerpt chrome: AWS docs banner and breadcrumbs before div#main-content are dropped", () => {
+  const page = html(
+    '<body class="awsdocs"><div class="awsdocs-container">' +
+      '<p><a href="built-in-evaluators-overview.md">View a markdown version of this page</a></p>' +
+      "<awsdocs-header></awsdocs-header>" +
+      '<div id="main"><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a>' +
+      '<a href="/bedrock-agentcore/index.html">Amazon Web Services</a><a href="what-is.html">Developer Guide</a></div>' +
+      '<div id="main-content" class="awsui-util-container"><div id="main-col-body"><h1 class="topictitle">Built-in evaluators</h1>' +
+      "<p>Lead sentence. The AWS quoted sentence must be found here. Tail sentence.</p></div></div></div></div></body>",
+  );
+  const q = "The AWS quoted sentence must be found here.";
+  const texts = htmlMatchTexts(page);
+  const hit = matchQuote(texts, q);
+  assert.equal(hit.rendering, "html");
+  const base = excerptBaseText(texts, q, hit.text);
+  assert.ok(base.includes(q), "excerpt base still contains the quote");
+  assert.ok(base.includes("Built-in evaluators"), "the page title inside #main-content is content");
+  for (const chrome of ["View a markdown version", "Documentation", "Amazon Web Services", "Developer Guide"]) {
+    assert.ok(!base.includes(chrome), `AWS docs banner chrome leaked: ${chrome}`);
+  }
+});
+
 test("fetch-sources: excerpt drops page chrome around the quote; a chrome-only quote still writes its sentence", async () => {
   const page = html(
     '<header><nav>Site banner Docs Blog Pricing</nav><button>Copy page</button></header>' +

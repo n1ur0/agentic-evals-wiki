@@ -29,11 +29,13 @@
 //
 // Excerpt chrome removal: matching is unchanged, but the ±200 char excerpt
 // window is cut from a chrome-reduced rendering of the content scope
-// (<main>, else a unique <article>, else the whole page with header/footer
-// dropped) when the quote survives that reduction.  nav/aside/button, role
-// landmarks, aria-hidden, sr-only/visually-hidden and skip-link elements are
-// dropped.  If the quote is not in the reduced text the excerpt falls back to
-// the matched rendering, so no excerpt can lose the sentence it quotes.
+// (<main>, else a unique <article>, else an element with id="main-content",
+// else the whole page with header/footer dropped) when the quote survives
+// that reduction.  nav/aside/button, role landmarks, aria-hidden,
+// sr-only/visually-hidden, skip-link, sticky-header bands, file-size banners
+// and per-file History action links are dropped.  If the quote is not in the
+// reduced text the excerpt falls back to the matched rendering, so no excerpt
+// can lose the sentence it quotes.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
@@ -263,6 +265,15 @@ export function visibleHtmlTexts(html) {
 const CHROME_TAGS_PAGE = new Set(["nav", "aside", "header", "footer", "button"]);
 const CHROME_TAGS_SCOPED = new Set(["nav", "aside", "button"]);
 const CHROME_ROLES = new Set(["navigation", "banner", "contentinfo", "complementary", "search", "dialog", "region"]);
+// Class tokens that name viewport chrome rather than article text: screen-
+// reader helpers, skip links, sticky-header bands (a header pinned to the
+// viewport — e.g. GitHub's blob header shows the file name, line/size stats
+// and Raw/Blame actions above the file) and file-size/line-count banners.
+const CHROME_CLASS = /sr-only|visually-?hidden|^skip|^sticky-?header|^react-code-size-details|^codeSizeDetails|^code-size-details/i;
+const CHROME_ID = /sticky-?header/i;
+// A GitHub "History" action link (data-component="LinkButton") that points at
+// the commit log of a single file: /<owner>/<repo>/commits/<ref>/<path>.
+const FILE_HISTORY_HREF = /\/commits\/[^/?#]+\/.+/;
 
 function attrValue(attrs, name) {
   const m = attrs.match(
@@ -281,8 +292,14 @@ function chromePredicate(scoped) {
     if (role !== null && CHROME_ROLES.has(role.trim().toLowerCase())) return true;
     const label = attrValue(attrs, "aria-label");
     if (label !== null && /^skip to /i.test(label.trim())) return true;
+    const id = attrValue(attrs, "id");
+    if (id !== null && CHROME_ID.test(id)) return true;
     const cls = attrValue(attrs, "class");
-    if (cls !== null && cls.split(/\s+/).some((t) => /sr-only|visually-?hidden|^skip/i.test(t))) return true;
+    if (cls !== null && cls.split(/\s+/).some((t) => CHROME_CLASS.test(t))) return true;
+    if (tag === "a" && attrValue(attrs, "data-component") === "LinkButton") {
+      const href = attrValue(attrs, "href") ?? "";
+      if (FILE_HISTORY_HREF.test(href)) return true;
+    }
     return false;
   };
 }
@@ -357,6 +374,15 @@ function contentScope(html) {
     const start = articles[0].index + articles[0][0].length;
     return { kind: "article", html: html.slice(start, elementEnd(html, "article", start)) };
   }
+  // Docs sites without <main>/<article> often mark the content host by id
+  // (e.g. AWS docs: div#main-content inside div#main, after the page banner
+  // and breadcrumbs).  Scoping to it keeps those banners out of the window.
+  const mainContent = /<([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*\bid="main-content"[^>]*>/i.exec(html);
+  if (mainContent) {
+    const start = mainContent.index + mainContent[0].length;
+    const tag = mainContent[1].toLowerCase();
+    return { kind: "main-content", html: html.slice(start, elementEnd(html, tag, start)) };
+  }
   return { kind: "page", html };
 }
 
@@ -380,7 +406,7 @@ function excerptRenderingEntries(html) {
 export function excerptBaseText(texts, quote, fallback) {
   const q = normaliseQuote(quote);
   if (q.length === 0) return fallback;
-  for (const prefix of ["main", "article", "page"]) {
+  for (const prefix of ["main", "article", "main-content", "page"]) {
     const block = texts.find((t) => t.rendering === "html-excerpt" && t.variant === `${prefix}-block-inline`);
     const every = texts.find((t) => t.rendering === "html-excerpt" && t.variant === `${prefix}-every-tag`);
     if (block && every && block.text.includes(q) && every.text.includes(q)) return block.text;
