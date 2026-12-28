@@ -27,6 +27,17 @@
 // query, aria-hidden or off-screen position cannot be seen without a browser —
 // the rendered Ctrl-F gate at QA covers those.
 //
+// Deterministic rendering selection: given the same page bytes the recorded
+// rendering is always the first that matches in the fixed order
+// html -> pdf -> discourse-md -> script-payload (never a later one, regardless
+// of the order texts were produced).  When the html rendering finds the quote,
+// script-payload is never recorded.  GitHub serves a blob page in two shapes:
+// rendered line-numbered HTML, or a JSON-only shell whose file lines live in
+// the embedded `react-app.embeddedData` payload ("rawLines").  When only the
+// payload matches AND the page carries that embedded blob data, the result
+// records rendering "script-payload" with variant "blob-json-only" so an
+// auditor can see why the excerpt is JSON text rather than rendered lines.
+//
 // Excerpt chrome removal: matching is unchanged, but the ±200 char excerpt
 // window is cut from a chrome-reduced rendering of the content scope
 // (<main>, else a unique <article>, else an element with id="main-content",
@@ -52,7 +63,8 @@ import {
 export const USER_AGENT = "Mozilla/5.0 (compatible; agentic-evals-wiki-verify/1.0; quote verification)";
 export const FETCH_TIMEOUT_MS = 30_000;
 export const MAX_RETRY_WAIT_MS = 30_000;
-export const RENDERINGS = ["html", "pdf", "script-payload", "discourse-md"];
+// Fixed match priority order (deterministic given the same page bytes).
+export const RENDERINGS = ["html", "pdf", "discourse-md", "script-payload"];
 export const DEFAULT_CONCURRENCY = 6;
 export const SAFE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -466,9 +478,10 @@ async function renderingsFor(url, buf, fetchImpl) {
     return texts;
   }
   const html = buf.toString("utf8");
+  // Fixed order: html -> discourse-md -> script-payload (pdf is the buffer
+  // branch above).  matchQuote scans by rendering name in RENDERINGS order, so
+  // this push order only keeps the texts array legible.
   texts.push(...htmlMatchTexts(html));
-  const payload = scriptPayloadText(html);
-  if (payload) texts.push({ rendering: "script-payload", variant: "payload", text: payload });
   if (looksLikeDiscourse(html)) {
     const mdUrl = discourseMdUrl(url);
     if (mdUrl) {
@@ -482,7 +495,23 @@ async function renderingsFor(url, buf, fetchImpl) {
       }
     }
   }
+  const payload = scriptPayloadText(html);
+  if (payload) {
+    texts.push({
+      rendering: "script-payload",
+      variant: hasGithubBlobPayload(html) ? "blob-json-only" : "payload",
+      text: payload,
+    });
+  }
   return texts;
+}
+
+// GitHub's blob view embeds the file's raw lines as JSON in a <script> block
+// ("rawLines" under "codeViewBlobLayoutRoute.StyledBlob").  A page carrying
+// that shape but no rendered lines is the JSON-only blob variant.
+function hasGithubBlobPayload(html) {
+  const scripts = [...String(html).matchAll(/<script[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+  return scripts.some((m) => /"rawLines"\s*:|codeViewBlobLayoutRoute/.test(m[1]));
 }
 
 async function loadPage(url, fetchImpl) {
@@ -516,7 +545,10 @@ export function matchQuote(texts, quote) {
     );
     return { rendering: null, hiddenOnly: hiding ? hiding.variant : "hidden" };
   }
-  for (const name of ["pdf", "script-payload", "discourse-md"]) {
+  // First matching rendering in the fixed priority order wins; a later
+  // rendering never overrides an earlier hit (html was checked above).
+  for (const name of RENDERINGS) {
+    if (name === "html") continue;
     for (const t of texts) {
       if (t.rendering === name && t.text.includes(q)) return { rendering: name, variant: t.variant, text: t.text };
     }
@@ -550,9 +582,12 @@ function classifySource(source, normUrl, page) {
   const excerptText = hit.rendering === "html" ? excerptBaseText(page.texts, source.quote, hit.text) : hit.text;
   const excerpt = excerptAround(excerptText, source.quote, 200);
   const r = { ...base, status: 200, cls: CLASSES.OK, rendering: hit.rendering, excerpt, error: null };
-  // Which PDF variant matched (layout | plain) is recorded on the excerpt so an
-  // auditor sees the extraction path that produced it.
+  // Which variant matched is recorded on the excerpt so an auditor sees the
+  // extraction path that produced it: PDF layout | plain, and the GitHub blob
+  // JSON-only shape (script-payload with embedded "rawLines").  A generic
+  // script-payload match carries no variant marker.
   if (hit.rendering === "pdf" && hit.variant) r.variant = hit.variant;
+  if (hit.rendering === "script-payload" && hit.variant === "blob-json-only") r.variant = hit.variant;
   return r;
 }
 

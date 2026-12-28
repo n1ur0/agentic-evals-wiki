@@ -7,8 +7,8 @@ except `fetch-sources.mjs` / `verify-sources.mjs` (both opt-in, run explicitly).
 | --- | --- |
 | `validate.mjs` | Offline content gate over `$WIKI_CONTENT_DIR` (rules 1–6). Exit 0 prints counts, exit 1 prints every failure as `<kind> <id>: <rule>: <detail>`. |
 | `normalise.mjs` | URL / quote normalisation shared by the validator and the excerpt fetcher. |
-| `sources-core.mjs` | Source fetch + excerpt extraction (HTML, PDF, script-payload, discourse-md). |
-| `fetch-sources.mjs`, `verify-sources.mjs` | Write / read-only verify `content/.sources/<id>.json`. |
+| `sources-core.mjs` | Source fetch + excerpt extraction (HTML, PDF, discourse-md, script-payload, deterministic priority order `html → pdf → discourse-md → script-payload`; a GitHub blob JSON-only match records `script-payload` + `variant: "blob-json-only"`). |
+| `fetch-sources.mjs`, `verify-sources.mjs` | Write / read-only verify `content/.sources/<id>.json`. `fetch-sources` is idempotent: an excerpt with the same url/rendering/variant/text and quote is left byte-identical (`fetchedAt` preserved); the report is `written N / unchanged M / kept-old K`. |
 | `budgets.mjs` | CSS / JS / font size budgets over `dist/`. |
 | `version.mjs` | `toolsVersion()` — sha256 over every `tools/*.mjs` (sorted, BOM-stripped, CRLF→LF). |
 | `fixtures/` | Content fixtures for the validator tests: `valid` plus one negative per rule. |

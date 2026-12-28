@@ -74,7 +74,7 @@ const AGENTS = ["native", "partial", "none"];
 const CAPABILITIES = ["agents", "trajectory", "llm_judge", "human_eval"];
 const CATEGORIES = ["outcome", "process", "judge-quality", "efficiency", "safety"];
 // kept in sync with tools/sources-core.mjs RENDERINGS
-const RENDERINGS = ["html", "pdf", "script-payload", "discourse-md"];
+const RENDERINGS = ["html", "pdf", "discourse-md", "script-payload"];
 const FW_EVIDENCE_KEYS = [
   "license",
   "model",

@@ -169,7 +169,7 @@ test("fetch-sources: clean page exits 0 and writes an excerpt with status 200", 
         const r = await runScript(FETCH_SOURCES, dir);
         assert.equal(r.status, 0, r.stdout + r.stderr);
         assert.ok(r.lines.includes(`s1 | ${url} | 200 | ok | ${TODAY}`), r.stdout);
-        assert.match(r.stdout, /fetch-sources: written 1 \/ kept-old 0/);
+        assert.match(r.stdout, /fetch-sources: written 1 \/ unchanged 0 \/ kept-old 0/);
         const ex = excerptOf(dir, "s1");
         assert.equal(ex.url, url);
         assert.equal(ex.status, 200);
@@ -196,7 +196,7 @@ test("fetch-sources: mutated quote exits 1 and writes nothing", async () => {
         const r = await runScript(FETCH_SOURCES, dir);
         assert.equal(r.status, 1, r.stdout + r.stderr);
         assert.ok(r.lines.includes(`s1 | ${url} | 200 | quote-missing | ${TODAY}`), r.stdout);
-        assert.match(r.stdout, /fetch-sources: written 0 \/ kept-old 1 \(s1\)/);
+        assert.match(r.stdout, /fetch-sources: written 0 \/ unchanged 0 \/ kept-old 1 \(s1\)/);
         assert.equal(existsSync(join(dir, ".sources", "s1.json")), false);
       } finally {
         rmSync(dir, { recursive: true, force: true });
@@ -259,7 +259,7 @@ test("fetch-sources: an HTML quote must survive BOTH tag strippers", async () =>
         assert.ok(r.lines.includes(`s-both | ${url} | 200 | ok | ${TODAY}`), r.stdout);
         assert.ok(r.lines.includes(`s-every-only | ${url} | 200 | quote-missing | ${TODAY}`), r.stdout);
         assert.ok(r.lines.includes(`s-block-only | ${url} | 200 | quote-missing | ${TODAY}`), r.stdout);
-        assert.match(r.stdout, /written 1 \/ kept-old 2 \(s-every-only, s-block-only\)/);
+        assert.match(r.stdout, /written 1 \/ unchanged 0 \/ kept-old 2 \(s-every-only, s-block-only\)/);
         assert.equal(excerptOf(dir, "s-both").rendering, "html");
         assert.equal(existsSync(join(dir, ".sources", "s-every-only.json")), false);
         assert.equal(existsSync(join(dir, ".sources", "s-block-only.json")), false);
@@ -284,6 +284,7 @@ test("fetch-sources: quote inside a script payload records rendering script-payl
         assert.equal(r.status, 0, r.stdout + r.stderr);
         const ex = excerptOf(dir, "s1");
         assert.equal(ex.rendering, "script-payload");
+        assert.equal("variant" in ex, false, "a generic script payload is not the GitHub blob JSON-only variant");
         assert.ok(ex.excerpt.includes("the payload carries this sentence"));
       } finally {
         rmSync(dir, { recursive: true, force: true });
@@ -776,7 +777,7 @@ test("fetch-sources: hidden-only quotes are quote-missing (exit 1, never written
         assert.ok(r.lines.includes("s-display | quote-missing (hidden-only: display:none)"), r.stdout);
         assert.ok(r.lines.includes("s-template | quote-missing (hidden-only: template)"), r.stdout);
         assert.ok(!r.lines.some((l) => l.includes("s-visible") && l.includes("hidden-only")), r.stdout);
-        assert.match(r.stdout, /fetch-sources: written 3 \/ kept-old 2 \(s-display, s-template\)/);
+        assert.match(r.stdout, /fetch-sources: written 3 \/ unchanged 0 \/ kept-old 2 \(s-display, s-template\)/);
         for (const id of ["s-visible", "s-details", "s-both"]) {
           const ex = excerptOf(dir, id);
           assert.equal(ex.rendering, "html");
@@ -817,6 +818,195 @@ test("verify-sources: hidden-only quote is quote-missing (exit 1), prints `(hidd
         assert.match(r.stdout, /verify-sources: 2 sources — 1 ok, 1 quote-missing, 0 http-error, 0 network-error — exit 1/);
         assert.match(r.stdout, /verify-sources: failed ids: s-hidden/);
         assert.equal(hashTree(dir), before, "verify-sources must never write to the content dir");
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+// ── B5: deterministic rendering selection + idempotent fetch-sources ─────────
+
+const BLOB_QUOTE = 'Licensed under the Apache License, Version 2.0 (the "License");';
+const BLOB_RENDERED = readFileSync(join(HERE, "fixtures", "github-blob", "rendered.html"), "utf8");
+const BLOB_JSON_ONLY = readFileSync(join(HERE, "fixtures", "github-blob", "json-only.html"), "utf8");
+
+// Serves `bodies` round-robin: one body per request, alternating on repeat.
+function blobServer(bodies) {
+  let i = 0;
+  return (req, res) => {
+    const body = bodies[i++ % bodies.length];
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(body);
+  };
+}
+
+test("rendering order: fixed priority html -> pdf -> discourse-md -> script-payload (first match wins)", () => {
+  const q = "the fixed priority sentence";
+  const script = { rendering: "script-payload", variant: "blob-json-only", text: `prefix ${q} suffix` };
+  const discourse = { rendering: "discourse-md", variant: "md", text: `prefix ${q} suffix` };
+  const pdf = { rendering: "pdf", variant: "layout", text: `prefix ${q} suffix` };
+  // discourse-md beats script-payload regardless of array order
+  assert.equal(matchQuote([script, discourse], q).rendering, "discourse-md");
+  assert.equal(matchQuote([discourse, script], q).rendering, "discourse-md");
+  // pdf beats discourse-md and script-payload
+  assert.equal(matchQuote([script, discourse, pdf], q).rendering, "pdf");
+  assert.equal(matchQuote([pdf, script, discourse], q).rendering, "pdf");
+  // html beats every later rendering even when the payload also carries the quote
+  const htmlTexts = htmlMatchTexts(html(`<p>${q}</p>`));
+  assert.equal(matchQuote([script, discourse, ...htmlTexts], q).rendering, "html");
+});
+
+test("fetch-sources: GitHub blob rendering follows the page bytes, not request order (rendered lines vs JSON-only)", async () => {
+  // Same URL, two page shapes, served first-request-first in both orders.
+  for (const bodies of [
+    [BLOB_RENDERED, BLOB_JSON_ONLY],
+    [BLOB_JSON_ONLY, BLOB_RENDERED],
+  ]) {
+    await withServer(blobServer(bodies), async (base) => {
+      const url = `${base}/harbor-framework/terminal-bench-1/blob/main/LICENSE`;
+      for (const body of bodies) {
+        const dir = makeContentDir([{ id: "s-blob", url, quote: BLOB_QUOTE }]);
+        try {
+          const r = await runScript(FETCH_SOURCES, dir);
+          assert.equal(r.status, 0, r.stdout + r.stderr);
+          assert.match(r.stdout, /fetch-sources: written 1 \/ unchanged 0 \/ kept-old 0/);
+          const ex = excerptOf(dir, "s-blob");
+          assert.equal(ex.url, url);
+          assert.ok(ex.excerpt.includes(BLOB_QUOTE), ex.excerpt);
+          if (body === BLOB_RENDERED) {
+            assert.equal(ex.rendering, "html");
+            assert.equal("variant" in ex, false, "script-payload must never be recorded when the html rendering matches");
+          } else {
+            assert.equal(ex.rendering, "script-payload");
+            assert.equal(ex.variant, "blob-json-only");
+          }
+        } finally {
+          rmSync(dir, { recursive: true, force: true });
+        }
+      }
+    });
+  }
+});
+
+test("fetch-sources: re-run on unchanged pages preserves fetchedAt, leaves bytes intact and reports unchanged", async () => {
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(req.url === "/json-only" ? BLOB_JSON_ONLY : BLOB_RENDERED);
+    },
+    async (base) => {
+      const dir = makeContentDir([
+        { id: "s-rendered", url: `${base}/blob/main/LICENSE`, quote: BLOB_QUOTE },
+        { id: "s-json-only", url: `${base}/json-only`, quote: BLOB_QUOTE },
+      ]);
+      try {
+        const first = await runScript(FETCH_SOURCES, dir);
+        assert.equal(first.status, 0, first.stdout + first.stderr);
+        assert.match(first.stdout, /fetch-sources: written 2 \/ unchanged 0 \/ kept-old 0/);
+        // age both excerpts so a rewrite would be observable
+        for (const id of ["s-rendered", "s-json-only"]) {
+          const ex = excerptOf(dir, id);
+          ex.fetchedAt = "2020-01-01";
+          writeFileSync(join(dir, ".sources", `${id}.json`), JSON.stringify(ex, null, 2) + "\n");
+        }
+        const before = hashTree(dir);
+        const second = await runScript(FETCH_SOURCES, dir);
+        assert.equal(second.status, 0, second.stdout + second.stderr);
+        assert.match(second.stdout, /fetch-sources: written 0 \/ unchanged 2 \/ kept-old 0/);
+        assert.equal(hashTree(dir), before, "unchanged excerpts must be left byte-identical");
+        assert.equal(excerptOf(dir, "s-rendered").fetchedAt, "2020-01-01");
+        assert.equal(excerptOf(dir, "s-rendered").rendering, "html");
+        assert.equal(excerptOf(dir, "s-json-only").fetchedAt, "2020-01-01");
+        assert.equal(excerptOf(dir, "s-json-only").rendering, "script-payload");
+        assert.equal(excerptOf(dir, "s-json-only").variant, "blob-json-only");
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+test("fetch-sources: a re-run that would flip the rendering rewrites the excerpt and reports written", async () => {
+  let shape = "html";
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(shape === "json-only" ? BLOB_JSON_ONLY : BLOB_RENDERED);
+    },
+    async (base) => {
+      const url = `${base}/blob/main/LICENSE`;
+      const dir = makeContentDir([{ id: "s-blob", url, quote: BLOB_QUOTE }]);
+      try {
+        const first = await runScript(FETCH_SOURCES, dir);
+        assert.equal(first.status, 0, first.stdout + first.stderr);
+        assert.match(first.stdout, /written 1 \/ unchanged 0 \/ kept-old 0/);
+        const ex = excerptOf(dir, "s-blob");
+        assert.equal(ex.rendering, "html");
+        ex.fetchedAt = "2020-01-01";
+        writeFileSync(join(dir, ".sources", "s-blob.json"), JSON.stringify(ex, null, 2) + "\n");
+
+        // html -> script-payload (JSON-only page bytes) rewrites
+        shape = "json-only";
+        const second = await runScript(FETCH_SOURCES, dir);
+        assert.equal(second.status, 0, second.stdout + second.stderr);
+        assert.match(second.stdout, /written 1 \/ unchanged 0 \/ kept-old 0/);
+        const flipped = excerptOf(dir, "s-blob");
+        assert.equal(flipped.rendering, "script-payload");
+        assert.equal(flipped.variant, "blob-json-only");
+        assert.equal(flipped.fetchedAt, TODAY);
+        assert.ok(flipped.excerpt.includes(BLOB_QUOTE));
+
+        // script-payload -> html (rendered page bytes) rewrites back, variant gone
+        shape = "html";
+        const third = await runScript(FETCH_SOURCES, dir);
+        assert.equal(third.status, 0, third.stdout + third.stderr);
+        assert.match(third.stdout, /written 1 \/ unchanged 0 \/ kept-old 0/);
+        const back = excerptOf(dir, "s-blob");
+        assert.equal(back.rendering, "html");
+        assert.equal("variant" in back, false);
+        assert.ok(back.excerpt.includes(BLOB_QUOTE));
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+test("fetch-sources: an excerpt that lacks the quote, has a stale variant or no fetchedAt is rewritten", async () => {
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(BLOB_RENDERED);
+    },
+    async (base) => {
+      const url = `${base}/blob/main/LICENSE`;
+      const dir = makeContentDir([
+        { id: "s-stale-excerpt", url, quote: BLOB_QUOTE },
+        { id: "s-stale-variant", url, quote: BLOB_QUOTE },
+        { id: "s-no-date", url, quote: BLOB_QUOTE },
+      ]);
+      try {
+        const first = await runScript(FETCH_SOURCES, dir);
+        assert.equal(first.status, 0, first.stdout + first.stderr);
+        const good = excerptOf(dir, "s-stale-excerpt");
+        writeFileSync(
+          join(dir, ".sources", "s-stale-excerpt.json"),
+          JSON.stringify({ ...good, excerpt: "stale excerpt without the sentence" }, null, 2) + "\n",
+        );
+        writeFileSync(
+          join(dir, ".sources", "s-stale-variant.json"),
+          JSON.stringify({ ...good, variant: "block-inline" }, null, 2) + "\n",
+        );
+        const { fetchedAt, ...noDate } = good;
+        writeFileSync(join(dir, ".sources", "s-no-date.json"), JSON.stringify(noDate, null, 2) + "\n");
+
+        const second = await runScript(FETCH_SOURCES, dir);
+        assert.equal(second.status, 0, second.stdout + second.stderr);
+        assert.match(second.stdout, /written 3 \/ unchanged 0 \/ kept-old 0/);
+        assert.equal("variant" in excerptOf(dir, "s-stale-variant"), false);
+        assert.equal(excerptOf(dir, "s-no-date").fetchedAt, TODAY);
+        assert.ok(excerptOf(dir, "s-stale-excerpt").excerpt.includes(BLOB_QUOTE));
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }
