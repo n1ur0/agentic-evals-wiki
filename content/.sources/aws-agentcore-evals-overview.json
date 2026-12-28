@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "y standards before and after deployment. AgentCore Evaluations integrates with popular agent frameworks including Strands and LangGraph with OpenTelemetry and OpenInference instrumentation libraries. Under the hood, traces from these agents are converted to a unified format and scored using LLM-as-a-Judge techniques for both built-in and custom evaluators. Each evaluator has a unique Amazon Resource Name (ARN) and resource policy attached to it. Evaluator ARNs follow these formats: arn:aws:bedrock-agentcore:::evaluator/Builtin.Helpfulness (for built-in"
+}

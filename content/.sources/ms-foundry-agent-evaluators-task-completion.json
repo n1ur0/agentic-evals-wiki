@@ -1,0 +1,7 @@
+{
+  "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "pose Output Task Completion (preview) System evaluation Assessing end-to-end task success in workflow automation, goal-oriented AI interactions, or any scenario where full task completion is critical Measures if the agent completed the requested task with a usable deliverable that meets all user requirements Binary: Pass/Fail Customer Satisfaction (preview) System evaluation Measuring overall user satisfaction across a conversation, detecting user frustration Measures holistic user satisfaction across si"
+}

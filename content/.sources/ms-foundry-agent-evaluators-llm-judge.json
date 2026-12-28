@@ -1,0 +1,7 @@
+{
+  "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "n an evaluation. Not available Output Quality (preview) System and quality evaluation Assessing response quality and task outcomes across several dimensions while reducing evaluation cost and latency Batches Fluency, Coherence, Intent Resolution, Task Adherence, Groundedness, and Task Completion into one LLM judge call Composite: component scores with Pass/Fail Tool Use Quality (preview) Process evaluation Assessing the complete tool-use process while reducing evaluation cost and latency Batches Tool Call Accuracy,"
+}

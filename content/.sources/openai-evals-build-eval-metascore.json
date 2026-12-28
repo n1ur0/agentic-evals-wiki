@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ts_labeled.jsonl, which are not used by the joke-fruits eval but are used by the joke-fruits-meta meta-eval right below it . After running the meta-eval, e.g., oaieval gpt-3.5-turbo joke-fruits-meta, the report will output metascore/ accuracies, which should be close to \"1.0\" for a good model-graded eval. Criteria for contributing an eval Important: if you are contributing code, make sure to run pip install pre-commit; pre-commit install before committing and pushing to ensure that black, isort, and a"
+}

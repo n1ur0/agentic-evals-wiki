@@ -136,6 +136,7 @@
         "arize-phoenix",
         "deepeval",
         "langfuse",
+        "microsoft-foundry",
         "weave"
       ],
       "source_ids": [
@@ -143,6 +144,7 @@
         "deepeval-task-completion-intro",
         "deepeval-task-completion-selfexplain",
         "langfuse-agent-eval-task-completion",
+        "ms-foundry-agent-evaluators-task-completion",
         "weave-agent-evals-task-completion"
       ],
       "evidence": {
@@ -170,9 +172,11 @@
         "LLM-judge based, so judge alignment matters"
       ],
       "framework_ids": [
+        "bedrock-agentcore-evaluations",
         "ragas"
       ],
       "source_ids": [
+        "aws-agentcore-blog-goal-success",
         "ragas-agents-goal-accuracy",
         "ragas-agents-goal-accuracy-with-reference"
       ],
@@ -204,14 +208,18 @@
       ],
       "framework_ids": [
         "arize-phoenix",
+        "bedrock-agentcore-evaluations",
         "deepeval",
+        "microsoft-foundry",
         "mlflow",
         "ragas"
       ],
       "source_ids": [
         "arize-phoenix-prebuilt-tool",
+        "aws-agentcore-blog-tool-use",
         "deepeval-tool-correctness-intro",
         "mlflow-tool-correctness",
+        "ms-foundry-agent-evaluators-tool-call-accuracy",
         "ragas-agents-tool-call-accuracy",
         "ragas-agents-tool-call-accuracy-formula"
       ],
@@ -241,10 +249,12 @@
         "LLM-judge based; verdicts vary with the judge model"
       ],
       "framework_ids": [
+        "bedrock-agentcore-evaluations",
         "deepeval",
         "promptfoo"
       ],
       "source_ids": [
+        "aws-agentcore-blog-tool-use",
         "deepeval-argument-correctness-intro",
         "promptfoo-expected-tool-args"
       ],
@@ -369,9 +379,11 @@
         "Requires trajectory capture or tracing instrumentation"
       ],
       "framework_ids": [
+        "bedrock-agentcore-evaluations",
         "promptfoo"
       ],
       "source_ids": [
+        "aws-agentcore-blog-trajectory",
         "promptfoo-expected-tool-args",
         "promptfoo-expected-tool-sequence",
         "promptfoo-expected-trajectory-used"
@@ -437,6 +449,7 @@
       "framework_ids": [
         "langfuse",
         "mlflow",
+        "openai-evals",
         "ragas"
       ],
       "source_ids": [
@@ -444,6 +457,7 @@
         "langfuse-score-analytics-kappa",
         "mlflow-judge-alignment",
         "mtbench-arxiv-abstract-agreement",
+        "openai-evals-build-eval-metascore",
         "ragas-align-llm-judge"
       ],
       "evidence": {
@@ -477,6 +491,7 @@
         "inspect-ai",
         "langfuse",
         "lighteval",
+        "openai-evals",
         "promptfoo"
       ],
       "source_ids": [
@@ -484,6 +499,7 @@
         "inspect-scorers-model-graded-qa",
         "langfuse-llm-as-a-judge",
         "lighteval-metric-list-llm-judge",
+        "openai-evals-build-eval-rubric",
         "promptfoo-expected-llm-rubric"
       ],
       "evidence": {

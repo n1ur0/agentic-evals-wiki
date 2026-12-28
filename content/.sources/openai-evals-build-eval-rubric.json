@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " specify the parameters of your eval. See humor.yaml for an example. Note that, even if you are creating a new YAML, you may find it easiest to copy an existing YAML as a starting point. For example, model-graded evals which check a model completion against a rubric can copy closedqa.yaml and just edit the args. Next, you will create your dataset and register your eval, as described above. See joke_fruits_labeled.jsonl and joke-fruits, for example. Note that it is recommended to speci"
+}

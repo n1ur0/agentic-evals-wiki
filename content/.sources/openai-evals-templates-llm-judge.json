@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " use in our eval. You should use your best judgment when deciding between custom eval logic, using a basic eval template, or using model-graded evals as described next. The model-graded eval template In cases where the desired model response can contain significant variation, such as answering an open-ended question, we have found that using the model to grade itself is a viable strategy for automated evaluation. In general, the evaluation model and the model being evaluated don't have to be the same, though we will assume that they are here for ease of explanation. modelgraded/classify.py:ModelBasedClassify "
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "scores converted to binary scores based on thresholds). These evaluators support two best practices for agent evaluation: System evaluation - to examine the end-to-end outcomes of the agentic system. Process evaluation - to verify the step-by-step execution to achieve the outcomes. Evaluator Best practice Use when Purpose Output Task Completion (preview) System evaluation Assessing end-to-end task success in workflow automation, goal-oriented AI interactions, or any scenario wh"
+}

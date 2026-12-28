@@ -869,6 +869,182 @@
         "capabilities.human_eval": "agentharm-arxiv-html-harm-score"
       },
       "last_verified": "2026-12-28"
+    },
+    {
+      "id": "openai-evals",
+      "name": "OpenAI Evals",
+      "org": "OpenAI",
+      "kind": "eval-framework",
+      "website": "https://github.com/openai/evals",
+      "repo": "https://github.com/openai/evals",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Open-source framework and eval registry from OpenAI: basic match templates plus model-graded (LLM-judge) templates such as closedqa, fact and battle, with meta-evals scored against human-provided choice labels.",
+      "capabilities": {
+        "agents": "none",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "rubric-llm-judge",
+        "judge-human-agreement"
+      ],
+      "metric_evidence": {
+        "rubric-llm-judge": "openai-evals-build-eval-rubric",
+        "judge-human-agreement": "openai-evals-build-eval-metascore"
+      },
+      "strengths": [
+        "Registry of ready-made evals plus no-code YAML templates for basic and model-graded evals",
+        "Meta-eval workflow checks a model-graded eval against human-provided choice labels via metascore accuracy"
+      ],
+      "limitations": [
+        "Evaluates single model completions: the repo has no agent loop, sandboxed tools or trajectory scoring",
+        "No human-in-the-loop scoring mode; human labels exist only as offline choice labels for meta-evals",
+        "README now points new users to Evals in the OpenAI Dashboard, and evals with custom code are not being accepted"
+      ],
+      "source_ids": [
+        "openai-evals-build-eval-choice-labels",
+        "openai-evals-build-eval-metascore",
+        "openai-evals-build-eval-rubric",
+        "openai-evals-license",
+        "openai-evals-readme-scope",
+        "openai-evals-repo-about",
+        "openai-evals-templates-llm-judge",
+        "openai-evals-templates-modelgraded"
+      ],
+      "evidence": {
+        "license": "openai-evals-license",
+        "model": "openai-evals-repo-about",
+        "capabilities.agents": "openai-evals-readme-scope",
+        "capabilities.trajectory": "openai-evals-readme-scope",
+        "capabilities.llm_judge": "openai-evals-templates-llm-judge",
+        "capabilities.human_eval": "openai-evals-templates-modelgraded"
+      },
+      "evidence_note": "agents=none, trajectory=false and human_eval=false are indirect: the cited pages describe evals over single model completions graded by a model, and no page implements an agent loop, trajectory scoring or a human-in-the-loop scoring mode. Human labels appear only as choice labels for meta-evals (openai-evals-build-eval-choice-labels).",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "id": "microsoft-foundry",
+      "name": "Microsoft Foundry (agent evaluators)",
+      "org": "Microsoft",
+      "kind": "judge-service",
+      "website": "https://learn.microsoft.com/en-us/azure/foundry/",
+      "repo": null,
+      "license": null,
+      "model": "commercial",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Microsoft Foundry ships built-in LLM-judge evaluators for agents: Task Completion, Tool Call Accuracy, Task Adherence and Task Navigation Efficiency score an agent's trace for outcome and process quality.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-completion",
+        "tool-call-accuracy"
+      ],
+      "metric_evidence": {
+        "task-completion": "ms-foundry-agent-evaluators-task-completion",
+        "tool-call-accuracy": "ms-foundry-agent-evaluators-tool-call-accuracy"
+      },
+      "strengths": [
+        "Hosted built-in agent evaluators take agent messages as input and return binary Pass/Fail scores",
+        "Separates system evaluation (end-to-end outcome) from process evaluation (step-by-step tool use)"
+      ],
+      "limitations": [
+        "Commercial Azure service: runs are billed as Azure consumption and several agent evaluators are in preview",
+        "Scored by a model (composite evaluators use a GPT-5.6-family model as the LLM judge); no human scoring mode is documented"
+      ],
+      "source_ids": [
+        "ms-foundry-agent-evaluators-llm-judge",
+        "ms-foundry-agent-evaluators-observability",
+        "ms-foundry-agent-evaluators-process",
+        "ms-foundry-agent-evaluators-task-completion",
+        "ms-foundry-agent-evaluators-tool-call-accuracy",
+        "ms-foundry-agent-evaluators-unit-tests",
+        "ms-foundry-billing"
+      ],
+      "evidence": {
+        "license": "ms-foundry-billing",
+        "model": "ms-foundry-billing",
+        "capabilities.agents": "ms-foundry-agent-evaluators-observability",
+        "capabilities.trajectory": "ms-foundry-agent-evaluators-process",
+        "capabilities.llm_judge": "ms-foundry-agent-evaluators-llm-judge",
+        "capabilities.human_eval": "ms-foundry-agent-evaluators-unit-tests"
+      },
+      "evidence_note": "license=null and model=commercial cite the official billing page: Foundry bills the underlying Azure services and models, and no open-source licence is published for the hosted evaluators. human_eval=false is indirect: evaluators take agent messages and output Pass/Fail scores, with no human annotation step documented.",
+      "last_verified": "2026-12-28"
+    },
+    {
+      "id": "bedrock-agentcore-evaluations",
+      "name": "Amazon Bedrock AgentCore Evaluations",
+      "org": "Amazon Web Services",
+      "kind": "judge-service",
+      "website": "https://aws.amazon.com/bedrock/agentcore/",
+      "repo": null,
+      "license": null,
+      "model": "commercial",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Managed LLM-as-a-judge service: AgentCore Evaluations scores agent traces with built-in, DeepEval/AutoEval or custom evaluators covering goal success, tool selection and parameter accuracy, and trajectory checks.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "agent-goal-accuracy",
+        "argument-correctness",
+        "tool-call-accuracy",
+        "trajectory-match"
+      ],
+      "metric_evidence": {
+        "agent-goal-accuracy": "aws-agentcore-blog-goal-success",
+        "argument-correctness": "aws-agentcore-blog-tool-use",
+        "tool-call-accuracy": "aws-agentcore-blog-tool-use",
+        "trajectory-match": "aws-agentcore-blog-trajectory"
+      },
+      "strengths": [
+        "Hosted judge service: traces from OpenTelemetry-instrumented agents are scored with built-in, third-party or custom evaluators",
+        "Covers session-level goal success, tool selection and parameter accuracy, and ground-truth trajectory order checks"
+      ],
+      "limitations": [
+        "Commercial AWS service with consumption-based pricing; evaluations are billed per orchestration task",
+        "No human scoring mode documented; evaluators use predefined evaluator models and prompt templates",
+        "Third-party DeepEval and AutoEval evaluators are hosted too, but AWS makes quality claims only for its built-in evaluators"
+      ],
+      "source_ids": [
+        "aws-agentcore-blog-builtin",
+        "aws-agentcore-blog-goal-success",
+        "aws-agentcore-blog-tool-use",
+        "aws-agentcore-blog-trajectory",
+        "aws-agentcore-builtin-overview",
+        "aws-agentcore-builtin-overview-models",
+        "aws-agentcore-evals-overview",
+        "aws-agentcore-pricing",
+        "aws-agentcore-third-party-evaluators",
+        "aws-agentcore-wa-evaluation-service"
+      ],
+      "evidence": {
+        "license": "aws-agentcore-pricing",
+        "model": "aws-agentcore-pricing",
+        "capabilities.agents": "aws-agentcore-builtin-overview",
+        "capabilities.trajectory": "aws-agentcore-blog-trajectory",
+        "capabilities.llm_judge": "aws-agentcore-evals-overview",
+        "capabilities.human_eval": "aws-agentcore-builtin-overview-models"
+      },
+      "evidence_note": "license=null and model=commercial cite the official AgentCore pricing page: consumption-based pricing and no open-source licence published for the hosted evaluators. human_eval=false is indirect: built-in evaluators use predefined evaluator models and prompt templates, with no human scoring mode documented.",
+      "last_verified": "2026-12-28"
     }
   ]
 }

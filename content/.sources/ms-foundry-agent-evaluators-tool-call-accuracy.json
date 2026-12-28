@@ -1,0 +1,7 @@
+{
+  "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ary: Pass/Fail based on threshold (1-5 scale) Tool Call Accuracy Process evaluation Overall tool call quality assessment in agent systems with tool integration, API interactions to complete its tasks Measures whether the agent made the right tool calls with correct parameters to complete its task Binary: Pass/Fail based on threshold (1-5 scale) Tool Selection Process evaluation Validating tool choice quality in orchestration platforms, ensuring efficient tool usage without redundancy Measures"
+}

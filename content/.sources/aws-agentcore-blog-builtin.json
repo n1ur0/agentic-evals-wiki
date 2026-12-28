@@ -1,0 +1,7 @@
+{
+  "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "mental model that makes evaluation useful. The rest of this post is about what AgentCore gives you to execute it. The evaluator catalog AgentCore has a broad catalog of evaluators from three sources: Built-in evaluators are authored and quality-tested by AWS. You reference them by their ID (Builtin.GoalSuccessRate, Builtin.Helpfulness, and 13 more) and the service handles everything else. They are benchmarked for reliability and cover the common dimension"
+}

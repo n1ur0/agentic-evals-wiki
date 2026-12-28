@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/third-party-evaluators.html",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " existing evaluator's logic-a built-in or a managed third-party evaluator-on your own model and inference. For more information, see Custom evaluators derived from a base evaluator. Evaluator quality AgentCore built-in evaluators are tested and benchmarked for performance. DeepEval and AutoEval are open source evaluators, and we don't make claims about their quality. Topics Evaluator identity Discover available evaluators Managed third-party evaluators Custom evaluators derived from a base evaluator Results Available evaluators Console Evaluator identity Two fiel"
+}

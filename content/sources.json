@@ -1250,6 +1250,231 @@
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "Phoenix is an open-source platform to trace, evaluate, and improve AI agents."
+    },
+    {
+      "id": "openai-evals-repo-about",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals — repository description (About)",
+      "url": "https://github.com/openai/evals",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Evals is a framework for evaluating LLMs and LLM systems, and an open-source registry of benchmarks."
+    },
+    {
+      "id": "openai-evals-license",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals LICENSE.md (MIT License)",
+      "url": "https://github.com/openai/evals/blob/main/LICENSE.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "openai-evals-readme-scope",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals README — OpenAI Evals",
+      "url": "https://github.com/openai/evals/blob/main/README.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Evals provide a framework for evaluating large language models (LLMs) or systems built using LLMs."
+    },
+    {
+      "id": "openai-evals-templates-llm-judge",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals docs — Existing templates for evals: The model-graded eval template",
+      "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "In cases where the desired model response can contain significant variation, such as answering an open-ended question, we have found that using the model to grade itself is a viable strategy for automated evaluation."
+    },
+    {
+      "id": "openai-evals-templates-modelgraded",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals docs — Existing templates for evals: model-graded scoring",
+      "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "we get the model's completion to the original prompt, wrap it in an evaluation prompt, and get the model's completion to the evaluation prompt, which we parse into our metrics of interest."
+    },
+    {
+      "id": "openai-evals-build-eval-rubric",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals docs — Building an eval: For model-graded evals, a step-by-step workflow",
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "model-graded evals which check a model completion against a rubric can copy closedqa.yaml"
+    },
+    {
+      "id": "openai-evals-build-eval-metascore",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals docs — Building an eval: meta-eval metascore",
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "the report will output metascore/ accuracies, which should be close to \"1.0\" for a good model-graded eval."
+    },
+    {
+      "id": "openai-evals-build-eval-choice-labels",
+      "publisher": "OpenAI — openai/evals repository",
+      "title": "openai/evals docs — Building an eval: choice labels",
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "\"choice labels\", which are basically human-provided labels for which evaluation choice the model should have made"
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-observability",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — overview",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Agent evaluators provide systematic observability into agentic workflows by measuring quality, safety, and performance."
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-process",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — system and process evaluation",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Process evaluation - to verify the step-by-step execution to achieve the outcomes."
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-llm-judge",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — composite evaluators (LLM judge call)",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Batches Fluency, Coherence, Intent Resolution, Task Adherence, Groundedness, and Task Completion into one LLM judge call"
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-unit-tests",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — built-in agent evaluators",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Foundry provides built-in agent evaluators that function like unit tests for agentic systems—they take agent messages as input and output binary Pass/Fail scores"
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-task-completion",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — Task Completion",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Measures if the agent completed the requested task with a usable deliverable that meets all user requirements"
+    },
+    {
+      "id": "ms-foundry-agent-evaluators-tool-call-accuracy",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Agent evaluators for generative AI — Tool Call Accuracy",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Measures whether the agent made the right tool calls with correct parameters to complete its task"
+    },
+    {
+      "id": "ms-foundry-billing",
+      "publisher": "Microsoft Learn — Microsoft Foundry docs",
+      "title": "Billing concepts for Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/billing-concepts",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Microsoft Foundry bills you for the underlying Azure services and models that you use."
+    },
+    {
+      "id": "aws-agentcore-evals-overview",
+      "publisher": "AWS — Amazon Bedrock AgentCore Developer Guide",
+      "title": "Evaluate agent performance with Amazon Bedrock AgentCore Evaluations",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Under the hood, traces from these agents are converted to a unified format and scored using LLM-as-a-Judge techniques for both built-in and custom evaluators."
+    },
+    {
+      "id": "aws-agentcore-builtin-overview",
+      "publisher": "AWS — Amazon Bedrock AgentCore Developer Guide",
+      "title": "Built-in evaluators — Amazon Bedrock AgentCore",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Built-in evaluators in AgentCore Evaluations provide pre-configured evaluators for assessing your agents."
+    },
+    {
+      "id": "aws-agentcore-builtin-overview-models",
+      "publisher": "AWS — Amazon Bedrock AgentCore Developer Guide",
+      "title": "Built-in evaluators — predefined evaluator models and prompt templates",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/built-in-evaluators-overview.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "These evaluators use predefined evaluator models and prompt templates that have been optimized for common evaluation scenarios."
+    },
+    {
+      "id": "aws-agentcore-pricing",
+      "publisher": "AWS — Amazon Bedrock AgentCore pricing",
+      "title": "Amazon Bedrock AgentCore pricing",
+      "url": "https://aws.amazon.com/bedrock/agentcore/pricing/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Amazon Bedrock AgentCore offers flexible, consumption-based pricing with no upfront commitments or minimum fees."
+    },
+    {
+      "id": "aws-agentcore-wa-evaluation-service",
+      "publisher": "AWS — Well-Architected Agentic AI Lens",
+      "title": "AGENTOPS06-BP02 Evaluate and track ongoing agent performance",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops06-bp02.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Amazon Bedrock AgentCore Evaluations is an evaluation service for continuous assessment."
+    },
+    {
+      "id": "aws-agentcore-third-party-evaluators",
+      "publisher": "AWS — Amazon Bedrock AgentCore Developer Guide",
+      "title": "Third-party evaluators — Amazon Bedrock AgentCore",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/third-party-evaluators.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AgentCore built-in evaluators are tested and benchmarked for performance. DeepEval and AutoEval are open source evaluators, and we don’t make claims about their quality."
+    },
+    {
+      "id": "aws-agentcore-blog-builtin",
+      "publisher": "AWS Machine Learning Blog",
+      "title": "The agent evaluation playbook: Built-in, DeepEval, and AutoEval on Amazon Bedrock AgentCore Evaluations — the evaluator catalog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+      "accessed": "2026-12-28",
+      "tier": "official-blog",
+      "quote": "Built-in evaluators are authored and quality-tested by AWS."
+    },
+    {
+      "id": "aws-agentcore-blog-goal-success",
+      "publisher": "AWS Machine Learning Blog",
+      "title": "The agent evaluation playbook — Built-in evaluators: GoalSuccessRate (goal completion)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+      "accessed": "2026-12-28",
+      "tier": "official-blog",
+      "quote": "which looks at the whole session and asks whether the user’s goal was met."
+    },
+    {
+      "id": "aws-agentcore-blog-tool-use",
+      "publisher": "AWS Machine Learning Blog",
+      "title": "The agent evaluation playbook — Built-in evaluators: ToolSelectionAccuracy and ToolParameterAccuracy",
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+      "accessed": "2026-12-28",
+      "tier": "official-blog",
+      "quote": "which check whether the agent picked the right tool and passed it the right arguments."
+    },
+    {
+      "id": "aws-agentcore-blog-trajectory",
+      "publisher": "AWS Machine Learning Blog",
+      "title": "The agent evaluation playbook — Built-in evaluators: trajectory checks",
+      "url": "https://aws.amazon.com/blogs/machine-learning/the-agent-evaluation-playbook-built-in-deepeval-and-autoeval-on-agentcore/",
+      "accessed": "2026-12-28",
+      "tier": "official-blog",
+      "quote": "They compare the agent’s actual tool path against the one you expected."
     }
   ]
 }
