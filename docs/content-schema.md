@@ -8,7 +8,8 @@ The wiki is built from three JSON documents under `content/` (override with
 - `metrics.json` — `{ "metrics": Metric[] }`
 - `sources.json` — `{ "sources": Source[] }`
 
-`tools/validate.mjs` is the schema gate (`rule1-schema` … `rule6-tiers`).
+`tools/validate.mjs` is the schema gate (`rule1-schema`, `rule2-resolution`,
+`rule2b-evidence-subset`, `rule2c-conflicts` … `rule6-tiers`).
 `scripts/build.mjs` runs it before rendering, and `src/render.mjs` turns the
 records into static HTML. Every field below is required unless marked
 **optional**.
@@ -92,6 +93,73 @@ Example (source object):
 }
 ```
 
+## `framework.conflicts` (array, optional)
+
+Makes "sources disagree" an explicit, validated field so the site never infers
+a conflict from prose. A text match cannot tell the subject apart (AgentCore
+Evaluations' third-party evaluators page says "open source" about DeepEval and
+AutoEval, not about itself).
+
+Absent by default (omit the key entirely); when no framework carries it the
+built pages are byte-identical to a build without it. Shape:
+
+```json
+"conflicts": [
+  {
+    "field": "license",
+    "source_ids": ["arize-phoenix-license", "arize-phoenix-open-source-claim"],
+    "note": "The docs page calls Phoenix an open-source platform; the LICENSE file quotes Elastic License 2.0 (ELv2). The catalogue records Elastic-2.0."
+  }
+]
+```
+
+Example (framework object, abridged):
+
+```json
+{
+  "id": "arize-phoenix",
+  "license": "Elastic-2.0",
+  "source_ids": ["arize-phoenix-license", "arize-phoenix-open-source-claim"],
+  "evidence": { "license": "arize-phoenix-license" },
+  "conflicts": [
+    {
+      "field": "license",
+      "source_ids": ["arize-phoenix-license", "arize-phoenix-open-source-claim"],
+      "note": "The docs page calls Phoenix an open-source platform; the LICENSE file quotes Elastic License 2.0 (ELv2). The catalogue records Elastic-2.0."
+    }
+  ]
+}
+```
+
+Validation (`rule2c-conflicts`; every error names the framework id, the entry
+index `conflicts[i]` and the offending value):
+
+- `conflicts` is absent, or a non-empty array. `null`, a non-array and `[]` are
+  rejected.
+- Each entry is an object with exactly the keys `field`, `source_ids`, `note`;
+  unknown keys and missing keys are rejected.
+- `field`: non-empty string of at most 80 chars; a dotted path into the
+  framework record that must resolve — intermediate segments must be objects
+  and the final key must exist (its value may be `null`). The same `field`
+  twice in one framework is rejected.
+- `source_ids`: array of at least 2 unique non-empty strings; every id must be
+  listed in the framework's `source_ids` (same semantics as
+  `rule2b-evidence-subset`) and the referenced source's `tier` must be in
+  `OFFICIAL_TIERS`.
+- `OFFICIAL_TIERS` = `official-docs`, `official-repo`, `official-blog` — the
+  tier set `disagreement()` in `src/render.mjs` (a437bfa) treats as official
+  (its predicate is `tier.startsWith("official-")`); the heuristic has no
+  explicit tier list, so the set is derived from the rule 1 tier enum and
+  mirrored as `OFFICIAL_TIERS` in `tools/validate.mjs`.
+- `note`: non-empty string of at most 600 chars.
+
+Rendered as one 'Sources disagree' aside per entry in the framework's Capabilities section: the note, then one link per source id. Nothing fires from prose.
+
+Until the frontend card replaces it, `src/render.mjs` still renders the
+temporary licence-gated `disagreement()` heuristic (Phoenix shape:
+`evidence.license` quotes a non-OSI licence — Elastic License / ELv2 — and
+another official cited quote says "open-source").
+
 ## Records at a glance
 
 ### Source
@@ -124,9 +192,11 @@ Example (source object):
 | `source_ids` | string[] | ≥ 1; must include every evidence and metric_evidence source id |
 | `evidence` | `{ license, model, capabilities.agents, capabilities.trajectory, capabilities.llm_judge, capabilities.human_eval }` | each a source id |
 | `evidence_note` | string, optional | ≤ 600 chars |
+| `conflicts` | array, optional | `[{ field, source_ids, note }]`; see `framework.conflicts` above; `rule2c-conflicts` |
 | `last_verified` | `YYYY-MM-DD` | not in the future |
 
-A framework page's "sources disagree" aside is not a content field. `src/render.mjs` renders it only when `evidence.license` quotes a non-OSI licence (Elastic License / ELv2) and a different official cited quote says "open-source" — Phoenix, where the docs say "open-source platform" and the LICENSE file is Elastic License 2.0. A quote or a limitation that says "open source" about some other tool does not render the aside: the match cannot tell the subject apart (AgentCore Evaluations' third-party evaluators page says that about DeepEval and AutoEval). An explicit `conflicts: [{ field, source_ids (≥ 2), note }]` field is not in this schema.
+A framework page's "sources disagree" aside comes from the explicit `conflicts`
+field (above), never from prose.
 
 ### Metric
 
@@ -150,3 +220,10 @@ in the future), `rendering` (`html` | `pdf` | `script-payload` |
 `discourse-md`), `status` (must be `200`), `excerpt` (non-empty string
 containing the source's normalised quote). Regenerate with
 `npm run fetch:sources`; check read-only with `npm run verify:sources`.
+
+## Rendered-check standard
+
+1. A reader opens the cited source and presses Ctrl-F with no clicks; cite dedicated pages, never tabbed landing pages.
+2. Cut quotes to contiguous plain-text clauses — window.find cannot cross inline <code> boundaries.
+3. PDF sources have no DOM in the Chrome PDF plugin: their excerpts are pdftotext-verified only and the Sources page labels them so.
+4. Run an exhaustive window.find sweep over every html excerpt before any freeze.

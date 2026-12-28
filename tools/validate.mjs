@@ -25,6 +25,12 @@
 //   2b rule2b-evidence-subset  every evidence.* / metric_evidence.* id is also
 //                      listed in that entry's source_ids (mirrors build.mjs N8
 //                      check so a bad entry fails here, naming both ids)
+//   2c rule2c-conflicts  optional framework.conflicts array: each entry is
+//                      { field, source_ids, note } with field a resolvable
+//                      dotted path (<= 80 chars, unique per framework),
+//                      source_ids >= 2 unique ids listed in the framework's
+//                      source_ids whose source tier is in OFFICIAL_TIERS, and
+//                      a non-empty note (<= 600 chars)
 //   3 rule3-symmetry   framework.metric_ids <-> metric.framework_ids
 //   4 rule4-minima     dataset and per-row minimum counts
 //   5 rule5-hermetic   every source has a committed excerpt, status 200, whose
@@ -39,6 +45,7 @@ import { normaliseQuote, normaliseUrl } from "./normalise.mjs";
 const RULE1 = "rule1-schema";
 const RULE2 = "rule2-resolution";
 const RULE2B = "rule2b-evidence-subset";
+const RULE2C = "rule2c-conflicts";
 const RULE3 = "rule3-symmetry";
 const RULE4 = "rule4-minima";
 const RULE5 = "rule5-hermetic";
@@ -47,6 +54,11 @@ const RULE6 = "rule6-tiers";
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIERS = ["official-docs", "official-repo", "official-blog", "third-party"];
+// Mirrors disagreement() in src/render.mjs (a437bfa), which treats a source as
+// official iff String(s.tier).startsWith("official-"); the heuristic has no
+// explicit list, so the set is derived from the rule 1 TIERS enum.
+const OFFICIAL_TIERS = TIERS.filter((t) => t.startsWith("official-"));
+const CONFLICT_KEYS = ["field", "source_ids", "note"];
 const KINDS = ["eval-framework", "benchmark-harness", "observability", "judge-service"];
 const TOOLING_KINDS = ["eval-framework", "observability", "judge-service"];
 const MODELS = ["open-source", "open-core", "commercial"];
@@ -418,6 +430,109 @@ export function validateContent(contentDir) {
   }
   for (const m of metricById.values()) {
     checkEvidenceSubset("metric", m, [["evidence", m.evidence]]);
+  }
+
+  // ── rule 2c: framework.conflicts ──────────────────────────────────────────
+  // "sources disagree" is an explicit, validated field so the site never
+  // infers a conflict from prose.  Every error names the framework id, the
+  // entry index (conflicts[i]) and the offending value.
+  const resolvesPath = (obj, path) => {
+    let cur = obj;
+    for (const seg of path.split(".")) {
+      if (!isObj(cur) || !Object.prototype.hasOwnProperty.call(cur, seg)) return false;
+      cur = cur[seg];
+    }
+    return true;
+  };
+  for (const f of frameworkById.values()) {
+    if (!Object.prototype.hasOwnProperty.call(f, "conflicts")) continue;
+    const conflicts = f.conflicts;
+    if (!Array.isArray(conflicts) || conflicts.length === 0) {
+      add("framework", f.id, RULE2C, `conflicts must be a non-empty array (got ${JSON.stringify(conflicts)})`);
+      continue;
+    }
+    const seenFields = new Map();
+    conflicts.forEach((entry, i) => {
+      const at = `conflicts[${i}]`;
+      if (!isObj(entry)) {
+        add("framework", f.id, RULE2C, `${at} must be an object (got ${JSON.stringify(entry)})`);
+        return;
+      }
+      for (const k of Object.keys(entry)) {
+        if (!CONFLICT_KEYS.includes(k)) add("framework", f.id, RULE2C, `${at} has unknown key ${JSON.stringify(k)}`);
+      }
+      for (const k of CONFLICT_KEYS) {
+        if (!Object.prototype.hasOwnProperty.call(entry, k)) add("framework", f.id, RULE2C, `${at}.${k} missing`);
+      }
+      if (Object.prototype.hasOwnProperty.call(entry, "field")) {
+        const field = entry.field;
+        if (!isNonEmptyStr(field)) {
+          add("framework", f.id, RULE2C, `${at}.field must be a non-empty string (got ${JSON.stringify(field)})`);
+        } else if (charLen(field) > 80) {
+          add("framework", f.id, RULE2C, `${at}.field is ${charLen(field)} chars, cap is 80 (got ${JSON.stringify(field)})`);
+        } else if (seenFields.has(field)) {
+          add("framework", f.id, RULE2C, `${at}.field ${JSON.stringify(field)} is a duplicate (already conflicts[${seenFields.get(field)}])`);
+        } else {
+          seenFields.set(field, i);
+          if (!resolvesPath(f, field)) {
+            add("framework", f.id, RULE2C, `${at}.field ${JSON.stringify(field)} does not resolve on the framework record`);
+          }
+        }
+      }
+      if (Object.prototype.hasOwnProperty.call(entry, "source_ids")) {
+        const sids = entry.source_ids;
+        if (!Array.isArray(sids)) {
+          add("framework", f.id, RULE2C, `${at}.source_ids must be an array (got ${JSON.stringify(sids)})`);
+        } else {
+          let idsWellFormed = true;
+          sids.forEach((sid, j) => {
+            if (!isNonEmptyStr(sid)) {
+              add("framework", f.id, RULE2C, `${at}.source_ids[${j}] must be a non-empty string (got ${JSON.stringify(sid)})`);
+              idsWellFormed = false;
+            }
+          });
+          if (sids.length < 2) {
+            add("framework", f.id, RULE2C, `${at}.source_ids must have at least 2 ids (got ${JSON.stringify(sids)})`);
+          }
+          const seen = new Set();
+          sids.forEach((sid, j) => {
+            if (!isNonEmptyStr(sid)) return;
+            if (seen.has(sid)) add("framework", f.id, RULE2C, `${at}.source_ids[${j}] ${JSON.stringify(sid)} is a duplicate id`);
+            else seen.add(sid);
+          });
+          if (idsWellFormed) {
+            const listed = Array.isArray(f.source_ids) ? f.source_ids.filter(isStr) : [];
+            sids.forEach((sid, j) => {
+              if (!listed.includes(sid)) {
+                add("framework", f.id, RULE2C, `${at}.source_ids[${j}] ${JSON.stringify(sid)} is not listed in framework source_ids`);
+                return;
+              }
+              const src = sourceById.get(sid);
+              if (!src) {
+                add("framework", f.id, RULE2C, `${at}.source_ids[${j}] ${JSON.stringify(sid)} does not resolve to a source`);
+                return;
+              }
+              if (!OFFICIAL_TIERS.includes(src.tier)) {
+                add(
+                  "framework",
+                  f.id,
+                  RULE2C,
+                  `${at}.source_ids[${j}] ${JSON.stringify(sid)} has tier ${JSON.stringify(src.tier)} — must be one of ${OFFICIAL_TIERS.join(" | ")}`,
+                );
+              }
+            });
+          }
+        }
+      }
+      if (Object.prototype.hasOwnProperty.call(entry, "note")) {
+        const note = entry.note;
+        if (!isNonEmptyStr(note)) {
+          add("framework", f.id, RULE2C, `${at}.note must be a non-empty string (got ${JSON.stringify(note)})`);
+        } else if (charLen(note) > 600) {
+          add("framework", f.id, RULE2C, `${at}.note is ${charLen(note)} chars, cap is 600 (got ${JSON.stringify(note)})`);
+        }
+      }
+    });
   }
 
   // ── rule 3: symmetry ──────────────────────────────────────────────────────
