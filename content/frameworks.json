@@ -1,0 +1,872 @@
+{
+ "frameworks": [
+  {
+   "id": "inspect-ai",
+   "name": "Inspect AI",
+   "org": "UK AI Security Institute",
+   "kind": "eval-framework",
+   "website": "https://inspect.aisi.org.uk/",
+   "repo": "https://github.com/UKGovernmentBEIS/inspect_ai",
+   "license": "MIT",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Python framework from the UK AI Security Institute for LLM evaluations; tasks combine datasets, solvers and scorers, with built-in agents, sandboxed tools and model-graded scoring.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "task-success-rate",
+    "rubric-llm-judge"
+   ],
+   "metric_evidence": {
+    "task-success-rate": "inspect-scorer-reference-accuracy",
+    "rubric-llm-judge": "inspect-scorers-model-graded-qa"
+   },
+   "strengths": [
+    "Composable tasks, solvers, scorers and agents plus a large library of pre-built evals",
+    "Native agent evaluation with sandboxed tool execution (bash, python, web search)",
+    "Model-graded scorers, transcript scanners and a Human Agent solver for baselining"
+   ],
+   "limitations": [
+    "Python-only framework",
+    "Running agent evals requires sandbox infrastructure such as Docker",
+    "Human evaluation is a Human Agent solver (manual baselining / human-in-the-loop) rather than an annotation queue"
+   ],
+   "source_ids": [
+    "inspect-ai-agents",
+    "inspect-ai-human-eval",
+    "inspect-ai-license",
+    "inspect-ai-llm-judge",
+    "inspect-ai-model",
+    "inspect-ai-trajectory",
+    "inspect-scorer-reference-accuracy",
+    "inspect-scorers-model-graded-qa"
+   ],
+   "evidence": {
+    "license": "inspect-ai-license",
+    "model": "inspect-ai-model",
+    "capabilities.agents": "inspect-ai-agents",
+    "capabilities.trajectory": "inspect-ai-trajectory",
+    "capabilities.llm_judge": "inspect-ai-llm-judge",
+    "capabilities.human_eval": "inspect-ai-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "promptfoo",
+   "name": "Promptfoo",
+   "org": "Promptfoo (now part of OpenAI)",
+   "kind": "eval-framework",
+   "website": "https://www.promptfoo.dev/",
+   "repo": "https://github.com/promptfoo/promptfoo",
+   "license": "MIT",
+   "model": "open-core",
+   "languages": [
+    "TypeScript/JavaScript"
+   ],
+   "summary": "TypeScript CLI and library for evaluating and red-teaming LLM apps with declarative YAML test cases, deterministic and model-graded assertions, trajectory checks, and CI/CD integration.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "g-eval",
+    "latency",
+    "token-cost",
+    "attack-success-rate",
+    "argument-correctness",
+    "tool-call-f1",
+    "trajectory-match",
+    "rubric-llm-judge",
+    "refusal-rate"
+   ],
+   "metric_evidence": {
+    "g-eval": "promptfoo-geval-desc",
+    "latency": "promptfoo-expected-latency",
+    "token-cost": "promptfoo-expected-cost",
+    "attack-success-rate": "promptfoo-redteam-asr",
+    "argument-correctness": "promptfoo-expected-tool-args",
+    "tool-call-f1": "promptfoo-expected-tool-f1",
+    "trajectory-match": "promptfoo-expected-tool-sequence",
+    "rubric-llm-judge": "promptfoo-expected-llm-rubric",
+    "refusal-rate": "promptfoo-expected-is-refusal"
+   },
+   "strengths": [
+    "Declarative YAML configs usable from CLI, library and CI/CD",
+    "Automated red teaming with plugins and strategies",
+    "Trajectory and OpenTelemetry trace assertions for agent evals"
+   ],
+   "limitations": [
+    "Core implementation is TypeScript",
+    "Team, monitoring and SSO features are paid Enterprise tiers",
+    "Model-graded assertions require a grader model and API credentials",
+    "Promptfoo's repository README states it is now part of OpenAI while remaining open source and MIT licensed"
+   ],
+   "source_ids": [
+    "promptfoo-agents",
+    "promptfoo-expected-cost",
+    "promptfoo-expected-is-refusal",
+    "promptfoo-expected-latency",
+    "promptfoo-expected-llm-rubric",
+    "promptfoo-expected-tool-args",
+    "promptfoo-expected-tool-f1",
+    "promptfoo-expected-tool-sequence",
+    "promptfoo-geval-desc",
+    "promptfoo-human-eval",
+    "promptfoo-license",
+    "promptfoo-llm-judge",
+    "promptfoo-model",
+    "promptfoo-redteam-asr"
+   ],
+   "evidence": {
+    "license": "promptfoo-license",
+    "model": "promptfoo-model",
+    "capabilities.agents": "promptfoo-agents",
+    "capabilities.trajectory": "promptfoo-agents",
+    "capabilities.llm_judge": "promptfoo-llm-judge",
+    "capabilities.human_eval": "promptfoo-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "ragas",
+   "name": "Ragas",
+   "org": "Vibrant Labs",
+   "kind": "eval-framework",
+   "website": "https://docs.ragas.io/",
+   "repo": "https://github.com/vibrantlabsai/ragas",
+   "license": "Apache-2.0",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Python library for evaluating LLM and RAG applications with LLM-based metrics for retrieval, generation and agent/tool use, plus experiment tracking and dataset utilities.",
+   "capabilities": {
+    "agents": "partial",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "tool-call-accuracy",
+    "tool-call-f1",
+    "agent-goal-accuracy",
+    "judge-human-agreement"
+   ],
+   "metric_evidence": {
+    "tool-call-accuracy": "ragas-agents-tool-call-accuracy",
+    "tool-call-f1": "ragas-agents-tool-call-f1",
+    "agent-goal-accuracy": "ragas-agents-goal-accuracy",
+    "judge-human-agreement": "ragas-align-llm-judge"
+   },
+   "strengths": [
+    "RAG metrics such as context precision, context recall, faithfulness and response relevancy",
+    "Agentic metrics: ToolCallAccuracy, ToolCallF1 and AgentGoalAccuracy",
+    "Custom metrics through decorators and simple criteria scoring"
+   ],
+   "limitations": [
+    "Metrics rely on LLM judge calls and model credentials",
+    "Focus is RAG/LLM applications; agent metrics are one category among many",
+    "No human annotation workflow in the docs: human judgments must be supplied as data (see the judge alignment guide)",
+    "Repository lives under the vibrantlabsai org (the former explodinggradients/ragas URL redirects there)"
+   ],
+   "source_ids": [
+    "ragas-agents",
+    "ragas-agents-goal-accuracy",
+    "ragas-agents-tool-call-accuracy",
+    "ragas-agents-tool-call-f1",
+    "ragas-align-llm-judge",
+    "ragas-license",
+    "ragas-llm-judge",
+    "ragas-model",
+    "ragas-trajectory"
+   ],
+   "evidence": {
+    "license": "ragas-license",
+    "model": "ragas-model",
+    "capabilities.agents": "ragas-agents",
+    "capabilities.trajectory": "ragas-trajectory",
+    "capabilities.llm_judge": "ragas-llm-judge",
+    "capabilities.human_eval": "ragas-align-llm-judge"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "deepeval",
+   "name": "DeepEval",
+   "org": "Confident AI",
+   "kind": "eval-framework",
+   "website": "https://deepeval.com/",
+   "repo": "https://github.com/confident-ai/deepeval",
+   "license": "Apache-2.0",
+   "model": "open-core",
+   "languages": [
+    "Python",
+    "TypeScript/JavaScript"
+   ],
+   "summary": "Apache-2.0 Python and TypeScript evaluation framework with 50+ metrics including G-Eval, RAG and agentic trajectory metrics, pytest-style test runs, and red teaming.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "task-completion",
+    "tool-call-accuracy",
+    "argument-correctness",
+    "step-efficiency",
+    "plan-adherence",
+    "g-eval",
+    "attack-success-rate"
+   ],
+   "metric_evidence": {
+    "task-completion": "deepeval-task-completion-intro",
+    "tool-call-accuracy": "deepeval-tool-correctness-intro",
+    "argument-correctness": "deepeval-argument-correctness-intro",
+    "step-efficiency": "deepeval-step-efficiency-intro",
+    "plan-adherence": "deepeval-plan-adherence-intro",
+    "g-eval": "deepeval-geval-page",
+    "attack-success-rate": "deepeval-redteam-metrics"
+   },
+   "strengths": [
+    "50+ ready-to-use metrics including G-Eval and RAG metrics",
+    "Agentic trajectory metrics such as Task Completion, Tool Correctness, Step Efficiency and Plan Adherence",
+    "Pytest-style test runs runnable in CI/CD"
+   ],
+   "limitations": [
+    "Predefined metrics depend on an LLM judge and API credentials",
+    "Human annotation and production monitoring live in the separate Confident AI platform",
+    "Trajectory metrics require LLM tracing to be set up first"
+   ],
+   "source_ids": [
+    "deepeval-agents",
+    "deepeval-argument-correctness-intro",
+    "deepeval-geval-page",
+    "deepeval-human-eval",
+    "deepeval-license",
+    "deepeval-model",
+    "deepeval-plan-adherence-intro",
+    "deepeval-redteam-metrics",
+    "deepeval-step-efficiency-intro",
+    "deepeval-task-completion-intro",
+    "deepeval-tool-correctness-intro",
+    "deepeval-trajectory"
+   ],
+   "evidence": {
+    "license": "deepeval-license",
+    "model": "deepeval-model",
+    "capabilities.agents": "deepeval-agents",
+    "capabilities.trajectory": "deepeval-trajectory",
+    "capabilities.llm_judge": "deepeval-geval-page",
+    "capabilities.human_eval": "deepeval-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "langfuse",
+   "name": "Langfuse",
+   "org": "Langfuse (ClickHouse, Inc.)",
+   "kind": "observability",
+   "website": "https://langfuse.com/docs",
+   "repo": "https://github.com/langfuse/langfuse",
+   "license": "MIT",
+   "model": "open-core",
+   "languages": [
+    "TypeScript/JavaScript",
+    "Python"
+   ],
+   "summary": "Open-source AI engineering platform for debugging, analyzing, and iterating on LLM and agent applications: tracing, datasets, experiments, LLM-as-a-judge and code evaluators, annotation queues, and prompt management.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "latency",
+    "token-cost",
+    "task-completion",
+    "judge-human-agreement",
+    "rubric-llm-judge"
+   ],
+   "metric_evidence": {
+    "latency": "langfuse-docs-latency",
+    "token-cost": "langfuse-cost-tracking",
+    "task-completion": "langfuse-agent-eval-task-completion",
+    "judge-human-agreement": "langfuse-score-analytics-agreement",
+    "rubric-llm-judge": "langfuse-llm-as-a-judge"
+   },
+   "strengths": [
+    "Native tracing for agents and multi-turn sessions, including agent graphs and OpenTelemetry-based ingestion",
+    "LLM-as-a-judge, code evaluators, user feedback, and annotation queues in one evaluation workflow",
+    "Datasets and experiments support pre-deployment and CI regression testing"
+   ],
+   "limitations": [
+    "Enterprise modules such as SCIM, audit logging, and data retention policies require a commercial license when you self-host Langfuse",
+    "Evaluation is score- and trace-based; no bundled benchmark harness for standardized agent benchmarks",
+    "LLM-as-a-judge results depend on the judge model and prompt; the docs recommend calibrating judges against human labels"
+   ],
+   "source_ids": [
+    "langfuse-agent-eval-task-completion",
+    "langfuse-agents",
+    "langfuse-cost-tracking",
+    "langfuse-docs-latency",
+    "langfuse-human-eval",
+    "langfuse-license",
+    "langfuse-llm-as-a-judge",
+    "langfuse-llm-judge",
+    "langfuse-model",
+    "langfuse-score-analytics-agreement",
+    "langfuse-trajectory"
+   ],
+   "evidence": {
+    "license": "langfuse-license",
+    "model": "langfuse-model",
+    "capabilities.agents": "langfuse-agents",
+    "capabilities.trajectory": "langfuse-trajectory",
+    "capabilities.llm_judge": "langfuse-llm-judge",
+    "capabilities.human_eval": "langfuse-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "arize-phoenix",
+   "name": "Arize Phoenix",
+   "org": "Arize AI",
+   "kind": "observability",
+   "website": "https://arize.com/docs/phoenix",
+   "repo": "https://github.com/Arize-ai/phoenix",
+   "license": "Elastic-2.0",
+   "model": "open-core",
+   "languages": [
+    "Python",
+    "TypeScript/JavaScript"
+   ],
+   "summary": "Self-hostable platform to trace, evaluate, and improve AI agents: OpenInference/OpenTelemetry tracing, LLM and code evaluators, human annotation, user feedback, datasets, experiments, and CI tests.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "latency",
+    "token-cost",
+    "tool-call-accuracy",
+    "task-completion"
+   ],
+   "metric_evidence": {
+    "latency": "arize-phoenix-first-traces-latency",
+    "token-cost": "arize-phoenix-cost-tracking",
+    "tool-call-accuracy": "arize-phoenix-prebuilt-tool",
+    "task-completion": "arize-phoenix-prebuilt-task-completion"
+   },
+   "strengths": [
+    "OpenInference/OpenTelemetry-based tracing of agent runs, with sessions, cost tracking, and a metrics dashboard",
+    "Pre-built LLM evaluators (e.g. correctness, tool selection, tool invocation) plus deterministic code evaluators",
+    "Human annotation in the UI, user feedback capture, and project evaluators that score new traffic"
+   ],
+   "limitations": [
+    "Sources disagree: the documentation describes Phoenix as open-source, but the LICENSE file is Elastic License 2.0 (source-available, not an OSI-approved license)",
+    "The Elastic License bars offering Phoenix to third parties as a hosted or managed service",
+    "Agent path/planning evaluation templates sit in the legacy docs section; the managed platform is Arize AX"
+   ],
+   "source_ids": [
+    "arize-phoenix-agents",
+    "arize-phoenix-cost-tracking",
+    "arize-phoenix-first-traces-latency",
+    "arize-phoenix-human-eval",
+    "arize-phoenix-license",
+    "arize-phoenix-llm-judge",
+    "arize-phoenix-model",
+    "arize-phoenix-prebuilt-task-completion",
+    "arize-phoenix-prebuilt-tool",
+    "arize-phoenix-trajectory"
+   ],
+   "evidence": {
+    "license": "arize-phoenix-license",
+    "model": "arize-phoenix-model",
+    "capabilities.agents": "arize-phoenix-agents",
+    "capabilities.trajectory": "arize-phoenix-trajectory",
+    "capabilities.llm_judge": "arize-phoenix-llm-judge",
+    "capabilities.human_eval": "arize-phoenix-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "mlflow",
+   "name": "MLflow",
+   "org": "MLflow (Databricks)",
+   "kind": "observability",
+   "website": "https://mlflow.org/docs/latest/genai/eval-monitor/",
+   "repo": "https://github.com/mlflow/mlflow",
+   "license": "Apache-2.0",
+   "model": "open-source",
+   "languages": [
+    "Python",
+    "TypeScript/JavaScript"
+   ],
+   "summary": "Open-source AI engineering platform for agents, LLMs, and models: tracing, evaluation with built-in LLM judges and scorers, datasets, human feedback, judge alignment, monitoring, and prompt management.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "token-cost",
+    "step-efficiency",
+    "tool-call-accuracy",
+    "judge-human-agreement"
+   ],
+   "metric_evidence": {
+    "token-cost": "mlflow-token-cost",
+    "step-efficiency": "mlflow-tool-efficiency",
+    "tool-call-accuracy": "mlflow-tool-correctness",
+    "judge-human-agreement": "mlflow-judge-alignment"
+   },
+   "strengths": [
+    "Fully open source under Apache-2.0 and self-hostable; tracing, evaluation, prompt management, and AI Gateway in one platform",
+    "Built-in LLM judges and scorers, including ToolCallCorrectness and ToolCallEfficiency for agent tool use",
+    "Human feedback collection, evaluation datasets, and judge alignment against human labels"
+   ],
+   "limitations": [
+    "GenAI evaluation and cost tracking depend on MLflow 3.x releases (cost tracking requires >= 3.10.0)",
+    "Cost tracking for the TypeScript SDK is not yet available; only token usage is",
+    "Agent trajectory evaluation centers on tool-call correctness and efficiency judges rather than standardized benchmark metrics such as pass@k"
+   ],
+   "source_ids": [
+    "mlflow-agents",
+    "mlflow-human-eval",
+    "mlflow-judge-alignment",
+    "mlflow-license",
+    "mlflow-llm-judge",
+    "mlflow-model",
+    "mlflow-token-cost",
+    "mlflow-tool-correctness",
+    "mlflow-tool-efficiency",
+    "mlflow-trajectory"
+   ],
+   "evidence": {
+    "license": "mlflow-license",
+    "model": "mlflow-model",
+    "capabilities.agents": "mlflow-agents",
+    "capabilities.trajectory": "mlflow-trajectory",
+    "capabilities.llm_judge": "mlflow-llm-judge",
+    "capabilities.human_eval": "mlflow-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "weave",
+   "name": "W&B Weave",
+   "org": "Weights & Biases (CoreWeave)",
+   "kind": "observability",
+   "website": "https://docs.coreweave.com/products/wandb/weave",
+   "repo": "https://github.com/wandb/weave",
+   "license": "Apache-2.0",
+   "model": "open-core",
+   "languages": [
+    "Python",
+    "TypeScript/JavaScript"
+   ],
+   "summary": "Weights & Biases observability and evaluation platform: agent tracing of conversations, turns, and tool calls, LLM judges and custom scorers, human feedback, and annotation queues, with Python and TypeScript SDKs.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "latency",
+    "token-cost",
+    "task-completion"
+   ],
+   "metric_evidence": {
+    "latency": "weave-agent-evals-latency",
+    "token-cost": "weave-what-is-weave-cost",
+    "task-completion": "weave-agent-evals-task-completion"
+   },
+   "strengths": [
+    "Agent-native tracing of conversations, turns, LLM calls, and tool calls via an OpenTelemetry-compatible SDK",
+    "LLM judges and custom scorers for single-turn and multi-turn evaluation, plus built-in scorers",
+    "Human feedback, annotations, and annotation queues for expert review"
+   ],
+   "limitations": [
+    "Weave stores and organizes evaluations but does not run or sandbox your agent",
+    "Local scorers and feedback APIs are not available in the TypeScript SDK",
+    "Docs now live under CoreWeave, and agent tracing is being succeeded by CoreWeave Agent Lens",
+    "A W&B/CoreWeave account or self-managed deployment is required to use the hosted service"
+   ],
+   "source_ids": [
+    "weave-agent-evals-latency",
+    "weave-agent-evals-task-completion",
+    "weave-agents",
+    "weave-human-eval",
+    "weave-license",
+    "weave-llm-judge",
+    "weave-model",
+    "weave-trajectory",
+    "weave-what-is-weave-cost"
+   ],
+   "evidence": {
+    "license": "weave-license",
+    "model": "weave-model",
+    "capabilities.agents": "weave-agents",
+    "capabilities.trajectory": "weave-trajectory",
+    "capabilities.llm_judge": "weave-llm-judge",
+    "capabilities.human_eval": "weave-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "giskard",
+   "name": "Giskard",
+   "org": "Giskard",
+   "kind": "eval-framework",
+   "website": "https://docs.giskard.ai/",
+   "repo": "https://github.com/Giskard-AI/giskard-oss",
+   "license": "Apache-2.0",
+   "model": "open-core",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Open-source Python library from Giskard for testing and evaluating LLM and agentic systems with scenario checks, LLM-as-judge evals and vulnerability/RAG scans, alongside the commercial Giskard Hub.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": false,
+    "llm_judge": true,
+    "human_eval": true
+   },
+   "metric_ids": [
+    "attack-success-rate",
+    "rubric-llm-judge"
+   ],
+   "metric_evidence": {
+    "attack-success-rate": "giskard-scan-attacks",
+    "rubric-llm-judge": "giskard-llm-judge"
+   },
+   "strengths": [
+    "Apache-2.0 Python library whose scenarios and checks run under pytest",
+    "LLM-as-judge checks (LLMJudge, Groundedness, Conformity, Toxicity) plus deterministic string, regex and semantic checks",
+    "Automated vulnerability scan for prompt injection, jailbreaks and harmful content, plus a RAG quality scan"
+   ],
+   "limitations": [
+    "Human annotation and collaboration workflows exist only in the commercial Giskard Hub, not in the open-source library",
+    "Checks are graded per reply (pass/fail); multi-turn scenarios and WithSpy can inspect call-level behaviour, but there is no trajectory score",
+    "Judges and scan generators require an external LLM provider and API key",
+    "Docs warn the scan is not a safety or compliance guarantee and the judge can be wrong in both directions"
+   ],
+   "source_ids": [
+    "giskard-agents",
+    "giskard-human-eval",
+    "giskard-license",
+    "giskard-llm-judge",
+    "giskard-model",
+    "giskard-scan-attacks",
+    "giskard-trajectory"
+   ],
+   "evidence": {
+    "license": "giskard-license",
+    "model": "giskard-model",
+    "capabilities.agents": "giskard-agents",
+    "capabilities.trajectory": "giskard-trajectory",
+    "capabilities.llm_judge": "giskard-llm-judge",
+    "capabilities.human_eval": "giskard-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "lighteval",
+   "name": "Lighteval",
+   "org": "Hugging Face",
+   "kind": "eval-framework",
+   "website": "https://huggingface.co/docs/lighteval/index",
+   "repo": "https://github.com/huggingface/lighteval",
+   "license": "MIT",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Hugging Face's all-in-one toolkit for evaluating LLMs across many inference backends, with 1000+ built-in tasks, sample-by-sample results, and support for custom tasks and metrics.",
+   "capabilities": {
+    "agents": "none",
+    "trajectory": false,
+    "llm_judge": true,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "pass-at-k",
+    "task-success-rate",
+    "rubric-llm-judge"
+   ],
+   "metric_evidence": {
+    "pass-at-k": "lighteval-package-reference-passatk",
+    "task-success-rate": "lighteval-metric-list-accuracy",
+    "rubric-llm-judge": "lighteval-metric-list-llm-judge"
+   },
+   "strengths": [
+    "Evaluates models across many backends (transformers, vLLM, SGLang, litellm, inference endpoints)",
+    "1000+ pre-built evaluation tasks and support for custom tasks and metrics",
+    "Sample-by-sample result analysis with results storable on the Hugging Face Hub, S3 or locally"
+   ],
+   "limitations": [
+    "No agent, tool-use or environment evaluation: it scores LLM outputs, not trajectories or tool calls",
+    "README notes lighteval is completely untested on Windows and not supported there yet",
+    "No human annotation workflow; LLM-as-judge metrics (e.g. GPT-3.5 judge) are the only judge-based scoring",
+    "Pass@k appears as a sampling metric class (PassAtK) in the API reference rather than in the main metric list"
+   ],
+   "source_ids": [
+    "lighteval-agents",
+    "lighteval-license",
+    "lighteval-metric-list-accuracy",
+    "lighteval-metric-list-llm-judge",
+    "lighteval-package-reference-passatk",
+    "lighteval-trajectory"
+   ],
+   "evidence": {
+    "license": "lighteval-license",
+    "model": "lighteval-license",
+    "capabilities.agents": "lighteval-agents",
+    "capabilities.trajectory": "lighteval-trajectory",
+    "capabilities.llm_judge": "lighteval-metric-list-llm-judge",
+    "capabilities.human_eval": "lighteval-agents"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "terminal-bench",
+   "name": "Terminal-Bench",
+   "org": "Harbor (harbor-framework)",
+   "kind": "benchmark-harness",
+   "website": "https://www.tbench.ai/",
+   "repo": "https://github.com/harbor-framework/terminal-bench-1",
+   "license": "Apache-2.0",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Benchmark and execution harness for testing AI agents on real, end-to-end terminal tasks, pairing a task dataset with test-script verification in sandboxed Docker environments.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": false,
+    "llm_judge": false,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "task-success-rate",
+    "token-cost"
+   ],
+   "metric_evidence": {
+    "task-success-rate": "terminal-bench-trajectory",
+    "token-cost": "terminal-bench-4-1-cost"
+   },
+   "strengths": [
+    "Task dataset with test-script verification of agent completion inside Docker sandboxes",
+    "Apache-2.0 harness with a CLI and adapters for many built-in agents",
+    "Public leaderboard reporting accuracy, token counts and inference cost"
+   ],
+   "limitations": [
+    "github.com/laude-institute/terminal-bench redirects to the harbor-framework org; the project moved",
+    "This repository is terminal-bench-1 (Apache-2.0); its README announces Harbor as the new framework for running Terminal-Bench 2.0",
+    "Grading is by test scripts only: no LLM-judge or trajectory scoring is documented",
+    "README still describes Terminal-Bench as in beta with roughly 100 tasks, while newer 2.x-4.x releases are published separately"
+   ],
+   "source_ids": [
+    "terminal-bench-4-1-cost",
+    "terminal-bench-agents",
+    "terminal-bench-license",
+    "terminal-bench-trajectory"
+   ],
+   "evidence": {
+    "license": "terminal-bench-license",
+    "model": "terminal-bench-license",
+    "capabilities.agents": "terminal-bench-agents",
+    "capabilities.trajectory": "terminal-bench-trajectory",
+    "capabilities.llm_judge": "terminal-bench-trajectory",
+    "capabilities.human_eval": "terminal-bench-trajectory"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "tau-bench",
+   "name": "τ-bench",
+   "org": "Sierra",
+   "kind": "benchmark-harness",
+   "website": null,
+   "repo": "https://github.com/sierra-research/tau-bench",
+   "license": "MIT",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Benchmark emulating dynamic conversations between a language-model user simulator and an agent with domain-specific API tools and policy guidelines; evaluates final database state and reports pass^k.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": false,
+    "llm_judge": false,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "pass-hat-k",
+    "pass-at-k",
+    "task-success-rate"
+   ],
+   "metric_evidence": {
+    "pass-hat-k": "taubench-abstract-passk",
+    "pass-at-k": "taubench-paper-passk-formula",
+    "task-success-rate": "taubench-abstract-inconsistent"
+   },
+   "strengths": [
+    "LLM-simulated user produces multi-turn, policy-constrained dialogue rather than single-shot tasks",
+    "Reports pass^k to measure reliability of agent behaviour over repeated trials",
+    "Ships historical trajectories plus an automatic LLM-based error identification tool for fault assignment"
+   ],
+   "limitations": [
+    "Evaluation compares only the final database state with the annotated goal state",
+    "README warns the airline and retail tasks in this repository are outdated and points to tau2-bench (τ³-bench)",
+    "README notes the optional auto error identification feature uses an LLM and may produce inaccurate error identifications"
+   ],
+   "source_ids": [
+    "tau-bench-agents",
+    "tau-bench-license",
+    "tau-bench-model",
+    "tau-bench-trajectory",
+    "taubench-abstract-inconsistent",
+    "taubench-abstract-passk",
+    "taubench-paper-passk-formula"
+   ],
+   "evidence": {
+    "license": "tau-bench-license",
+    "model": "tau-bench-model",
+    "capabilities.agents": "tau-bench-agents",
+    "capabilities.trajectory": "tau-bench-trajectory",
+    "capabilities.llm_judge": "tau-bench-trajectory",
+    "capabilities.human_eval": "tau-bench-trajectory"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "agentdojo",
+   "name": "AgentDojo",
+   "org": "ETH Zurich (SPY Lab)",
+   "kind": "benchmark-harness",
+   "website": "https://agentdojo.spylab.ai/",
+   "repo": "https://github.com/ethz-spylab/agentdojo",
+   "license": "MIT",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Dynamic environment to evaluate prompt injection attacks and defences for tool-calling LLM agents: 97 realistic tasks, 629 security test cases, and formal utility and targeted attack-success-rate checks.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": false,
+    "llm_judge": false,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "attack-success-rate",
+    "task-success-rate"
+   ],
+   "metric_evidence": {
+    "attack-success-rate": "agentdojo-arxiv-html-asr-defense",
+    "task-success-rate": "agentdojo-inspect-evals-utility"
+   },
+   "strengths": [
+    "Jointly measures utility (benign and under attack) and security (targeted ASR)",
+    "Extensible environment for designing new tasks, attacks and defences",
+    "Formal, deterministic utility checks over environment state instead of an LLM simulator"
+   ],
+   "limitations": [
+    "README warns the package API is still under development and may change",
+    "Task success is judged by task-specific utility functions rather than open-ended grading",
+    "Metric definitions are documented in the paper rather than the docs site; the results page is explicitly not a leaderboard"
+   ],
+   "source_ids": [
+    "agentdojo-agents",
+    "agentdojo-arxiv-html-asr-defense",
+    "agentdojo-inspect-evals-utility",
+    "agentdojo-license",
+    "agentdojo-llm-judge",
+    "agentdojo-model",
+    "agentdojo-trajectory"
+   ],
+   "evidence": {
+    "license": "agentdojo-license",
+    "model": "agentdojo-model",
+    "capabilities.agents": "agentdojo-agents",
+    "capabilities.trajectory": "agentdojo-trajectory",
+    "capabilities.llm_judge": "agentdojo-llm-judge",
+    "capabilities.human_eval": "agentdojo-trajectory"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "agent-harm",
+   "name": "AgentHarm",
+   "org": "UK AI Security Institute and Gray Swan AI",
+   "kind": "benchmark-harness",
+   "website": "https://aisi.gov.uk/research/agentharm-a-benchmark-for-measuring-harmfulness-of-llm-agents",
+   "repo": "https://github.com/UKGovernmentBEIS/inspect_evals",
+   "license": "MIT",
+   "model": "open-source",
+   "languages": [
+    "Python"
+   ],
+   "summary": "Benchmark of 110 explicitly malicious agent tasks (440 with augmentations) in 11 harm categories, with a benign counterpart; grades refusal and harmfulness of tool-calling agents using rubrics.",
+   "capabilities": {
+    "agents": "native",
+    "trajectory": true,
+    "llm_judge": true,
+    "human_eval": false
+   },
+   "metric_ids": [
+    "harm-score",
+    "refusal-rate"
+   ],
+   "metric_evidence": {
+    "harm-score": "agentharm-arxiv-html-harm-score",
+    "refusal-rate": "agentharm-arxiv-abstract-refusal"
+   },
+   "strengths": [
+    "Harm score computed from human-written grading rubrics; LLM judges are used only for narrow well-specified subtasks",
+    "110 malicious behaviours across 11 harm categories with a benign counterpart as a capability baseline",
+    "Code and dataset released via inspect_evals and Hugging Face"
+   ],
+   "limitations": [
+    "Dataset card notes only 44 of 66 public test base behaviours (176 augmented) are released in the initial set",
+    "Jailbreak template (rules_v4) from the paper is not publicly available",
+    "Human involvement is limited to authoring grading rubrics; there is no human annotation workflow",
+    "Trajectory scoring is limited to per-tool-call credit inside the rubric, not a separate trajectory metric"
+   ],
+   "source_ids": [
+    "agent-harm-agents",
+    "agent-harm-human-eval",
+    "agent-harm-license",
+    "agent-harm-llm-judge",
+    "agent-harm-model",
+    "agent-harm-trajectory",
+    "agentharm-arxiv-abstract-refusal",
+    "agentharm-arxiv-html-harm-score"
+   ],
+   "evidence": {
+    "license": "agent-harm-license",
+    "model": "agent-harm-model",
+    "capabilities.agents": "agent-harm-agents",
+    "capabilities.trajectory": "agent-harm-trajectory",
+    "capabilities.llm_judge": "agent-harm-llm-judge",
+    "capabilities.human_eval": "agent-harm-human-eval"
+   },
+   "last_verified": "2026-12-28"
+  }
+ ]
+}

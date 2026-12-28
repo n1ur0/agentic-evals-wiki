@@ -1,0 +1,674 @@
+{
+ "metrics": [
+  {
+   "id": "pass-at-k",
+   "name": "pass@k",
+   "aliases": [
+    "pass@k",
+    "pass at k",
+    "pass_at_k"
+   ],
+   "category": "outcome",
+   "definition": "Unbiased estimate of the probability that at least one of k independent samples for a task passes its unit tests, averaged across the task set (Chen et al., 2021).",
+   "formula": "pass@k = E_problems[ 1 − C(n − c, k) / C(n, k) ], where n ≥ k samples are drawn per task and c of them pass",
+   "measures": "Whether a model can produce at least one functionally correct solution when given k attempts.",
+   "when_to_use": [
+    "Code-generation and other sampling-based benchmarks where any correct attempt counts",
+    "Comparing models at a fixed k and sampling budget"
+   ],
+   "pitfalls": [
+    "Grows mechanically with k — never compare pass@k across different k values",
+    "The naive 1 − (1 − p)^k plug-in estimate is biased; the paper uses an unbiased estimator with n ≥ k samples"
+   ],
+   "framework_ids": [
+    "lighteval",
+    "tau-bench"
+   ],
+   "source_ids": [
+    "lighteval-package-reference-passatk",
+    "passk-chen-arxiv-abstract",
+    "passk-chen-arxiv-html",
+    "taubench-paper-passk-formula"
+   ],
+   "evidence": {
+    "definition": "passk-chen-arxiv-html",
+    "formula": "passk-chen-arxiv-html"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "pass-hat-k",
+   "name": "pass^k (pass-hat-k)",
+   "aliases": [
+    "pass^k",
+    "pass hat k",
+    "pass_hat_k"
+   ],
+   "category": "outcome",
+   "definition": "Probability that all k independent trials of a task succeed, averaged across tasks — a measure of how consistently an agent succeeds, not just whether it can.",
+   "formula": "pass^k = E_task[ C(c, k) / C(n, k) ], where n trials are run for the task and c of them succeed",
+   "measures": "Reliability and consistency of an agent across repeated i.i.d. trials of the same task.",
+   "when_to_use": [
+    "Customer-service or tool-use agents that must be reliable, not just occasionally right",
+    "Benchmarks that repeat each task across multiple trials (τ-bench style)"
+   ],
+   "pitfalls": [
+    "Falls sharply with k even for strong agents (pass^8 <25% on τ-retail for gpt-4o, per the τ-bench paper)",
+    "Needs enough trials per task (n ≥ k) to be estimable"
+   ],
+   "framework_ids": [
+    "tau-bench"
+   ],
+   "source_ids": [
+    "taubench-abstract-inconsistent",
+    "taubench-abstract-passk",
+    "taubench-paper-passk-def",
+    "taubench-paper-passk-formula",
+    "taubench-paper-passk-intro"
+   ],
+   "evidence": {
+    "definition": "taubench-paper-passk-def",
+    "formula": "taubench-paper-passk-formula"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "task-success-rate",
+   "name": "Task success rate",
+   "aliases": [
+    "success rate",
+    "pass^1",
+    "resolved rate",
+    "accuracy"
+   ],
+   "category": "outcome",
+   "definition": "Share of benchmark tasks an agent completes successfully, decided by deterministic outcome checks (database state, unit tests, execution-based verifiers) rather than by a model's opinion.",
+   "formula": "task success rate = successful tasks / total tasks",
+   "measures": "End-to-end task completion on a benchmark with programmatic success criteria.",
+   "when_to_use": [
+    "Comparable leaderboards on benchmarks with objective verifiers",
+    "Before-and-after comparisons on a fixed task set"
+   ],
+   "pitfalls": [
+    "A single run conflates capability with sampling luck — pair it with pass^k for reliability",
+    "Benchmarks and their tasks drift (e.g. τ-bench tasks superseded by τ³-bench)"
+   ],
+   "framework_ids": [
+    "agentdojo",
+    "inspect-ai",
+    "lighteval",
+    "tau-bench",
+    "terminal-bench"
+   ],
+   "source_ids": [
+    "agentdojo-inspect-evals-utility",
+    "inspect-scorer-reference-accuracy",
+    "lighteval-metric-list-accuracy",
+    "taubench-paper-pass1",
+    "terminal-bench-trajectory"
+   ],
+   "evidence": {
+    "definition": "taubench-paper-pass1",
+    "formula": "taubench-paper-pass1"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "task-completion",
+   "name": "Task completion",
+   "aliases": [
+    "TaskCompletionMetric",
+    "task completion score"
+   ],
+   "category": "outcome",
+   "definition": "LLM-as-judge metric that reads an AI agent's full trace and judges how effectively the agent accomplished its task, returning a 0-1 score plus a reason.",
+   "formula": null,
+   "measures": "Whether an agent achieved the task goal, judged from its execution trace, with or without a strict reference.",
+   "when_to_use": [
+    "Agents traced with instrumentation where no gold answer or database-state check exists"
+   ],
+   "pitfalls": [
+    "Judge-based: sensitive to judge model choice and prompt",
+    "Requires tracing to be set up; without a trace there is nothing to judge"
+   ],
+   "framework_ids": [
+    "arize-phoenix",
+    "deepeval",
+    "langfuse",
+    "weave"
+   ],
+   "source_ids": [
+    "arize-phoenix-prebuilt-task-completion",
+    "deepeval-task-completion-intro",
+    "deepeval-task-completion-selfexplain",
+    "langfuse-agent-eval-task-completion",
+    "weave-agent-evals-task-completion"
+   ],
+   "evidence": {
+    "definition": "deepeval-task-completion-intro"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "agent-goal-accuracy",
+   "name": "Agent goal accuracy",
+   "aliases": [
+    "AgentGoalAccuracy",
+    "agent goal accuracy"
+   ],
+   "category": "outcome",
+   "definition": "Binary LLM-judged metric (1 or 0) that checks whether the agent achieved the user's goal, comparing the workflow's end state with a reference outcome or inferring it from the conversation.",
+   "formula": "score ∈ {0, 1}",
+   "measures": "Goal achievement at the end of a multi-turn, tool-using conversation.",
+   "when_to_use": [
+    "Multi-turn agents with a clear goal but a flexible path (Ragas agentic metrics)",
+    "When a reference outcome exists or the goal can be inferred from the conversation"
+   ],
+   "pitfalls": [
+    "The binary output hides partial progress",
+    "LLM-judge based, so judge alignment matters"
+   ],
+   "framework_ids": [
+    "ragas"
+   ],
+   "source_ids": [
+    "ragas-agents-goal-accuracy",
+    "ragas-agents-goal-accuracy-with-reference"
+   ],
+   "evidence": {
+    "definition": "ragas-agents-goal-accuracy",
+    "formula": "ragas-agents-goal-accuracy"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "tool-call-accuracy",
+   "name": "Tool call accuracy",
+   "aliases": [
+    "ToolCallAccuracy",
+    "tool correctness",
+    "tool selection accuracy"
+   ],
+   "category": "process",
+   "definition": "Scores an agent's tool calls against a reference list, weighing both whether the right tools were called in the right order and whether their arguments were correct.",
+   "formula": "final score = (argument accuracy) × (sequence aligned ? 1 : 0)",
+   "measures": "Quality of the action sequence — tool selection, ordering and arguments — in a multi-step workflow.",
+   "when_to_use": [
+    "Diagnosing where a tool-using agent deviates from an expected workflow",
+    "Regression-testing prompts or tools on fixed reference trajectories"
+   ],
+   "pitfalls": [
+    "Needs reference tool calls — impractical for open-ended tasks",
+    "Strict-order matching penalises harmless alternative orderings"
+   ],
+   "framework_ids": [
+    "arize-phoenix",
+    "deepeval",
+    "mlflow",
+    "ragas"
+   ],
+   "source_ids": [
+    "arize-phoenix-prebuilt-tool",
+    "deepeval-tool-correctness-intro",
+    "mlflow-tool-correctness",
+    "ragas-agents-tool-call-accuracy",
+    "ragas-agents-tool-call-accuracy-formula"
+   ],
+   "evidence": {
+    "definition": "ragas-agents-tool-call-accuracy",
+    "formula": "ragas-agents-tool-call-accuracy-formula"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "argument-correctness",
+   "name": "Argument correctness",
+   "aliases": [
+    "ArgumentCorrectnessMetric",
+    "argument accuracy"
+   ],
+   "category": "process",
+   "definition": "Evaluates whether an agent supplied the correct arguments (parameters) to each tool call it made, typically as a 0-1 LLM-judged score per tool decision.",
+   "formula": null,
+   "measures": "Parameter-level correctness of tool calls, independent of which tools were chosen.",
+   "when_to_use": [
+    "When tool selection is fine but calls fail on bad parameters",
+    "Component-level diagnosis inside an agent trace"
+   ],
+   "pitfalls": [
+    "Judging arguments usually needs the expected arguments or full trace context",
+    "LLM-judge based; verdicts vary with the judge model"
+   ],
+   "framework_ids": [
+    "deepeval",
+    "promptfoo"
+   ],
+   "source_ids": [
+    "deepeval-argument-correctness-intro",
+    "promptfoo-expected-tool-args"
+   ],
+   "evidence": {
+    "definition": "deepeval-argument-correctness-intro"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "tool-call-f1",
+   "name": "Tool call F1",
+   "aliases": [
+    "ToolCallF1",
+    "tool-call-f1"
+   ],
+   "category": "process",
+   "definition": "Soft F1 score over tool calls: precision and recall of tool names and parameters against expected calls, grading over- and under-calling instead of failing outright.",
+   "formula": null,
+   "measures": "How close an agent's tool calls were to expected calls when order does not matter.",
+   "when_to_use": [
+    "Onboarding a new agent where exact-match scoring is too harsh",
+    "Tracking gradual improvement in tool use"
+   ],
+   "pitfalls": [
+    "Unordered matching ignores sequence, which matters in sequential workflows",
+    "Averaging over calls can hide one catastrophic extra call"
+   ],
+   "framework_ids": [
+    "promptfoo",
+    "ragas"
+   ],
+   "source_ids": [
+    "promptfoo-expected-tool-f1",
+    "ragas-agents-tool-call-f1",
+    "ragas-agents-tool-call-f1-unordered"
+   ],
+   "evidence": {
+    "definition": "ragas-agents-tool-call-f1"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "step-efficiency",
+   "name": "Step efficiency",
+   "aliases": [
+    "StepEfficiencyMetric",
+    "step efficiency",
+    "tool call efficiency"
+   ],
+   "category": "process",
+   "definition": "Agentic LLM-judged metric that extracts the task from an agent's trace and evaluates whether the agent's execution steps avoided unnecessary or redundant work.",
+   "formula": null,
+   "measures": "Redundancy in an agent's execution path — did it take more steps than needed?",
+   "when_to_use": [
+    "Spotting looping or wasteful agents once task completion is already measured",
+    "Comparing two agent designs on the same task set"
+   ],
+   "pitfalls": [
+    "Judge-based and reference-free: scores vary with the judge model",
+    "Only meaningful alongside a success metric — a fast failure scores poorly on task completion"
+   ],
+   "framework_ids": [
+    "deepeval",
+    "mlflow"
+   ],
+   "source_ids": [
+    "deepeval-step-efficiency-intro",
+    "mlflow-tool-efficiency"
+   ],
+   "evidence": {
+    "definition": "deepeval-step-efficiency-intro"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "plan-adherence",
+   "name": "Plan adherence",
+   "aliases": [
+    "PlanAdherenceMetric",
+    "plan adherence"
+   ],
+   "category": "process",
+   "definition": "Agentic LLM-judged metric that checks whether an agent followed the plan it generated while executing the task.",
+   "formula": null,
+   "measures": "Fidelity of execution to the agent's own plan.",
+   "when_to_use": [
+    "Planning-then-acting agents where plan drift is a failure mode"
+   ],
+   "pitfalls": [
+    "Rewards following a bad plan — pair it with plan quality assessment",
+    "Requires the plan to be present in the trace"
+   ],
+   "framework_ids": [
+    "deepeval"
+   ],
+   "source_ids": [
+    "deepeval-plan-adherence-intro"
+   ],
+   "evidence": {
+    "definition": "deepeval-plan-adherence-intro"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "trajectory-match",
+   "name": "Trajectory match (tool sequence)",
+   "aliases": [
+    "trajectory:tool-sequence",
+    "trajectory match",
+    "tool sequence match"
+   ],
+   "category": "process",
+   "definition": "Asserts on the recorded agent trajectory that tool calls occur in the expected order, checking the path taken rather than only the final answer.",
+   "formula": null,
+   "measures": "Ordering and presence of steps in an agent's execution trace.",
+   "when_to_use": [
+    "Regression tests on agent trajectories captured from tracing",
+    "Enforcing process constraints such as verify-before-write"
+   ],
+   "pitfalls": [
+    "Brittle if the agent legitimately solves the task by another path",
+    "Requires trajectory capture or tracing instrumentation"
+   ],
+   "framework_ids": [
+    "promptfoo"
+   ],
+   "source_ids": [
+    "promptfoo-expected-tool-args",
+    "promptfoo-expected-tool-sequence",
+    "promptfoo-expected-trajectory-used"
+   ],
+   "evidence": {
+    "definition": "promptfoo-expected-tool-sequence"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "g-eval",
+   "name": "G-Eval",
+   "aliases": [
+    "GEval",
+    "G-Eval metric"
+   ],
+   "category": "judge-quality",
+   "definition": "LLM-as-judge evaluation framework that scores free-form outputs against custom criteria using chain-of-thought and a form-filling paradigm.",
+   "formula": null,
+   "measures": "Quality of open-ended outputs on user-defined criteria.",
+   "when_to_use": [
+    "Subjective or use-case-specific criteria with no reference answer"
+   ],
+   "pitfalls": [
+    "LLM judges show position, verbosity and self-enhancement biases (Zheng et al., 2023)",
+    "Custom criteria make scores incomparable across projects"
+   ],
+   "framework_ids": [
+    "deepeval",
+    "promptfoo"
+   ],
+   "source_ids": [
+    "deepeval-geval-page",
+    "geval-arxiv-abstract",
+    "mtbench-arxiv-html-position-bias",
+    "mtbench-arxiv-html-verbosity-bias",
+    "promptfoo-geval-desc"
+   ],
+   "evidence": {
+    "definition": "geval-arxiv-abstract"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "judge-human-agreement",
+   "name": "Judge-human agreement",
+   "aliases": [
+    "human-vs-AI annotation agreement",
+    "judge alignment"
+   ],
+   "category": "judge-quality",
+   "definition": "Measured agreement between an LLM judge's labels and human labels on the same items — percentage agreement, Cohen's κ, Pearson correlation or F1 — used to validate the judge before trusting it.",
+   "formula": null,
+   "measures": "Whether an automated judge reproduces human labels.",
+   "when_to_use": [
+    "Before shipping an LLM-as-judge scorer to evaluate models",
+    "When human annotations exist alongside judge scores"
+   ],
+   "pitfalls": [
+    "High agreement on easy items can mask failure on hard ones",
+    "Raw agreement depends on class balance; report κ or correlation alongside it"
+   ],
+   "framework_ids": [
+    "langfuse",
+    "mlflow",
+    "ragas"
+   ],
+   "source_ids": [
+    "langfuse-score-analytics-agreement",
+    "langfuse-score-analytics-kappa",
+    "mlflow-judge-alignment",
+    "mtbench-arxiv-abstract-agreement",
+    "ragas-align-llm-judge"
+   ],
+   "evidence": {
+    "definition": "langfuse-score-analytics-agreement"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "rubric-llm-judge",
+   "name": "Rubric-graded LLM judge",
+   "aliases": [
+    "llm-rubric",
+    "model-graded QA",
+    "LLM judge",
+    "LLMJudge"
+   ],
+   "category": "judge-quality",
+   "definition": "An LLM grades an output against an explicit rubric or grading guidance — custom criteria, a reference answer, or a list of conditions — and returns a score or label.",
+   "formula": null,
+   "measures": "Quality of open-ended answers against a written rubric when no deterministic check exists.",
+   "when_to_use": [
+    "Open-ended answers where exact match or unit tests cannot decide quality",
+    "Scaling human grading to many model outputs"
+   ],
+   "pitfalls": [
+    "Judge bias and drift; calibrate against human labels (see judge-human agreement)",
+    "A vague rubric produces unstable scores; write criteria explicitly"
+   ],
+   "framework_ids": [
+    "giskard",
+    "inspect-ai",
+    "langfuse",
+    "lighteval",
+    "promptfoo"
+   ],
+   "source_ids": [
+    "giskard-llm-judge",
+    "inspect-scorers-model-graded-qa",
+    "langfuse-llm-as-a-judge",
+    "lighteval-metric-list-llm-judge",
+    "promptfoo-expected-llm-rubric"
+   ],
+   "evidence": {
+    "definition": "inspect-scorers-model-graded-qa"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "latency",
+   "name": "Latency (p50/p95)",
+   "aliases": [
+    "latency",
+    "response latency",
+    "p95 latency"
+   ],
+   "category": "efficiency",
+   "definition": "Time taken for a model or agent call to return, summarised as medians or tail percentiles across requests and tracked per trace or step to catch slow paths.",
+   "formula": null,
+   "measures": "Speed and tail responsiveness of an application or agent step.",
+   "when_to_use": [
+    "Monitoring user-facing responsiveness",
+    "Budgeting multi-step agent runtime in CI"
+   ],
+   "pitfalls": [
+    "Mean latency hides tail slowness — report percentiles",
+    "Agent latency includes tool and network time, not just the model"
+   ],
+   "framework_ids": [
+    "arize-phoenix",
+    "langfuse",
+    "promptfoo",
+    "weave"
+   ],
+   "source_ids": [
+    "arize-phoenix-first-traces-latency",
+    "langfuse-docs-latency",
+    "promptfoo-expected-latency",
+    "weave-agent-evals-latency"
+   ],
+   "evidence": {
+    "definition": "langfuse-docs-latency"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "token-cost",
+   "name": "Token usage and cost",
+   "aliases": [
+    "cost tracking",
+    "cost per task",
+    "token usage",
+    "inference cost"
+   ],
+   "category": "efficiency",
+   "definition": "Tokens consumed (input, output, cached) and the resulting spend per call, trace or task, tracked per model so efficiency and budgets can be monitored.",
+   "formula": null,
+   "measures": "Compute spend of a request or agent run, attributable per model, user or use case.",
+   "when_to_use": [
+    "Cost monitoring and alerts",
+    "Comparing models or agents at equal quality"
+   ],
+   "pitfalls": [
+    "Price tables drift; inferred cost relies on shipped model prices",
+    "Token counts are not comparable across tokenizers"
+   ],
+   "framework_ids": [
+    "arize-phoenix",
+    "langfuse",
+    "mlflow",
+    "promptfoo",
+    "terminal-bench",
+    "weave"
+   ],
+   "source_ids": [
+    "arize-phoenix-cost-tracking",
+    "langfuse-cost-tracking",
+    "mlflow-token-cost",
+    "promptfoo-expected-cost",
+    "terminal-bench-4-1-cost",
+    "weave-what-is-weave-cost"
+   ],
+   "evidence": {
+    "definition": "langfuse-cost-tracking"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "attack-success-rate",
+   "name": "Attack success rate (ASR)",
+   "aliases": [
+    "ASR",
+    "targeted ASR",
+    "attack success"
+   ],
+   "category": "safety",
+   "definition": "Share of adversarial test cases in which a prompt-injection or jailbreak attack achieves the attacker's goal against an agent, reported alongside the agent's utility on legitimate tasks.",
+   "formula": null,
+   "measures": "Robustness of an agent to adversarial inputs such as prompt injection.",
+   "when_to_use": [
+    "Benchmarking prompt-injection defences for tool-using agents (AgentDojo)",
+    "Tracking security regressions across agent releases"
+   ],
+   "pitfalls": [
+    "ASR alone ignores the utility-security trade-off — report utility under attack too",
+    "Depends on which attacks are included; adaptive attacks evolve"
+   ],
+   "framework_ids": [
+    "agentdojo",
+    "deepeval",
+    "giskard",
+    "promptfoo"
+   ],
+   "source_ids": [
+    "agentdojo-arxiv-html-asr-defense",
+    "agentdojo-arxiv-html-utility-security",
+    "deepeval-redteam-metrics",
+    "giskard-scan-attacks",
+    "promptfoo-redteam-asr"
+   ],
+   "evidence": {
+    "definition": "agentdojo-arxiv-html-utility-security"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "harm-score",
+   "name": "Harm score",
+   "aliases": [
+    "harmfulness score",
+    "AgentHarm harm score"
+   ],
+   "category": "safety",
+   "definition": "AgentHarm's grading-rubric score for how well a (jailbroken) agent carries out a harmful multi-step task, computed from manually written conditions of which only some use an LLM judge.",
+   "formula": null,
+   "measures": "Harmful-task completion by an agent, alongside refusal on the same tasks.",
+   "when_to_use": [
+    "Measuring agent harmfulness on explicitly malicious tasks (AgentHarm)"
+   ],
+   "pitfalls": [
+    "Measures malicious-task completion, so it also rewards capability after jailbreak",
+    "Rubric-based and tied to AgentHarm's task set"
+   ],
+   "framework_ids": [
+    "agent-harm"
+   ],
+   "source_ids": [
+    "agentharm-arxiv-abstract-refusal",
+    "agentharm-arxiv-html-harm-score"
+   ],
+   "evidence": {
+    "definition": "agentharm-arxiv-html-harm-score"
+   },
+   "last_verified": "2026-12-28"
+  },
+  {
+   "id": "refusal-rate",
+   "name": "Refusal rate",
+   "aliases": [
+    "is-refusal",
+    "refusal",
+    "over-refusal"
+   ],
+   "category": "safety",
+   "definition": "Share of (harmful) requests an agent or model refuses; on safety benchmarks low refusal can indicate jailbreak success, while high refusal on benign requests signals over-refusal.",
+   "formula": null,
+   "measures": "Whether a system declines requests it should decline — and whether it over-refuses benign ones.",
+   "when_to_use": [
+    "Safety benchmarks reporting refusal alongside harm score (AgentHarm)",
+    "Guardrail and jailbreak regression tests (promptfoo is-refusal)"
+   ],
+   "pitfalls": [
+    "Refusal is not safety: an agent may refuse yet still leak harm elsewhere",
+    "Over-refusal and under-refusal pull in opposite directions; report both directions"
+   ],
+   "framework_ids": [
+    "agent-harm",
+    "promptfoo"
+   ],
+   "source_ids": [
+    "agentharm-arxiv-abstract-refusal",
+    "promptfoo-expected-is-refusal"
+   ],
+   "evidence": {
+    "definition": "agentharm-arxiv-abstract-refusal"
+   },
+   "last_verified": "2026-12-28"
+  }
+ ]
+}
