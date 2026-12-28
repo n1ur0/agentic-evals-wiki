@@ -1,0 +1,7 @@
+{
+  "url": "https://example.org/some-other-page",
+  "fetchedAt": "2026-01-15",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "leading context for fw-01-s1. Source quote for fw-01-s1: this sentence must survive whitespace collapsing and whitespace checks. trailing context for fw-01-s1."
+}

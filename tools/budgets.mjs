@@ -6,7 +6,7 @@
 // Per class (css / js / fonts / html) it prints uncompressed bytes and gzipped
 // bytes measured with Node's zlib.gzipSync at its default level (gzip -9
 // numbers are NOT evidence).  Exits 1 when over budget:
-//   JS > 0 B · fonts > 0 B · CSS gzip > 100 KB (102400 B)
+//   JS > 0 B (files OR inline <script>) · fonts > 0 B · CSS gzip > 100 KB (102400 B)
 //
 // CSS is the whole style payload, not only .css files:
 //   css_files_gz  = .css files under the dist dir
@@ -16,10 +16,23 @@
 //                   its own gzip stream) and summed
 //   css_total_gz  = css_files_gz + css_inline_gz  ← the budget is checked here
 //   css.totalRaw  = .css raw bytes + raw bytes of the <style> block contents
+//
+// JS is the whole script payload, not only .js files:
+//   js_files_raw / js_files_gz   = .js/.mjs/.cjs files under the dist dir
+//   js_inline_raw / js_inline_gz = every <script>…</script> block inside every
+//                                  .html/.htm file, each block gzipped on its
+//                                  own and summed (same rule as inline <style>)
+//   js_total_raw / js_total_gz   = files + inline  ← budget is 0 B for both
+//   Any <script> block — even an empty one — fails the 0 B budget and names
+//   the file.  <script src="…"> counts as a block (empty) and the external
+//   file also fails as a .js file.
+//
 // The same inline bytes still count in the html class as part of the document;
-// the css class is where their size is budgeted.  style="" attributes are NOT
-// counted — only <style>…</style> element blocks.  An unclosed <style> tag has
-// no block to extract and is ignored.
+// the css / js classes are where their size is budgeted.  style="" attributes
+// are NOT counted — only <style>…</style> and <script>…</script> element
+// blocks.  An unclosed <style>/<script> tag has no block to extract and is
+// ignored (the document itself still counts in html, and an unclosed script
+// still shows up in the html byte total if it is large).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,9 +60,9 @@ const CLASSES = ["css", "js", "fonts", "html", "other"];
 // Returns the inner bytes of each <style>…</style> block in an HTML buffer.
 // latin1 maps 1 char ↔ 1 byte, so regex match indices are byte offsets into
 // the original buffer and the extracted slices are the exact shipped bytes.
-export function extractInlineStyleBlocks(buf) {
+function extractInlineBlocks(buf, tag) {
   const text = buf.toString("latin1");
-  const re = /<style(?:\s[^>]*)?>([\s\S]*?)<\/style\s*>/gid;
+  const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}\\s*>`, "gid");
   const blocks = [];
   for (const m of text.matchAll(re)) {
     const [start, end] = m.indices[1];
@@ -58,9 +71,17 @@ export function extractInlineStyleBlocks(buf) {
   return blocks;
 }
 
+export function extractInlineStyleBlocks(buf) {
+  return extractInlineBlocks(buf, "style");
+}
+
+export function extractInlineScriptBlocks(buf) {
+  return extractInlineBlocks(buf, "script");
+}
+
 export function measureDir(dir) {
   const totals = Object.fromEntries(CLASSES.map((c) => [c, { files: 0, raw: 0, gz: 0, names: [] }]));
-  const inlineFiles = []; // [{ file, blocks, raw, gz }]
+  const inlineByClass = { css: [], js: [] }; // [{ file, blocks, raw, gz }]
   const walk = (d) => {
     for (const name of readdirSync(d).sort()) {
       const p = join(d, name);
@@ -78,38 +99,60 @@ export function measureDir(dir) {
       t.gz += gzipSync(buf).length;
       t.names.push(rel);
       if (cls === "html") {
-        let blocks = 0;
-        let raw = 0;
-        let gz = 0;
-        for (const block of extractInlineStyleBlocks(buf)) {
-          blocks++;
-          raw += block.length;
-          if (block.length > 0) gz += gzipSync(block).length;
+        for (const [key, tag] of [["css", "style"], ["js", "script"]]) {
+          let blocks = 0;
+          let raw = 0;
+          let gz = 0;
+          for (const block of extractInlineBlocks(buf, tag)) {
+            blocks++;
+            raw += block.length;
+            if (block.length > 0) gz += gzipSync(block).length;
+          }
+          if (blocks > 0) inlineByClass[key].push({ file: rel, blocks, raw, gz });
         }
-        if (blocks > 0) inlineFiles.push({ file: rel, blocks, raw, gz });
       }
     }
   };
   walk(dir);
 
-  const inlineRaw = inlineFiles.reduce((n, f) => n + f.raw, 0);
-  const inlineGz = inlineFiles.reduce((n, f) => n + f.gz, 0);
-  const inlineBlocks = inlineFiles.reduce((n, f) => n + f.blocks, 0);
-  totals.css.inlineRaw = inlineRaw;
-  totals.css.inlineGz = inlineGz;
-  totals.css.inlineBlocks = inlineBlocks;
-  totals.css.inlineFiles = inlineFiles;
-  totals.css.totalRaw = totals.css.raw + inlineRaw;
-  totals.css.totalGz = totals.css.gz + inlineGz;
+  for (const key of ["css", "js"]) {
+    const inlineFiles = inlineByClass[key];
+    const inlineRaw = inlineFiles.reduce((n, f) => n + f.raw, 0);
+    const inlineGz = inlineFiles.reduce((n, f) => n + f.gz, 0);
+    const inlineBlocks = inlineFiles.reduce((n, f) => n + f.blocks, 0);
+    const t = totals[key];
+    t.inlineRaw = inlineRaw;
+    t.inlineGz = inlineGz;
+    t.inlineBlocks = inlineBlocks;
+    t.inlineFiles = inlineFiles;
+    t.totalRaw = t.raw + inlineRaw;
+    t.totalGz = t.gz + inlineGz;
+  }
   totals.css_files_gz = totals.css.gz;
-  totals.css_inline_gz = inlineGz;
+  totals.css_inline_gz = totals.css.inlineGz;
   totals.css_total_gz = totals.css.totalGz;
+  totals.js_files_raw = totals.js.raw;
+  totals.js_files_gz = totals.js.gz;
+  totals.js_inline_raw = totals.js.inlineRaw;
+  totals.js_inline_gz = totals.js.inlineGz;
+  totals.js_total_raw = totals.js.totalRaw;
+  totals.js_total_gz = totals.js.totalGz;
   return totals;
 }
 
 export function budgetViolations(totals) {
   const v = [];
-  if (totals.js.raw > JS_BUDGET || totals.js.files > 0) v.push(`js: ${totals.js.files} file(s), ${totals.js.raw} B raw — budget is 0 B (files: ${totals.js.names.join(", ")})`);
+  const jsInlineRaw = totals.js.inlineRaw ?? 0;
+  const jsInlineBlocks = totals.js.inlineBlocks ?? 0;
+  if (totals.js.raw > JS_BUDGET || totals.js.files > 0 || jsInlineRaw > JS_BUDGET || jsInlineBlocks > 0) {
+    const parts = [];
+    if (totals.js.files > 0 || totals.js.raw > 0) parts.push(`${totals.js.files} file(s), ${totals.js.raw} B raw (files: ${totals.js.names.join(", ")})`);
+    if (jsInlineBlocks > 0 || jsInlineRaw > 0) {
+      const inlineNames = (totals.js.inlineFiles ?? []).filter((f) => f.raw > 0 || f.blocks > 0).map((f) => f.file);
+      parts.push(`${jsInlineBlocks} inline <script> block(s), ${jsInlineRaw} B raw in: ${inlineNames.join(", ")}`);
+    }
+    v.push(`js: ${parts.join(" + ")} — budget is ${JS_BUDGET} B`);
+  }
   if (totals.fonts.raw > FONTS_BUDGET || totals.fonts.files > 0) v.push(`fonts: ${totals.fonts.files} file(s), ${totals.fonts.raw} B raw — budget is 0 B (files: ${totals.fonts.names.join(", ")})`);
   if (totals.css_total_gz > CSS_GZIP_BUDGET) {
     const inlineNames = (totals.css.inlineFiles ?? []).filter((f) => f.raw > 0).map((f) => f.file);
@@ -139,6 +182,9 @@ if (isMain()) {
   console.log(`  css   inline ${String(totals.css.inlineBlocks).padStart(3)}  raw ${String(totals.css.inlineRaw).padStart(9)} B  gz ${String(totals.css.inlineGz).padStart(9)} B`);
   console.log(`  css    total    -  raw ${String(totals.css.totalRaw).padStart(9)} B  gz ${String(totals.css.totalGz).padStart(9)} B`);
   console.log(`  css_files_gz ${totals.css_files_gz} B  css_inline_gz ${totals.css_inline_gz} B  css_total_gz ${totals.css_total_gz} B`);
+  console.log(`  js    inline ${String(totals.js.inlineBlocks).padStart(3)}  raw ${String(totals.js.inlineRaw).padStart(9)} B  gz ${String(totals.js.inlineGz).padStart(9)} B`);
+  console.log(`  js     total    -  raw ${String(totals.js.totalRaw).padStart(9)} B  gz ${String(totals.js.totalGz).padStart(9)} B`);
+  console.log(`  js_files_raw ${totals.js_files_raw} B  js_files_gz ${totals.js_files_gz} B  js_inline_raw ${totals.js_inline_raw} B  js_inline_gz ${totals.js_inline_gz} B  js_total_raw ${totals.js_total_raw} B  js_total_gz ${totals.js_total_gz} B`);
   const violations = budgetViolations(totals);
   if (violations.length > 0) {
     for (const v of violations) console.error(`budgets: FAIL: ${v}`);

@@ -22,7 +22,8 @@
 //   3 rule3-symmetry   framework.metric_ids <-> metric.framework_ids
 //   4 rule4-minima     dataset and per-row minimum counts
 //   5 rule5-hermetic   every source has a committed excerpt, status 200, whose
-//                      normalised text contains the normalised quote
+//                      url equals the source url after normaliseUrl() and
+//                      whose normalised text contains the normalised quote
 //   6 rule6-tiers      evidence.* / metric_evidence.* point at official-* only
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -453,6 +454,14 @@ export function validateContent(contentDir) {
     let ok = true;
     if (!isNonEmptyStr(ex.url)) {
       add("source", id, RULE5, "excerpt.url must be a non-empty string");
+      ok = false;
+    } else if (isNonEmptyStr(s.url) && normaliseUrl(ex.url) !== normaliseUrl(s.url)) {
+      add(
+        "source",
+        id,
+        RULE5,
+        `excerpt.url "${ex.url}" does not match source.url "${s.url}" (normalised: "${normaliseUrl(ex.url)}" vs "${normaliseUrl(s.url)}")`,
+      );
       ok = false;
     }
     if (!isDate(ex.fetchedAt)) {

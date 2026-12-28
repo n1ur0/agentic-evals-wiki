@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "../../escaped",
+      "publisher": "Evil",
+      "title": "Escape",
+      "url": "https://example.org/escape",
+      "accessed": "2026-01-15",
+      "tier": "third-party",
+      "quote": "x"
+    }
+  ]
+}

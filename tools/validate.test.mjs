@@ -48,6 +48,11 @@ const NEGATIVES = [
   ["third-party-evidence", 'framework fw-01: rule6-tiers: evidence.license points at third-party source "fw-01-s1" — evidence must be official-*', 9],
   ["counts-under-minimum", "dataset frameworks: rule4-minima: count 11 < minimum 12", 1],
   ["missing-excerpt", "source fw-01-s1: rule5-hermetic: missing excerpt .sources/fw-01-s1.json", 1],
+  [
+    "excerpt-url-mismatch",
+    'source fw-01-s1: rule5-hermetic: excerpt.url "https://example.org/some-other-page" does not match source.url "https://example.org/fw-01-s1" (normalised: "https://example.org/some-other-page" vs "https://example.org/fw-01-s1")',
+    1,
+  ],
 ];
 
 for (const [name, expectedFirstLine, expectedErrors] of NEGATIVES) {
@@ -77,6 +82,21 @@ test("excerpt with a non-200 status fails rule 5", () => {
     const r = runValidate(dir);
     assert.equal(r.status, 1);
     assert.equal(r.lines[0], 'source fw-01-s1: rule5-hermetic: excerpt.status is 403, rule requires 200');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("excerpt.url is compared after normaliseUrl: case, :443, utm_* and #frag still match", () => {
+  const dir = copyValid();
+  try {
+    const p = join(dir, ".sources", "fw-01-s1.json");
+    const ex = JSON.parse(readFileSync(p, "utf8"));
+    ex.url = "HTTPS://Example.ORG:443/fw-01-s1/?utm_source=x&fbclid=1#section";
+    writeFileSync(p, JSON.stringify(ex, null, 2) + "\n");
+    const r = runValidate(dir);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /sources: 41 \(excerpts present: 41\)/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

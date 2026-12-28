@@ -5,15 +5,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, cpSync } from "node:fs";
 import http from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripHtml } from "./normalise.mjs";
+import { hiddenSuspectLine, htmlMatchTexts, matchQuote, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FETCH_SOURCES = join(HERE, "fetch-sources.mjs");
 const VERIFY_SOURCES = join(HERE, "verify-sources.mjs");
+const FETCH_ESCAPE_FIXTURE = join(HERE, "fixtures", "fetch-escape-id");
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function runScript(script, contentDir) {
@@ -416,6 +419,170 @@ test("verify-sources: http-error (3) beats network-error (2); network alone exit
         } finally {
           rmSync(netDir, { recursive: true, force: true });
         }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+// ── B3: fetch-sources path guard ────────────────────────────────────────────
+
+test("fetch-sources: an id that escapes .sources/ is rejected (exit 1) before any fetch or write", async () => {
+  const sandbox = mkdtempSync(join(tmpdir(), "wiki-live-escape-"));
+  const contentDir = join(sandbox, "content");
+  try {
+    mkdirSync(contentDir, { recursive: true });
+    cpSync(join(FETCH_ESCAPE_FIXTURE, "sources.json"), join(contentDir, "sources.json"));
+    const before = hashTree(sandbox);
+    const r = await runScript(FETCH_SOURCES, contentDir);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /fetch-sources: invalid source id "\.\.\/\.\.\/escaped" — must match \^\[a-z0-9\]\+\(-\[a-z0-9\]\+\)\*\$; refusing to write/);
+    assert.equal(r.stdout, "", "nothing is fetched or written when an id is unsafe");
+    // nothing written anywhere: no escaped.json beside content/, no .sources/ created
+    assert.equal(hashTree(sandbox), before);
+    assert.equal(existsSync(join(sandbox, "escaped.json")), false);
+    assert.equal(existsSync(join(contentDir, ".sources")), false);
+    assert.deepEqual(readdirSync(sandbox), ["content"]);
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true });
+  }
+});
+
+test("fetch-sources: valid kebab ids still write (guard does not reject normal ids)", async () => {
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(html("<p>A normal kebab id passes the guard.</p>"));
+    },
+    async (base) => {
+      const url = `${base}/page`;
+      const dir = makeContentDir([{ id: "a-normal-id-2", url, quote: "A normal kebab id passes the guard" }]);
+      try {
+        const r = await runScript(FETCH_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.equal(existsSync(join(dir, ".sources", "a-normal-id-2.json")), true);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+// ── B3: hidden-DOM suspicion (warning only) ─────────────────────────────────
+
+test("hidden-DOM: quote in <template>/<noscript>/<head>/hidden/display:none/visibility:hidden is flagged; visible quote is not", () => {
+  const page = html(
+    "<p>The visible sentence is rendered.</p>" +
+      "<template><p>The template sentence is hidden.</p></template>" +
+      "<noscript>The noscript sentence is hidden.</noscript>" +
+      '<div style="display:none">The display-none sentence is hidden.</div>' +
+      '<div style="visibility: hidden">The visibility-hidden sentence is hidden.</div>' +
+      "<section hidden>The hidden-attribute sentence is hidden.</section>" +
+      '<div class="hidden">The class-hidden sentence cannot be seen without a browser.</div>',
+  );
+  const texts = htmlMatchTexts(page);
+  const flagged = (q) => matchQuote(texts, q)?.hiddenSuspect;
+  assert.equal(flagged("The visible sentence is rendered."), false, "visible quote must not be flagged");
+  for (const q of [
+    "The template sentence is hidden.",
+    "The noscript sentence is hidden.",
+    "The display-none sentence is hidden.",
+    "The visibility-hidden sentence is hidden.",
+    "The hidden-attribute sentence is hidden.",
+  ]) {
+    assert.equal(matchQuote(texts, q)?.rendering, "html", q);
+    assert.equal(flagged(q), true, `${q} must be flagged`);
+  }
+  // documented limit: class-based hiding is invisible without a browser
+  assert.equal(flagged("The class-hidden sentence cannot be seen without a browser."), false);
+
+  // <head> text matches the full text but not the reduced rendering
+  const headTexts = htmlMatchTexts("<html><head><title>Title sentence in head.</title></head><body><p>body</p></body></html>");
+  assert.equal(matchQuote(headTexts, "Title sentence in head.").hiddenSuspect, true);
+
+  // <script> bodies stay dropped everywhere: not a match at all (fail-safe)
+  const scriptTexts = htmlMatchTexts("<p>body</p><script>var scriptOnly = 'script quote sentence';</script>");
+  assert.equal(matchQuote(scriptTexts, "script quote sentence"), null);
+});
+
+test("hidden-DOM: stripHiddenHtml / visibleHtmlTexts / hiddenSuspectLine shape", () => {
+  const page =
+    '<div><p>keep</p><div style="display: none"><span>drop me</span><div>nested drop</div></div><p>also keep</p></div>' +
+    '<span data-x="a" aria-hidden="true">aria-hidden stays (not dropped)</span>';
+  const reduced = stripHiddenHtml(page);
+  assert.ok(!reduced.includes("drop me") && !reduced.includes("nested drop"), reduced);
+  assert.ok(reduced.includes("keep") && reduced.includes("also keep"), reduced);
+  assert.equal(stripHtml(page, "block-inline").includes("drop me"), true, "full text still includes hidden text");
+  const vis = visibleHtmlTexts(page);
+  assert.ok(!vis.blockInline.includes("drop me") && !vis.everyTag.includes("drop me"));
+  assert.equal(hiddenSuspectLine({ id: "x", hidden_suspect: true }), "x | hidden-suspect");
+  assert.equal(hiddenSuspectLine({ id: "x" }), null);
+  assert.equal(hiddenSuspectLine({ id: "x", hidden_suspect: false }), null);
+});
+
+test("fetch-sources: hidden-DOM quote is flagged (hidden_suspect: true, exit unchanged) and a visible quote is not", async () => {
+  const page = html(
+    "<p>This sentence is rendered for the reader.</p>" +
+      '<div style="display:none">This sentence sits in a display-none panel.</div>' +
+      "<template><p>This sentence sits in a template.</p></template>",
+  );
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(page);
+    },
+    async (base) => {
+      const url = `${base}/page`;
+      const dir = makeContentDir([
+        { id: "s-visible", url, quote: "This sentence is rendered for the reader" },
+        { id: "s-display", url, quote: "This sentence sits in a display-none panel" },
+        { id: "s-template", url, quote: "This sentence sits in a template" },
+      ]);
+      try {
+        const r = await runScript(FETCH_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.ok(r.lines.includes(`s-visible | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        assert.ok(r.lines.includes(`s-display | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        assert.ok(r.lines.includes(`s-template | ${url} | 200 | ok | ${TODAY}`), r.stdout);
+        assert.ok(r.lines.includes("s-display | hidden-suspect"), r.stdout);
+        assert.ok(r.lines.includes("s-template | hidden-suspect"), r.stdout);
+        assert.ok(!r.lines.includes("s-visible | hidden-suspect"), r.stdout);
+        assert.equal(excerptOf(dir, "s-display").hidden_suspect, true);
+        assert.equal(excerptOf(dir, "s-template").hidden_suspect, true);
+        assert.equal("hidden_suspect" in excerptOf(dir, "s-visible"), false);
+        assert.equal(excerptOf(dir, "s-visible").rendering, "html");
+        assert.match(r.stdout, /written 3 \/ kept-old 0/);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+test("verify-sources: prints `id | hidden-suspect` for hidden-DOM quotes, exits 0 and stays read-only", async () => {
+  const page = html(
+    '<p>Rendered sentence stays visible.</p><div style="display:none">Panel-only sentence is hidden.</div>',
+  );
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end(page);
+    },
+    async (base) => {
+      const url = `${base}/page`;
+      const dir = makeContentDir([
+        { id: "s-visible", url, quote: "Rendered sentence stays visible" },
+        { id: "s-hidden", url, quote: "Panel-only sentence is hidden" },
+      ]);
+      try {
+        const before = hashTree(dir);
+        const r = await runScript(VERIFY_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.ok(r.lines.includes("s-hidden | hidden-suspect"), r.stdout);
+        assert.ok(!r.lines.includes("s-visible | hidden-suspect"), r.stdout);
+        assert.match(r.stdout, /verify-sources: 2 sources — 2 ok, 0 quote-missing, 0 http-error, 0 network-error — exit 0/);
+        assert.equal(hashTree(dir), before, "verify-sources must never write to the content dir");
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

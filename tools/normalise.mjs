@@ -127,6 +127,13 @@ export const BLOCK_TAGS =
 // Two tag strippers, both ending in normaliseQuote():
 //   "block-inline" — block elements become a space, inline elements vanish
 //   "every-tag"    — every tag becomes a space
+//
+// The every-tag stripper is deliberately kept strict (fail-safe): a LaTeXML
+// page can put `</span>,` next to a quote, which every-tag renders `" ,"` and
+// so reports a false quote-missing on arXiv HTML.  That false miss is accepted
+// over the alternative — loosening it would let real mismatches pass as a
+// false pass.  Expect recurring friction on arXiv LaTeXML sources; re-cut the
+// quote rather than weaken the stripper.
 export function stripHtml(html, mode = "block-inline") {
   let s = String(html)
     .replace(/<!--[\s\S]*?-->/g, " ")

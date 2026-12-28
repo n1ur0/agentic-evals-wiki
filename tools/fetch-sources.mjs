@@ -4,15 +4,30 @@
 //   node tools/fetch-sources.mjs [contentDir]       # default $WIKI_CONTENT_DIR or ./content
 //
 // Writes <CONTENT_DIR>/.sources/<id>.json = { url, fetchedAt, rendering, status,
-// excerpt } ONLY when the fetch returned 200 and the normalised quote is
-// contained in the page text.  On any failure that source's excerpt is left
-// untouched (never overwritten with a failure) and reported.  Shares all
-// fetch/classify/normalise code with verify-sources.mjs (tools/sources-core.mjs).
+// excerpt, hidden_suspect? } ONLY when the fetch returned 200 and the
+// normalised quote is contained in the page text.  On any failure that source's
+// excerpt is left untouched (never overwritten with a failure) and reported.
+// `hidden_suspect: true` (present only when flagged) marks a quote that matches
+// the full HTML but not the hidden-DOM reduced rendering — warning only.
+// Every source id must match ^[a-z0-9]+(-[a-z0-9]+)*$ BEFORE anything is
+// fetched or written: an id like `../../escaped` is rejected (exit 1) so no
+// write can escape .sources/.
+// Shares all fetch/classify/normalise code with verify-sources.mjs (tools/sources-core.mjs).
 //
-// Exit codes: 0 all verified · 1 quote-missing · 3 HTTP status · 2 network error
+// Exit codes: 0 all verified · 1 quote-missing / invalid source id · 3 HTTP status · 2 network error
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { exitCodeFor, reportLine, resolveContentDir, summaryLine, today, verifySources } from "./sources-core.mjs";
+import {
+  exitCodeFor,
+  hiddenSuspectLine,
+  isSafeId,
+  loadSources,
+  reportLine,
+  resolveContentDir,
+  summaryLine,
+  today,
+  verifySources,
+} from "./sources-core.mjs";
 
 const contentDir = resolveContentDir();
 const outDir = join(contentDir, ".sources");
@@ -20,6 +35,15 @@ const date = today();
 
 let results;
 try {
+  // Path guard: reject unsafe ids before any fetch or write.
+  const sources = loadSources(contentDir);
+  const badIds = sources.map((s) => (s && typeof s === "object" ? s.id : undefined)).filter((id) => !isSafeId(id));
+  if (badIds.length > 0) {
+    for (const id of badIds) {
+      console.error(`fetch-sources: invalid source id ${JSON.stringify(id)} — must match ^[a-z0-9]+(-[a-z0-9]+)*$; refusing to write`);
+    }
+    process.exit(1);
+  }
   results = await verifySources({ contentDir });
 } catch (e) {
   console.error(`fetch-sources: cannot verify ${contentDir}: ${e.message}`);
@@ -31,11 +55,18 @@ let written = 0;
 const keptOld = [];
 for (const r of results) {
   console.log(reportLine(r, date));
+  const hs = hiddenSuspectLine(r);
+  if (hs) console.log(hs);
   if (r.cls !== "ok" || !r.excerpt) {
     keptOld.push(r.id);
     continue;
   }
+  if (!isSafeId(r.id)) {
+    console.error(`fetch-sources: invalid source id ${JSON.stringify(r.id)} — must match ^[a-z0-9]+(-[a-z0-9]+)*$; refusing to write`);
+    process.exit(1);
+  }
   const record = { url: r.url, fetchedAt: date, rendering: r.rendering, status: r.status, excerpt: r.excerpt };
+  if (r.hidden_suspect) record.hidden_suspect = true;
   writeFileSync(join(outDir, `${r.id}.json`), JSON.stringify(record, null, 2) + "\n");
   written++;
 }

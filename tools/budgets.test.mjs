@@ -151,6 +151,75 @@ test("style=\"\" attributes are not counted as CSS", () => {
   }
 });
 
+test("an inline <script> block fails the JS 0 B budget and names the file", () => {
+  const dir = tempDist();
+  try {
+    const js = "console.log('inline script');";
+    writeFileSync(join(dir, "index.html"), `<html><body><p>hi</p><script>${js}</script></body></html>`);
+    const totals = measureDir(dir);
+    assert.equal(totals.js.files, 0);
+    assert.equal(totals.js.raw, 0);
+    assert.equal(totals.js_files_raw, 0);
+    assert.equal(totals.js_inline_raw, Buffer.byteLength(js));
+    assert.equal(totals.js_inline_gz, gzipSync(Buffer.from(js)).length);
+    assert.equal(totals.js_total_raw, Buffer.byteLength(js));
+    assert.equal(totals.js_total_gz, totals.js_inline_gz);
+    assert.deepEqual(totals.js.inlineFiles.map((f) => f.file), ["index.html"]);
+    assert.equal(budgetViolations(totals).length, 1);
+    const r = run(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /budgets: FAIL: js:/);
+    assert.match(r.stderr, /1 inline <script> block\(s\), \d+ B raw in: index\.html/);
+    assert.match(r.stdout, new RegExp(`js_inline_raw ${Buffer.byteLength(js)} B  js_inline_gz ${totals.js_inline_gz} B`));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("inline <script> blocks are gzipped separately, summed, and added to .js files in the js class", () => {
+  const dir = tempDist();
+  try {
+    const a = "var a = 1;";
+    const b = "function b(){return 2;}";
+    const ext = "console.log('external');";
+    writeFileSync(join(dir, "index.html"), `<html><body><SCRIPT>${a}</SCRIPT><script type="module">${b}</script></body></html>`);
+    writeFileSync(join(dir, "assets", "app.js"), ext);
+    const totals = measureDir(dir);
+    assert.equal(totals.js.files, 1);
+    assert.equal(totals.js_files_raw, Buffer.byteLength(ext));
+    assert.equal(totals.js_files_gz, gzipSync(Buffer.from(ext)).length);
+    assert.equal(totals.js_inline_raw, Buffer.byteLength(a) + Buffer.byteLength(b));
+    assert.equal(totals.js_inline_gz, gzipSync(Buffer.from(a)).length + gzipSync(Buffer.from(b)).length);
+    assert.equal(totals.js_total_raw, Buffer.byteLength(ext) + Buffer.byteLength(a) + Buffer.byteLength(b));
+    assert.equal(totals.js_total_gz, totals.js_files_gz + totals.js_inline_gz);
+    const r = run(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /budgets: FAIL: js:/);
+    assert.match(r.stderr, /1 file\(s\), \d+ B raw \(files: assets\/app\.js\)/);
+    assert.match(r.stderr, /2 inline <script> block\(s\)/);
+    assert.match(r.stderr, /in: index\.html/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("inline <style> stays CSS and inline <script> stays JS (no cross-class counting)", () => {
+  const dir = tempDist();
+  try {
+    const css = "body{margin:0}";
+    const js = "var x = 1;";
+    writeFileSync(join(dir, "index.html"), `<html><head><style>${css}</style></head><body><script>${js}</script></body></html>`);
+    const totals = measureDir(dir);
+    assert.equal(totals.css_inline_gz, gzipSync(Buffer.from(css)).length);
+    assert.equal(totals.js_inline_gz, gzipSync(Buffer.from(js)).length);
+    assert.equal(totals.js_inline_raw, Buffer.byteLength(js));
+    assert.equal(totals.css.inlineBlocks, 1);
+    assert.equal(totals.js.inlineBlocks, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a 150 KB inline <style> block fails the budget and names the file", () => {
   const dir = tempDist();
   try {
