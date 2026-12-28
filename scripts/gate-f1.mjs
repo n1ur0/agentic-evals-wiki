@@ -4,10 +4,10 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { checkDist } from './links.mjs'
-import { conflictEntries } from '../src/render.mjs'
+import { conflictEntries, blockquoteEdgesOk } from '../src/render.mjs'
 
 const root = process.cwd()
-const dist = path.join(root, 'dist')
+const dist = path.resolve(root, process.env.WIKI_DIST_DIR || 'dist')
 const qa = path.join(root, 'qa', 'f1')
 const shots = path.join(qa, 'screenshots')
 mkdirSync(shots, { recursive: true })
@@ -67,7 +67,7 @@ const plainRel = existsSync(path.join(dist, 'metrics', 'task-success', 'index.ht
 const plain = readHtml(plainRel)
 if (!phoenix.includes('open-source platform')) fail('phoenix missing open-source claim')
 if (!phoenix.includes('Elastic License 2.0')) fail('phoenix missing license claim')
-if (!phoenix.includes('class="fact-license"')) fail('phoenix license row hidden')
+if (!/class="[^"]*\bfact-license\b/.test(phoenix)) fail('phoenix license row hidden')
 // Derived from the catalogue, not a hard-coded id. A page is a conflict page
 // when its framework has at least one renderable conflicts entry (non-empty
 // array, field not id / source_ids / conflicts). Zero pages and one page both pass.
@@ -106,7 +106,7 @@ for (const rel of [
   'frameworks/microsoft-foundry/index.html',
   'frameworks/bedrock-agentcore-evaluations/index.html',
 ]) {
-  if (readHtml(rel).includes('class="fact-license"')) fail(`${rel} renders a licence row for a null licence`)
+  if (/class="[^"]*\bfact-license\b/.test(readHtml(rel))) fail(`${rel} renders a licence row for a null licence`)
 }
 for (const rel of [
   'frameworks/microsoft-foundry/index.html',
@@ -131,6 +131,111 @@ if (plain.includes('class="formula"')) fail('null formula shown')
 const verifiedHits = htmlFiles.filter((rel) => /last verified/i.test(readHtml(rel)))
 if (verifiedHits.length) fail(`pages contain last verified: ${verifiedHits.join(', ')}`)
 if (htmlFiles.some((rel) => readHtml(rel).includes('2026-11-02'))) fail('last_verified leaked')
+
+// Claim blockquotes are the catalogue quote, not the ±200 window. Chrome phrases
+// are the excerpt-chrome set plus the GitHub file-header strings that leaked
+// into frozen windows ("Raw Copy raw file", renovate.json, uv.lock).
+const BLOCKQUOTE_CHROME = [
+  [/Copy page/, 'Copy page'],
+  [/Copy Markdown/, 'Copy Markdown'],
+  [/On this page/, 'On this page'],
+  [/Next steps/, 'Next steps'],
+  [/View source|Report an issue/, 'View source / Report an issue'],
+  [/Skip to main content/, 'Skip to main content'],
+  [/[A-Za-z0-9._-]+\.md History \d+ lines/, 'GitHub blob file header'],
+  [/View a markdown version/, 'AWS markdown-version banner'],
+  [/DocumentationAmazon/, 'AWS docs breadcrumb banner'],
+  [/Raw Copy raw file/, 'Raw Copy raw file'],
+  [/renovate\.json/, 'renovate.json'],
+  [/uv\.lock/, 'uv.lock'],
+]
+
+function decodeEntities(text) {
+  return text
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+}
+
+function claimQuotes(fw, sourceById) {
+  const out = []
+  const push = (id) => {
+    const source = sourceById.get(id)
+    if (!source) {
+      fail(`${fw.id}: missing source ${id}`)
+      return
+    }
+    out.push(source.quote)
+  }
+  const evidence = fw.evidence || {}
+  if (evidence.model) push(evidence.model)
+  if (fw.license != null && evidence.license) push(evidence.license)
+  const caps = [
+    ['capabilities.agents', fw.capabilities && fw.capabilities.agents],
+    ['capabilities.trajectory', fw.capabilities && fw.capabilities.trajectory],
+    ['capabilities.llm_judge', fw.capabilities && fw.capabilities.llm_judge],
+    ['capabilities.human_eval', fw.capabilities && fw.capabilities.human_eval],
+  ]
+  for (const [key, value] of caps) {
+    if (value === false) continue
+    if (evidence[key]) push(evidence[key])
+  }
+  for (const id of [...(fw.metric_ids || [])].sort()) {
+    if (fw.metric_evidence && fw.metric_evidence[id]) push(fw.metric_evidence[id])
+  }
+  return out
+}
+
+const sourcesDoc = JSON.parse(readFileSync(path.join(contentDir, 'sources.json'), 'utf8'))
+const catalogueSources = Array.isArray(sourcesDoc) ? sourcesDoc : (sourcesDoc.sources || [])
+const sourceById = new Map(catalogueSources.map((source) => [source.id, source]))
+let quoteExpected = 0
+let quoteMatched = 0
+let midWord = 0
+let chromeHits = 0
+let falseFlags = 0
+let absentLines = 0
+for (const fw of catalogueFrameworks) {
+  const caps = fw.capabilities || {}
+  for (const key of ['trajectory', 'llm_judge', 'human_eval']) {
+    if (caps[key] === false) falseFlags++
+  }
+  const rel = `frameworks/${fw.id}/index.html`
+  if (!htmlFiles.includes(rel)) {
+    fail(`${rel} missing for blockquote sweep`)
+    continue
+  }
+  const html = readHtml(rel)
+  absentLines += (html.match(/not advertised in official sources as of /g) || []).length
+  const texts = [...html.matchAll(/<blockquote>([\s\S]*?)<\/blockquote>/g)].map((match) => decodeEntities(match[1]))
+  const want = claimQuotes(fw, sourceById)
+  quoteExpected += want.length
+  if (texts.length !== want.length) fail(`${rel} blockquotes ${texts.length}, expected ${want.length}`)
+  const n = Math.min(texts.length, want.length)
+  for (let i = 0; i < n; i++) {
+    if (texts[i] === want[i]) quoteMatched++
+    else fail(`${rel} blockquote ${i + 1} is not the content quote`)
+    if (!blockquoteEdgesOk(texts[i])) {
+      midWord++
+      fail(`${rel} blockquote ${i + 1} mid-word edge: ${JSON.stringify(texts[i].slice(0, 24))} … ${JSON.stringify(texts[i].slice(-24))}`)
+    }
+    for (const [re, name] of BLOCKQUOTE_CHROME) {
+      if (re.test(texts[i])) {
+        chromeHits++
+        fail(`${rel} blockquote chrome: ${name}`)
+      }
+    }
+  }
+  const outside = html
+    .replace(/<div class="claim(?: [^"]*)?">[\s\S]*?<\/div>/g, '')
+    .replace(/<li class="claim">[\s\S]*?<\/li>/g, '')
+  if (outside.includes('<blockquote>')) fail(`${rel} blockquote outside a claim row`)
+}
+if (absentLines !== falseFlags) fail(`not advertised ${absentLines}, false flags ${falseFlags}`)
+const blockquoteLine = `blockquote sweep ${quoteMatched}/${quoteExpected} mid-word ${midWord} chrome ${chromeHits} not-advertised ${absentLines}/${falseFlags}`
+console.log(blockquoteLine)
 
 const axeSource = readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8')
 const axeVersion = JSON.parse(readFileSync(path.join(root, 'node_modules', 'axe-core', 'package.json'), 'utf8')).version
@@ -522,6 +627,7 @@ if (failures.length) {
   process.exit(1)
 }
 console.log(`GATE OK ${htmlFiles.length} routes`)
+console.log(blockquoteLine)
 console.log(`contrast incompletes ${contrastTotal} spurious ${spurious} baseline ${regression ? regression.unfocused : 'n/a'} -> focused ${regression ? regression.focused : 'n/a'} -> blurred ${regression ? regression.blurred : 'n/a'}`)
 console.log(pyNote)
 console.log(JSON.stringify(versions))

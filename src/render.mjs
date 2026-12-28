@@ -35,6 +35,37 @@ function esc(value) {
   }[ch]))
 }
 
+// Claim quotes escape only the three characters that would break text content.
+// Apostrophes and non-ASCII stay as characters (a quote is not an attribute).
+function textEsc(value) {
+  return String(value).replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))
+}
+
+const EDGE_WORD = /[\p{L}\p{N}]/u
+
+// A claim blockquote is a whole quote, not a ±200 cut. The first token starts
+// a word (length >= 2, a single A/a/I, or a single capital before a hyphen, as
+// in "G-Eval"); the last character ends a word or a sentence.
+export function blockquoteEdgesOk(text) {
+  const t = String(text ?? '').trim()
+  if (!t) return false
+  const body = t.replace(/^[\s"'“‘«(\[]+/u, '')
+  const first = body[0]
+  if (!first || !EDGE_WORD.test(first)) return false
+  const firstWord = (body.match(/^([\p{L}\p{N}]+)/u) || [])[1]
+  const hyphenated = body[firstWord.length] === '-'
+  const startOk =
+    firstWord.length >= 2 ||
+    (/^[A-Z]$/.test(firstWord) && hyphenated) ||
+    /^[aAiI]$/.test(firstWord) ||
+    /^\p{N}/u.test(firstWord)
+  if (!startOk) return false
+  const last = t.at(-1)
+  const endWord = (t.match(/([\p{L}\p{N}]+)[^\p{L}\p{N}]*$/u) || [])[1] || ''
+  const endPunct = /[.!?…;:)"'”’]/.test(last)
+  return endPunct || EDGE_WORD.test(last) && (/\p{N}/u.test(last) || endWord.length >= 2 || /^[aAiI]$/.test(endWord))
+}
+
 function byId(a, b) {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0
 }
@@ -165,7 +196,12 @@ function crumbNav(fromFile, items) {
 }
 
 function sourceBits(s) {
-  return `<blockquote>${esc(s.excerpt)}</blockquote><p><a class="source-link" href="${esc(s.url)}">source: ${esc(s.title)}</a></p>`
+  return `<blockquote>${textEsc(s.quote)}</blockquote><details class="context"><summary>Context</summary><p>${textEsc(s.excerpt)}</p></details><p><a class="source-link" href="${esc(s.url)}">source: ${esc(s.title)}</a></p>`
+}
+
+function absentFlag(name, source) {
+  const date = day(source.fetchedAt) || ''
+  return `<div class="claim-absent"><dt>${esc(name)}</dt><dd>no<p class="muted">not advertised in official sources as of ${esc(date)}</p></dd></div>`
 }
 
 function noteHtml(label, value) {
@@ -310,10 +346,10 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
       `<div><dt>Kind</dt><dd><a href="${esc(relHref(file, `frameworks/kind/${fw.kind}/index.html`))}">${esc(label(fw.kind))}</a></dd></div>`,
     )
     const modelSrc = pack(fw.evidence.model)
-    facts.push(`<div><dt>Model</dt><dd>${esc(fw.model)}${sourceBits(modelSrc)}</dd></div>`)
+    facts.push(`<div class="claim"><dt>Model</dt><dd>${esc(fw.model)}${sourceBits(modelSrc)}</dd></div>`)
     if (fw.license != null) {
       const licenseSrc = pack(fw.evidence.license)
-      facts.push(`<div class="fact-license"><dt>License</dt><dd>${esc(fw.license)}${sourceBits(licenseSrc)}</dd></div>`)
+      facts.push(`<div class="claim fact-license"><dt>License</dt><dd>${esc(fw.license)}${sourceBits(licenseSrc)}</dd></div>`)
     }
     facts.push(`<div><dt>Languages</dt><dd>${esc((fw.languages || []).join(', '))}</dd></div>`)
     if (fw.website != null) {
@@ -324,20 +360,25 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
     }
     const caps = [
       ['Agents', fw.capabilities.agents, 'capabilities.agents'],
-      ['Trajectory', fw.capabilities.trajectory ? 'yes' : 'no', 'capabilities.trajectory'],
-      ['LLM judge', fw.capabilities.llm_judge ? 'yes' : 'no', 'capabilities.llm_judge'],
-      ['Human evaluation', fw.capabilities.human_eval ? 'yes' : 'no', 'capabilities.human_eval'],
+      ['Trajectory', fw.capabilities.trajectory, 'capabilities.trajectory'],
+      ['LLM judge', fw.capabilities.llm_judge, 'capabilities.llm_judge'],
+      ['Human evaluation', fw.capabilities.human_eval, 'capabilities.human_eval'],
     ]
     const capHtml = caps
-      .map(([name, value, key]) => `<div><dt>${name}</dt><dd>${esc(value)}${sourceBits(pack(fw.evidence[key]))}</dd></div>`)
-      .join('')
+      .map(([name, value, key]) => {
+        const src = pack(fw.evidence[key])
+        if (value === false) return absentFlag(name, src)
+        const shown = value === true ? 'yes' : value
+        return `<div class="claim"><dt>${esc(name)}</dt><dd>${esc(shown)}${sourceBits(src)}</dd></div>`
+      })
+      .join('\n')
     const metricHtml = [...fw.metric_ids]
       .sort()
       .map((id) => {
         const metric = metricById.get(id)
         if (!metric) throw new Error(`framework ${fw.id} metric ${id} missing`)
         const s = pack(fw.metric_evidence[id])
-        return `<li><a href="${esc(relHref(file, `metrics/${id}/index.html`))}">${esc(metric.name)}</a>${sourceBits(s)}</li>`
+        return `<li class="claim"><a href="${esc(relHref(file, `metrics/${id}/index.html`))}">${esc(metric.name)}</a>${sourceBits(s)}</li>`
       })
       .join('')
     const conflictHtml = conflictEntries(fw).map((entry) => {
@@ -437,7 +478,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metr
         ? noteHtml('Formula note', formulaSource.formula_note)
         : ''
     const formula = formulaSource
-      ? `<section><h2>Formula</h2><p class="formula">${esc(metric.formula)}</p>${sourceBits(formulaSource)}${formulaNote}${sourceFormulaNote}</section>`
+      ? `<section class="claim"><h2>Formula</h2><p class="formula">${esc(metric.formula)}</p>${sourceBits(formulaSource)}${formulaNote}${sourceFormulaNote}</section>`
       : formulaNote
         ? `<section><h2>Formula</h2>${formulaNote}</section>`
         : ''
@@ -467,7 +508,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metr
         main: `<h1>${esc(metric.name)}</h1>
 ${alias}
 <p><a href="${esc(relHref(file, `metrics/category/${metric.category}/index.html`))}">${esc(label(metric.category))}</a></p>
-<section><h2>Definition</h2><p>${esc(metric.definition)}</p>${sourceBits(def)}</section>
+<section class="claim"><h2>Definition</h2><p>${esc(metric.definition)}</p>${sourceBits(def)}</section>
 ${formula}
 <section><h2>What it measures</h2><p>${esc(metric.measures)}</p></section>
 <section><h2>When to use</h2><ul>${(metric.when_to_use || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
@@ -491,7 +532,7 @@ ${formula}
       const n = items.length
       const rows = items
         .map(
-          (s) => `<li id="src-${esc(s.id)}"><p class="badge">${esc(TIERS[s.tier] || s.tier)}</p><p>accessed ${esc(s.accessed)}</p><p>fetched ${esc(day(s.fetchedAt) || '')}</p><p>${esc(s.publisher)}, ${esc(s.title)}</p><blockquote>${esc(s.quote)}</blockquote>${noteHtml('Formula note', s.formula_note)}</li>`,
+          (s) => `<li id="src-${esc(s.id)}"><p class="badge">${esc(TIERS[s.tier] || s.tier)}</p><p>accessed ${esc(s.accessed)}</p><p>fetched ${esc(day(s.fetchedAt) || '')}</p><p>${esc(s.publisher)}, ${esc(s.title)}</p><blockquote>${textEsc(s.quote)}</blockquote>${noteHtml('Formula note', s.formula_note)}</li>`,
         )
         .join('')
       return `<section class="url-group"><h2><a href="${esc(url)}">${esc(url)}</a></h2><details><summary>${n} ${n === 1 ? 'quote' : 'quotes'}</summary><ul>${rows}</ul></details></section>`

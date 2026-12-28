@@ -8,7 +8,7 @@
     "verify:sources": "node tools/verify-sources.mjs",
     "fetch:sources": "node tools/fetch-sources.mjs",
     "test:tools": "node --test tools/",
-    "test:render": "node --test src/",
+    "test:render": "node --test \"src/*.test.mjs\"",
     "budgets": "node tools/budgets.mjs",
     "build": "node scripts/build.mjs",
     "preview": "vite preview"

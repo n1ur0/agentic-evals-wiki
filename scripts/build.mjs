@@ -112,12 +112,19 @@ try {
 const expectToc = frameworks.length + metrics.length > 0
 for (const page of pages) {
   const details = (page.html.match(/<details\b/g) || []).length
+  const context = (page.html.match(/<details class="context">/g) || []).length
+  const other = details - context
+  if (context !== (page.html.match(/<details class="context"><summary>Context<\/summary>/g) || []).length) {
+    fail(`${page.file}: context details must be a summary labelled Context`)
+  }
   if (page.file === 'index.html') {
-    if (details !== (expectToc ? 1 : 0)) fail(`${page.file}: expected ${expectToc ? 1 : 0} details, found ${details}`)
+    if (context !== 0) fail(`${page.file}: claim context does not belong on the home page`)
+    if (other !== (expectToc ? 1 : 0)) fail(`${page.file}: expected ${expectToc ? 1 : 0} details, found ${other}`)
   } else if (page.file === 'sources/index.html') {
-    if (sources.length && details < 1) fail('sources/index.html: quote lists missing')
-  } else if (details !== 0) {
-    fail(`${page.file}: details used outside the contents list and the sources page`)
+    if (context !== 0) fail('sources/index.html: claim context does not belong on the sources page')
+    if (sources.length && other < 1) fail('sources/index.html: quote lists missing')
+  } else if (other !== 0) {
+    fail(`${page.file}: details used outside the contents list, claim context, and the sources page`)
   }
   if (page.file !== '404.html' && /<script\b/i.test(page.html)) fail(`${page.file}: script`)
 }

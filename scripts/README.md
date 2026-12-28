@@ -42,3 +42,13 @@ Rows are stored in `qa/f1/contrast.json` under names starting with `pseudo `.
 ## Conflict pages
 
 The expected set is derived at gate time from `frameworks.json` in `WIKI_CONTENT_DIR` (default `content/`), the same directory the build reads. A framework is a conflict page when `conflictEntries` in `src/render.mjs` returns at least one entry: `conflicts` is a non-empty array, and entries whose `field` is `id`, `source_ids`, or `conflicts` are ignored and do not count. The gate expects `class="conflict"` on exactly `frameworks/<id>/index.html` for those ids, one `<aside>` per remaining entry, and no other page. An empty set (no framework carries a renderable entry) and a one-page set both pass. The line `conflict pages [...]` is printed before the axe run.
+
+## Blockquote sweep
+
+Before axe, the gate compares every framework-page claim blockquote to the content quote, in claim order (model, licence when set, truthy capabilities, metrics sorted by id). Boolean `false` flags are not claims: the page says `not advertised in official sources as of YYYY-MM-DD` and has no blockquote. The line is:
+
+```
+blockquote sweep N/N mid-word 0 chrome 0 not-advertised F/F
+```
+
+`N` is the number of claim rows. A mismatch, a blockquote outside a `class="claim"` row, a mid-word edge (the quote does not start on a word or end on a word or sentence), or a chrome marker inside a blockquote fails the gate. Chrome markers are the excerpt-chrome phrases plus `Raw Copy raw file`, `renovate.json` and `uv.lock`. The same line is printed again under `GATE OK`.

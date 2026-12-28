@@ -51,6 +51,7 @@
         "capabilities.llm_judge": "agent-harm-llm-judge",
         "capabilities.human_eval": "agent-harm-human-eval"
       },
+      "evidence_note": "human_eval=false is indirect: the cited page does not describe a human scoring mode.",
       "last_verified": "2026-11-02"
     },
     {

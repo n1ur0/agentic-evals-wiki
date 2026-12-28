@@ -99,7 +99,7 @@ test('metric formula_note renders in the formula section', () => {
   metric.formula_note = 'The estimator is printed in Figure 3.'
   const pages = renderAll(data, opts)
   const html = page(pages, 'metrics/mt/index.html')
-  assert.match(html, /<section><h2>Formula<\/h2><p class="formula">x \/ y<\/p>.*<p class="note"><strong>Formula note:<\/strong> The estimator is printed in Figure 3\.<\/p><\/section>/)
+  assert.match(html, /<section class="claim"><h2>Formula<\/h2><p class="formula">x \/ y<\/p>.*<p class="note"><strong>Formula note:<\/strong> The estimator is printed in Figure 3\.<\/p><\/section>/)
   assert.doesNotMatch(page(pages, 'frameworks/fw/index.html'), /Formula note:/)
   assert.doesNotMatch(page(pages, 'sources/index.html'), /Formula note:/)
 })

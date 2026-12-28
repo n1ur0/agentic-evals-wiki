@@ -30,6 +30,22 @@ Rendered markup: a present note renders as
 `<p class="note"><strong>Formula note:</strong> …</p>`. When the field is absent
 no note markup is emitted at all.
 
+A capability flag that is boolean `false` (trajectory, llm_judge, human_eval)
+is not a verified claim. Its row shows `no` and
+`<p class="muted">not advertised in official sources as of YYYY-MM-DD</p>`,
+using that flag's evidence source `fetchedAt` (the day). It has no
+blockquote, no context window, and no source link. `agents: none` is a
+string value, not `false`, so it still quotes its source. The evidence note,
+when present, stays once in the Capabilities section beside those rows.
+
+Every other claim (model, licence, a truthy capability, a metric on the
+framework page, a metric definition, a metric formula) renders
+`<blockquote>` as `sources[id].quote` verbatim, escaping only `&`, `<` and
+`>`. The ±200-character excerpt is not that quote. It is the secondary text
+inside `<details class="context"><summary>Context</summary>…</details>` under
+the blockquote. The Sources page still prints `quote` in its own blockquote
+and does not print the window.
+
 ### `framework.evidence_note` (string, optional)
 
 Sits alongside the framework's `evidence` triples. Use it when a capability

@@ -206,6 +206,21 @@ blockquote {
   color: var(--ink);
 }
 
+.muted {
+  margin: 0.35rem 0 0;
+  color: var(--tide);
+}
+
+details.context {
+  margin: 0.35rem 0;
+}
+
+details.context > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .formula {
   font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
   overflow-wrap: anywhere;
