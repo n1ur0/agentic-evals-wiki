@@ -45,6 +45,7 @@ const NEGATIVES = [
   ["non-https-url", 'source fw-01-s1: rule1-schema: url must be an https URL (got "http://example.org/fw-01-s1")', 1],
   ["duplicate-id", "source fw-01-s1: rule1-schema: duplicate id", 1],
   ["formula-without-evidence", "metric mt-02: rule2-resolution: evidence.formula missing (formula is non-null)", 1],
+  ["evidence-note-missing", "framework fw-01: rule2d-evidence-note: false flag(s) trajectory require evidence_note", 1],
   ["third-party-evidence", 'framework fw-01: rule6-tiers: evidence.license points at third-party source "fw-01-s1" — evidence must be official-*', 9],
   ["counts-under-minimum", "dataset frameworks: rule4-minima: count 11 < minimum 12", 1],
   ["missing-excerpt", "source fw-01-s1: rule5-hermetic: missing excerpt .sources/fw-01-s1.json", 1],

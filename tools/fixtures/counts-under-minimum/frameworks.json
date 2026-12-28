@@ -16,8 +16,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-01",
@@ -65,8 +65,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-02",
@@ -114,8 +114,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-03",
@@ -163,8 +163,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-04",
@@ -212,8 +212,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-05",
@@ -261,8 +261,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-06",
@@ -310,8 +310,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-07",
@@ -359,8 +359,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-08",
@@ -408,8 +408,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-09",
@@ -457,8 +457,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-10",
@@ -506,8 +506,8 @@
       "capabilities": {
         "agents": "native",
         "trajectory": true,
-        "llm_judge": false,
-        "human_eval": false
+        "llm_judge": true,
+        "human_eval": true
       },
       "metric_ids": [
         "mt-11",

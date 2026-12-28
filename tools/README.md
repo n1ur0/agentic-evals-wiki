@@ -1,0 +1,36 @@
+# tools/
+
+Hermetic tooling for the Agentic Evals Wiki. Nothing here touches the network
+except `fetch-sources.mjs` / `verify-sources.mjs` (both opt-in, run explicitly).
+
+| File | Purpose |
+| --- | --- |
+| `validate.mjs` | Offline content gate over `$WIKI_CONTENT_DIR` (rules 1–6). Exit 0 prints counts, exit 1 prints every failure as `<kind> <id>: <rule>: <detail>`. |
+| `normalise.mjs` | URL / quote normalisation shared by the validator and the excerpt fetcher. |
+| `sources-core.mjs` | Source fetch + excerpt extraction (HTML, PDF, script-payload, discourse-md). |
+| `fetch-sources.mjs`, `verify-sources.mjs` | Write / read-only verify `content/.sources/<id>.json`. |
+| `budgets.mjs` | CSS / JS / font size budgets over `dist/`. |
+| `version.mjs` | `toolsVersion()` — sha256 over every `tools/*.mjs` (sorted, BOM-stripped, CRLF→LF). |
+| `fixtures/` | Content fixtures for the validator tests: `valid` plus one negative per rule. |
+
+Run `npm run test:tools` (which is `node --test tools/`) after any change here.
+
+## Validator rules
+
+- **rule 2d — `rule2d-evidence-note`**: a framework that carries any `false`
+  capability flag — `capabilities.agents === "none"`, or
+  `capabilities.trajectory` / `capabilities.llm_judge` /
+  `capabilities.human_eval` `=== false` — **must** carry a top-level
+  non-empty `evidence_note` string (the ≤ 600-char cap, type and
+  non-emptiness are enforced by rule 1 under `framework.evidence_note`).
+  `capabilities.agents: "partial"` does **not** trigger the rule, and a
+  framework whose flags are all truthy needs no note. Flags are named in
+  canonical order (`agents=none`, `trajectory`, `llm_judge`, `human_eval`):
+
+  ```
+  framework tau-bench: rule2d-evidence-note: false flag(s) trajectory, llm_judge, human_eval require evidence_note
+  ```
+
+  Fixtures: `tools/fixtures/evidence-note-missing` (exits 1),
+  `tools/fixtures/evidence-note-present` (exits 0);
+  `tools/schema-evidence-note.test.mjs` covers the rest.

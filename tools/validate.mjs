@@ -31,6 +31,12 @@
 //                      source_ids >= 2 unique ids listed in the framework's
 //                      source_ids whose source tier is in OFFICIAL_TIERS, and
 //                      a non-empty note (<= 600 chars)
+//   2d rule2d-evidence-note  a framework with any false capability flag
+//                      (capabilities.agents === "none", or capabilities.
+//                      trajectory / llm_judge / human_eval === false) must
+//                      carry a top-level non-empty evidence_note (<= 600 chars,
+//                      length enforced by rule 1); agents: "partial" does not
+//                      trigger it
 //   3 rule3-symmetry   framework.metric_ids <-> metric.framework_ids
 //   4 rule4-minima     dataset and per-row minimum counts
 //   5 rule5-hermetic   every source has a committed excerpt, status 200, whose
@@ -46,6 +52,7 @@ const RULE1 = "rule1-schema";
 const RULE2 = "rule2-resolution";
 const RULE2B = "rule2b-evidence-subset";
 const RULE2C = "rule2c-conflicts";
+const RULE2D = "rule2d-evidence-note";
 const RULE3 = "rule3-symmetry";
 const RULE4 = "rule4-minima";
 const RULE5 = "rule5-hermetic";
@@ -533,6 +540,25 @@ export function validateContent(contentDir) {
         }
       }
     });
+  }
+
+  // ── rule 2d: false capability flags require evidence_note ─────────────────
+  // A false flag (or agents: "none") renders without a supporting quote, so
+  // the reasoning must ship in the framework-level evidence_note.  Flags are
+  // named in canonical capability order; the note's <= 600-char cap, type and
+  // non-emptiness are enforced by rule 1, so this rule only fires when the
+  // note is absent or blank.  agents: "partial" alone does not trigger it.
+  for (const f of frameworkById.values()) {
+    if (!isObj(f.capabilities)) continue;
+    const falseFlags = [];
+    if (f.capabilities.agents === "none") falseFlags.push("agents=none");
+    for (const k of ["trajectory", "llm_judge", "human_eval"]) {
+      if (f.capabilities[k] === false) falseFlags.push(k);
+    }
+    if (falseFlags.length === 0) continue;
+    if (!isNonEmptyStr(f.evidence_note)) {
+      add("framework", f.id, RULE2D, `false flag(s) ${falseFlags.join(", ")} require evidence_note`);
+    }
   }
 
   // ── rule 3: symmetry ──────────────────────────────────────────────────────
