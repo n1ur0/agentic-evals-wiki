@@ -1,7 +1,7 @@
 {
- "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "all-evaluation). Ten more paste-ready checks, including a trajectory budget evaluator, are in our [code evaluator examples](/resources/engineering/code-evaluator-examples). ## Judging task completion Task completion asks whether the agent achieved the user's goal, and it usually needs an LLM judge because \"achieved the goal\" is a semantic judgment over the whole trace. The judge needs the overall input and final output, not an intermediate step. In Langfuse, [LLM-as-a-judge](/docs/evaluation/e",
- "status": 200
+  "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "d tools and arguments from a dataset, see agent tool call evaluation. Ten more paste-ready checks, including a trajectory budget evaluator, are in our code evaluator examples. Judging task completion Task completion asks whether the agent achieved the user's goal, and it usually needs an LLM judge because \"achieved the goal\" is a semantic judgment over the whole trace. The judge needs the overall input and final output, not an intermediate step. In Langfuse, LLM-as-a-judge evaluators can run a"
 }

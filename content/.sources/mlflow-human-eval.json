@@ -1,7 +1,7 @@
 {
- "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "# Feedback Collection MLflow Feedback provides a comprehensive system for capturing quality evaluations from multiple sources - whether automated AI judges, programmatic rules, or human reviewers. This systematic approach to feedback collection enables you to understand and improve your LLM application or AI agent's performance at scale. For complete API documentation and implementation detail",
- "status": 200
+  "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Skill Registry MCP Registry Agent Serving References MLflow MCP Server Concepts Request Features Managed MLflow Evaluation & Monitoring Annotation Feedback Collection On this page Feedback Collection MLflow Feedback provides a comprehensive system for capturing quality evaluations from multiple sources - whether automated AI judges, programmatic rules, or human reviewers. This systematic approach to feedback collection enables you to understand and improve your LLM application or AI agent's performance at scale. For complete API documentation and implementation detail"
 }

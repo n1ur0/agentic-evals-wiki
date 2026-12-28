@@ -1,7 +1,7 @@
 {
- "url": "https://inspect.aisi.org.uk/human-agent.html",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "# Human Agent ## Overview The Inspect human agent enables human baselining of agentic tasks that run in a Linux environment. Human agents are just a special type of agent that use the identical dataset, sandbox, and scorer configuration that models use when completing tasks. However, rather than entering an agent loop, the",
- "status": 200
+  "url": "https://inspect.aisi.org.uk/human-agent.html",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "view Example Usage Container Access Task Commands Answer Submission Quitting Intermediate Scoring Container User Recording Headless View source Report an issue Agents Human Agent Human Agent Overview The Inspect human agent enables human baselining of agentic tasks that run in a Linux environment. Human agents are just a special type of agent that use the identical dataset, sandbox, and scorer configuration that models use when completing tasks. However, rather than entering an agent loop, the"
 }

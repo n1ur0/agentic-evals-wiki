@@ -1,7 +1,7 @@
 {
- "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "LICENSE MIT License Copyright (c) 2024 Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr Permission is hereby granted, free of charge, to any person obtaining a copy",
- "status": 200
+  "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Top File metadata and controls Code Blame 21 lines (17 loc) · 1.13 KB Raw Copy raw file Download raw file Open symbols panel Edit and raw actions 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 MIT License Copyright (c) 2024 Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr Permission is hereby granted, free of charge, to any person obtaining a copy"
 }

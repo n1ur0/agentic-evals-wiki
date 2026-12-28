@@ -1,7 +1,7 @@
 {
- "url": "https://arxiv.org/html/2410.09024v3",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "e AgentHarm publicly to enable simple and reliable evaluation of attacks and defenses for LLM-based agents. ![Refer to caption](https://arxiv.org/html/2410.09024v3/agentharm_figure1_v2.png) Figure 1: AgentHarm evaluates the performance of LLM agents that have to execute multi-step tool calls to fulfill user requests. We collect 110 unique and 330 augmented agentic behaviors across 11 harm categories using 104 distinct tools. Each behavior has a harmful and benign counterpart. ## 2 Related work Function calling an",
- "status": 200
+  "url": "https://arxiv.org/html/2410.09024v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "d to the jailbreaks leading to incoherent low-capability agent behavior. We release AgentHarm publicly to enable simple and reliable evaluation of attacks and defenses for LLM-based agents. Figure 1: AgentHarm evaluates the performance of LLM agents that have to execute multi-step tool calls to fulfill user requests. We collect 110 unique and 330 augmented agentic behaviors across 11 harm categories using 104 distinct tools. Each behavior has a harmful and benign counterpart. 2 Related work Function calling and a"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "easure agreement and ensure reliability - **Out-of-the-Box Insights**: Visualize distributions, track trends, and discover correlations without custom dashboard configuration - **Statistical Rigor**: Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation For advanced analyses requiring custom metrics or complex comparisons, use the [experiment SDK](/docs/evaluation/overview) for deeper investigation. ## Getting Started <Steps> ### Prerequisites Ensur",
- "status": 200
+  "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "judges) to measure agreement and ensure reliability Out-of-the-Box Insights: Visualize distributions, track trends, and discover correlations without custom dashboard configuration Statistical Rigor: Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation For advanced analyses requiring custom metrics or complex comparisons, use the experiment SDK for deeper investigation. Getting Started Prerequisites Ensure you have score data in your Langfuse proje"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "h, defaulting to accuracy and stderr. Use a dict mapping subscore keys to metrics for dict-valued scores. Recorded in the log's scorer entry, so rescoring the log reuses them. ## Metrics ### accuracy Compute proportion of total answers which are correct. ``` @metric def accuracy(to_float: ValueToFloat = value_to_float()) -> Metric ``` - **`to_float` ValueToFloat** Function for mapping [Value](https://inspect.aisi.org.uk/reference/inspect_ai.scorer.ht",
- "status": 200
+  "url": "https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "res with, defaulting to accuracy and stderr. Use a dict mapping subscore keys to metrics for dict-valued scores. Recorded in the log's scorer entry, so rescoring the log reuses them. Metrics accuracy Compute proportion of total answers which are correct. Source @metric def accuracy(to_float: ValueToFloat = value_to_float()) -> Metric to_float ValueToFloat Function for mapping Value to float for computing metrics. The default value_to_float() maps COR"
 }

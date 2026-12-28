@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/pricing/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "ingle request made to your target system during red team testing. ### Why are there usage limits on red teaming? Certain red teaming plugins require inference for dynamic test generation and grading. The open-source Community version includes up to 10k probes per month at no charge. Enterprise customers can purchase additional probes for larger scale testing. ### Who needs the Enterprise version? Larger teams and organizations that want to continuously monitor risk in developmen",
- "status": 200
+  "url": "https://www.promptfoo.dev/pricing/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " a single request made to your target system during red team testing. Why are there usage limits on red teaming? Certain red teaming plugins require inference for dynamic test generation and grading. The open-source Community version includes up to 10k probes per month at no charge. Enterprise customers can purchase additional probes for larger scale testing. Who needs the Enterprise version? Larger teams and organizations that want to continuously monitor risk in development an"
 }

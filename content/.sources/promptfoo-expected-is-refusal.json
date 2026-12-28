@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "iguration/expected-outputs/deterministic/#contains-xml) | output contains valid xml fragment(s) | | [is-refusal](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#is-refusal) | provider-reported or textual refusal, including common Chinese responses | | [finish-reason](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#finish-reason) | model stopped generating for the expected reason | | [word-count](https://promptfoo.dev/d",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " valid fenced SQL block (requires node-sql-parser) is-xml output is a supported well-formed XML document containing any required elements contains-xml output contains valid xml fragment(s) is-refusal provider-reported or textual refusal, including common Chinese responses finish-reason model stopped generating for the expected reason word-count output has an exact word count or meets finite numeric range bounds javascript provided Javascript function validates the out"
 }

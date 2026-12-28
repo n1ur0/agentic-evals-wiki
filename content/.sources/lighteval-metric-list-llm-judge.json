@@ -1,7 +1,7 @@
 {
- "url": "https://huggingface.co/docs/lighteval/metric-list",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "and reference. - Math: - Both `exact_match` and `maj_at_k` can be used to evaluate mathematics tasks with math specific normalization to remove and filter latex. ## LLM-as-Judge - `llm_judge_gpt3p5`: Can be used for any generative task, the model will be scored by a GPT3.5 model using the OpenAI API. - `llm_judge_llama_3_405b`: Can be used for any generative task, the model will be scored by a Llama 3.405B model using the HuggingFace API. - `llm_judge_multi_turn_gpt3p5`: Can be used for any gener",
- "status": 200
+  "url": "https://huggingface.co/docs/lighteval/metric-list",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "del generation and reference. Math: Both exact_match and maj_at_k can be used to evaluate mathematics tasks with math specific normalization to remove and filter latex. LLM-as-Judge llm_judge_gpt3p5: Can be used for any generative task, the model will be scored by a GPT3.5 model using the OpenAI API. llm_judge_llama_3_405b: Can be used for any generative task, the model will be scored by a Llama 3.405B model using the HuggingFace API. llm_judge_multi_turn_gpt3p5: Can be used for any generative ta"
 }

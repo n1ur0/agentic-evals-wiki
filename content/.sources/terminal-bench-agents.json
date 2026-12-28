@@ -1,7 +1,7 @@
 {
- "url": "https://github.com/harbor-framework/terminal-bench-1",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "4)](https://www.tbench.ai/docs) > **📢 Announcement**: New users should check out [**harbor**](https://github.com/laude-institute/harbor), our new framework that can be used to run Terminal-Bench 2.0! Terminal-Bench is the benchmark for testing AI agents in real terminal environments. From compiling code to training models and setting up servers, Terminal-Bench evaluates how well agents can handle real-world, end-to-end tasks - autonomously. Whether you're building LLM agents, ben",
- "status": 200
+  "url": "https://github.com/harbor-framework/terminal-bench-1",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "___\\____\\ # # # ##################################################################### 📢 Announcement: New users should check out harbor, our new framework that can be used to run Terminal-Bench 2.0! Terminal-Bench is the benchmark for testing AI agents in real terminal environments. From compiling code to training models and setting up servers, Terminal-Bench evaluates how well agents can handle real-world, end-to-end tasks - autonomously. Whether you're building LLM agents, ben"
 }

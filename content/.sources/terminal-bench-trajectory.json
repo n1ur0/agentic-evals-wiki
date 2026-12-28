@@ -1,7 +1,7 @@
 {
- "url": "https://github.com/harbor-framework/terminal-bench-1",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "ion](https://www.tbench.ai/docs/dashboard) - Information about the Terminal-Bench dashboard ## Core Components ### Dataset of Tasks Each task in Terminal-Bench includes - an instruction in English, - a test script to verify if the language model / agent completed the task successfully, - a reference (\"oracle\") solution that solves the task. Tasks are located in the [`tasks`](/harbor-framework/terminal-bench-1/blob/main/tasks) folder of the repository, and the aforementioned list o",
- "status": 200
+  "url": "https://github.com/harbor-framework/terminal-bench-1",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " community-sourced task ideas Dashboard Documentation - Information about the Terminal-Bench dashboard Core Components Dataset of Tasks Each task in Terminal-Bench includes an instruction in English, a test script to verify if the language model / agent completed the task successfully, a reference (\"oracle\") solution that solves the task. Tasks are located in the tasks folder of the repository, and the aforementioned list of current tasks gives an overview that is easy to browse. "
 }

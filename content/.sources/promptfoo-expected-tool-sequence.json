@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "l-args-match) | Ensure traced tool calls used the expected arguments | | [trajectory:tool-sequence](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorytool-sequence) | Ensure traced tool usage happened in the expected order | | [trajectory:step-count](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorystep-count) | Count normalized trajectory steps by type or name pattern | | [guardrails]",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "s expected skills trajectory :tool-used Ensure a traced agent trajectory used specific tools trajectory :tool-args-match Ensure traced tool calls used the expected arguments trajectory :tool-sequence Ensure traced tool usage happened in the expected order trajectory :step-count Count normalized trajectory steps by type or name pattern guardrails Grade the target's guardrail signal and fail on a reported missing check Trace span-name and trajectory com"
 }

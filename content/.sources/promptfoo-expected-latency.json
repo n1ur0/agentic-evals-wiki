@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "ion/expected-outputs/deterministic/#levenshtein-distance) | Levenshtein distance is below a threshold | | [latency](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#latency) | Latency is below a threshold (milliseconds) | | [meteor](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#meteor) | METEOR score is above a given threshold (default 0.5); requires `natural` | | [perplexity](https://prom",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " 0.75) bleu BLEU >= threshold (default 0.5); blank references are ignored gleu GLEU >= threshold (default 0.5); trims trailing full stops levenshtein Levenshtein distance is below a threshold latency Latency is below a threshold (milliseconds) meteor METEOR score is above a given threshold (default 0.5); requires natural perplexity Perplexity is below a threshold perplexity-score Normalized perplexity cost Finite, non-negative cost is at o"
 }

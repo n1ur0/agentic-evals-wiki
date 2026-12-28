@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "Unlike a single LLM call, an agent pursues a goal across multiple turns, calling tools and acting on their results. Because of this, you can't judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory. This tutorial shows you how to evaluate an agent with Weave using",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "eave Evaluate your AI agent with Weave Docs MCP server Evaluate single-turn and multi-turn AI agents in Weave using the agents workflow and EvaluationLogger, scored with an LLM judge. Docs MCP server Unlike a single LLM call, an agent pursues a goal across multiple turns, calling tools and acting on their results. Because of this, you can't judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory. This tutorial shows you how to evaluate an agent with Weave using"
 }

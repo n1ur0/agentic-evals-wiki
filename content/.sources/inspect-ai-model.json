@@ -1,7 +1,7 @@
 {
- "url": "https://inspect.aisi.org.uk/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "# Inspect An open-source framework for large language model evaluations ## Welcome Inspect is a framework for frontier AI evaluations developed by the [UK AI Security Institute](https://aisi.gov.uk) and [Meridian Labs](https://meridianlabs.ai). Inspect can be used for a ",
- "status": 200
+  "url": "https://inspect.aisi.org.uk/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "oks Filesystems On this page Welcome Getting Started Hello, Inspect Benchmark: SimpleQA Agent: CTF Challenge Python API LLM Assistance Learning More View source Report an issue Basics Welcome Inspect An open-source framework for large language model evaluations Welcome Inspect is a framework for frontier AI evaluations developed by the UK AI Security Institute and Meridian Labs. Inspect can be used for a broad range of evaluations that measure coding, agent"
 }

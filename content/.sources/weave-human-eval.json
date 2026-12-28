@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/feedback",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "stead. If you're a current Weave user and use Ops and Calls, they continue to work and you don't need to change anything. Evaluating LLM applications requires tooling to collect and analyze feedback. Weave provides an integrated feedback system that lets you provide Call feedback directly through the UI or programmatically through the SDK. Weave supports several feedback types, including emoji reactions, textual comments, and structured data, so your team can: - Build evaluation datasets for performance monitoring. - Identify and resol",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/feedback",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "stead. If you're a current Weave user and use Ops and Calls, they continue to work and you don't need to change anything. Evaluating LLM applications requires tooling to collect and analyze feedback. Weave provides an integrated feedback system that lets you provide Call feedback directly through the UI or programmatically through the SDK. Weave supports several feedback types, including emoji reactions, textual comments, and structured data, so your team can: Build evaluation datasets for performance monitoring. Identify and resolve L"
 }

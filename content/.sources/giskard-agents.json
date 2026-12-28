@@ -1,7 +1,7 @@
 {
- "url": "https://github.com/Giskard-AI/giskard-oss",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "d.ai/oss) • [**Website**](https://www.giskard.ai/?utm_source=github&utm_medium=github&utm_campaign=github_readme&utm_id=readmeblog) • [**Community**](https://gisk.ar/discord) Important **Giskard v3** is a fresh rewrite designed for dynamic, multi-turn testing of AI agents. This release drops heavy dependencies for better efficiency while introducing a more powerful AI vulnerability scanner and enhanced RAG evaluation - both now shipping natively in `giskard-scan`, with",
- "status": 200
+  "url": "https://github.com/Giskard-AI/giskard-oss",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ibuting Apache-2.0 license Security More items Evals, Red Teaming and Test Generation for Agentic Systems Modular, Lightweight, Dynamic and Async-first Docs • Website • Community Important Giskard v3 is a fresh rewrite designed for dynamic, multi-turn testing of AI agents. This release drops heavy dependencies for better efficiency while introducing a more powerful AI vulnerability scanner and enhanced RAG evaluation - both now shipping natively in giskard-scan, with n"
 }

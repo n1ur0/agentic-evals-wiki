@@ -1,7 +1,7 @@
 {
- "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": " of feedback sources, each with unique strengths. You can use a single source or combine multiple sources for comprehensive quality coverage. #### LLM Judge Evaluation AI-powered evaluation at scale. LLM judges provide consistent quality assessments for nuanced dimensions like relevance, tone, and safety without human intervention. #### Programmatic Code Checks Deterministic rule-based evaluation. Perfect for format validation, compliance checks, and business logic rules that need instant, cost-effective assessment. #### Human ",
- "status": 200
+  "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "types of feedback sources, each with unique strengths. You can use a single source or combine multiple sources for comprehensive quality coverage. LLM Judge Evaluation AI-powered evaluation at scale. LLM judges provide consistent quality assessments for nuanced dimensions like relevance, tone, and safety without human intervention. Programmatic Code Checks Deterministic rule-based evaluation. Perfect for format validation, compliance checks, and business logic rules that need instant, cost-effective assessment. Human Expert Rev"
 }

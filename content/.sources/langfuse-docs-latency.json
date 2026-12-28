@@ -1,7 +1,7 @@
 {
- "url": "https://langfuse.com/docs",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "e node such as \"llm.chat (3/3)\"; select it to see its observations. Switch the toggle to Expanded to see the run as it happened, click a tool call node, then switch back to Aggregated._ **Dashboard** See quality, cost, and latency metrics in the dashboard to monitor your LLM application. _[Video: Monitor traces, costs and scores on the dashboard](https://static.langfuse.com/docs-videos/overview-dashboard.mp4): Home dashboard with traces by name, model costs and scores. Change the tim",
- "status": 200
+  "url": "https://langfuse.com/docs",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ollapse into one node such as \"llm.chat (3/3)\"; select it to see its observations. Switch the toggle to Expanded to see the run as it happened, click a tool call node, then switch back to Aggregated. See quality, cost, and latency metrics in the dashboard to monitor your LLM application. Home dashboard with traces by name, model costs and scores. Change the time range from \"Past 1 day\" to \"Past 7 days\", then scroll through observations by level, model usage and cost, user consumption"
 }

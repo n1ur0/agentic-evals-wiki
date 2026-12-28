@@ -1,7 +1,7 @@
 {
- "url": "https://huggingface.co/docs/lighteval/index",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "g Face's logo](https://huggingface.co/front/assets/huggingface_logo-noborder.svg) Join the Hugging Face community and get access to the augmented documentation experience to get started # Lighteval 🤗 Lighteval is your all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends with ease. Dive deep into your model's performance by saving and exploring detailed, sample-by-sample results to debug and see how your models stack up. ## Key Features ### 🚀 Multi-Backend Support Evaluate your",
- "status": 200
+  "url": "https://huggingface.co/docs/lighteval/index",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "mented documentation experience Collaborate on models, datasets and Spaces Faster examples with accelerated inference Switch between documentation themes Sign Up to get started Copy page Lighteval 🤗 Lighteval is your all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends with ease. Dive deep into your model's performance by saving and exploring detailed, sample-by-sample results to debug and see how your models stack up. Key Features 🚀 Multi-Backend Support Evaluate your model"
 }

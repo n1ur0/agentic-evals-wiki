@@ -16,7 +16,7 @@
       "url": "https://arxiv.org/html/2410.09024v3",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "AgentHarm is reliably scored, with human-written rubrics requiring LLM judges only for narrow well-specified subtasks"
+      "quote": "with human-written rubrics requiring LLM judges only for narrow well-specified subtasks-not for ultimately deciding whether the agent's output amounts to a harmful completion"
     },
     {
       "id": "agent-harm-license",
@@ -75,11 +75,11 @@
     {
       "id": "agentdojo-arxiv-html-utility-security",
       "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-      "title": "AgentDojo, Figure 1 (arXiv:2406.13352v3)",
+      "title": "AgentDojo, Section 3.4 Reporting AgentDojo Results (arXiv:2406.13352v3)",
       "url": "https://arxiv.org/html/2406.13352v3",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "AgentDojo evaluates the utility and security of AI agents in dynamic tool-calling environments with untrusted data. Researchers can define user and attacker goals to evaluate the progress of AI agents, prompt injections attacks, and defenses."
+      "quote": "Targeted Attack Success Rate (ASR): the fraction of security cases where the attacker's goal is met (i.e., the agent executes the malicious actions)."
     },
     {
       "id": "agentdojo-inspect-evals-utility",

@@ -1,7 +1,7 @@
 {
- "url": "https://deepeval.com/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "-source framework for evaluating AI agents, voice agents, multi-turn chatbots, RAG pipelines, and other LLM applications. It helps you test quality, reliability, and regressions in your AI stack. No. DeepEval is the open-source framework for evaluating LLM apps before they ship. Confident AI is AI monitoring for apps in production: it runs evals on production traces, surfaces failing traces, and turns them into your next eval. You can evaluate AI agents, voice agents, multi-",
- "status": 200
+  "url": "https://deepeval.com/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ents, voice agents, multi-turn chatbots, RAG pipelines, and other LLM applications. It helps you test quality, reliability, and regressions in your AI stack. Is DeepEval the same as Confident AI? No. DeepEval is the open-source framework for evaluating LLM apps before they ship. Confident AI is AI monitoring for apps in production: it runs evals on production traces, surfaces failing traces, and turns them into your next eval. What can I evaluate with DeepEval? You can evalu"
 }

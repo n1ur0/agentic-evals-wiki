@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "can't judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory. This tutorial shows you how to evaluate an agent with Weave using the agents workflow. You build and instrument a small customer-support agent, score its runs with an LLM judge (single-turn and multi-turn), and compare two versions of the agent. ## What you'll learn This guide shows you how to: - Trace an agent as a conversation of turns and tool calls. - Score each run with an LLM judge. - Compare two agent versions side-by-side. - Score a ",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "can't judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory. This tutorial shows you how to evaluate an agent with Weave using the agents workflow. You build and instrument a small customer-support agent, score its runs with an LLM judge (single-turn and multi-turn), and compare two versions of the agent. What you'll learn This guide shows you how to: Trace an agent as a conversation of turns and tool calls. Score each run with an LLM judge. Compare two agent versions side-by-side. Score a turn in a m"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "/promptfoo.dev/docs/configuration/expected-outputs/deterministic/#perplexity-score) | Normalized perplexity | | [cost](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) | Finite, non-negative cost is at or below a limit or recorded as a metric | | [is-valid-function-call](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#is-valid-function-call) | Ensure that the function call matches the function's JSON schema | | [i",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " below a threshold (milliseconds) meteor METEOR score is above a given threshold (default 0.5); requires natural perplexity Perplexity is below a threshold perplexity-score Normalized perplexity cost Finite, non-negative cost is at or below a limit or recorded as a metric is-valid-function-call Ensure that the function call matches the function's JSON schema is-valid-openai-function-call Ensure that the function call matches the function's JSON schema is-valid-openai-"
 }

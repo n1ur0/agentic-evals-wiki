@@ -1,7 +1,7 @@
 {
- "url": "https://docs.giskard.ai/oss/scan/explanation/how-scan-works",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "# How the Scan Works A **scan** happens in two phases. First it writes test cases for your agent, then it runs them. You describe your agent in a sentence, the scan turns that sentence into hostile conversations designed to make it misbehave, sends them to your agent, and reports which ones worked. That is **red teaming**: attacking your own system on purpose, so you find out how it breaks before someone else does. Run a scan when you want to see how your agent holds up under press",
- "status": 200
+  "url": "https://docs.giskard.ai/oss/scan/explanation/how-scan-works",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "M Scan and Checks are the same runtime Next steps How the Scan Works A scan happens in two phases. First it writes test cases for your agent, then it runs them. You describe your agent in a sentence, the scan turns that sentence into hostile conversations designed to make it misbehave, sends them to your agent, and reports which ones worked. That is red teaming: attacking your own system on purpose, so you find out how it breaks before someone else does. Run a scan when you want to see how your agent holds up under pressure,"
 }

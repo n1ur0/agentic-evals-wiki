@@ -1,7 +1,7 @@
 {
- "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "rics are available for different applications and tasks, such as RAG and Agentic workflows. Each metric are essentially paradigms that are designed to evaluate a particular aspect of the application. LLM Based metrics might use one or more LLM calls to arrive at the score or result. One can also modify or write your own metrics using ragas. ## Retrieval Augmented Generation - [Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/context_precision/) - [Context Reca",
- "status": 200
+  "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "rics are available for different applications and tasks, such as RAG and Agentic workflows. Each metric are essentially paradigms that are designed to evaluate a particular aspect of the application. LLM Based metrics might use one or more LLM calls to arrive at the score or result. One can also modify or write your own metrics using ragas. Retrieval Augmented Generation Context Precision Context Recall Context Entities Recall Noise Sensitivity Response Relevancy Faithfulness Mu"
 }

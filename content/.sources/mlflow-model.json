@@ -1,7 +1,7 @@
 {
- "url": "https://mlflow.org/docs/latest/genai/eval-monitor/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "demo ``` A core tenet of MLflow's evaluation capabilities is **Evaluation-Driven Development**. This is an emerging practice to tackle the challenge of building high-quality LLM/Agentic applications. MLflow is an open source AI engineering platform that is designed to support this practice and help you quickly build production-quality AI agents and LLM applications. ![Evaluation Driven Development](https://mlflow.org/docs/latest/images/mlflow-3/eval-monitor/evaluation-driven-developmen",
- "status": 200
+  "url": "https://mlflow.org/docs/latest/genai/eval-monitor/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " mlflow demo A core tenet of MLflow's evaluation capabilities is Evaluation-Driven Development. This is an emerging practice to tackle the challenge of building high-quality LLM/Agentic applications. MLflow is an open source AI engineering platform that is designed to support this practice and help you quickly build production-quality AI agents and LLM applications. Key Capabilities Dataset Management Human Feedback LLM-as-a-Judge Systematic Evaluation Production Monitoring Create and "
 }

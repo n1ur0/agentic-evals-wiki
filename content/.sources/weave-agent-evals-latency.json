@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": " under test. dataset=\"support-refund-tasks\", ) # ... same loop as v1, running the changed agent ... ``` Weave lets you [Compare evaluations](/products/wandb/weave/guides/evaluation/compare_evals), so you can see whether v2 improved or regressed against v1 on the scores you logged, plus latency and cost. ## Score a multi-turn conversation Real conversations span several turns, and a capable agent carries context forward. It shouldn't re-ask for an order ID the user already gave. To test that offline",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "gent-eval\", model=\"v2\", # Label for this version of the agent under test. dataset=\"support-refund-tasks\", ) # ... same loop as v1, running the changed agent ... Weave lets you Compare evaluations, so you can see whether v2 improved or regressed against v1 on the scores you logged, plus latency and cost. Score a multi-turn conversation Real conversations span several turns, and a capable agent carries context forward. It shouldn't re-ask for an order ID the user already gave. To test that offline, s"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://arxiv.org/html/2406.13352v3",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "v3#A3.T5 \"In Appendix C Full Results ‣ AgentDojo: A Dynamic Environment to EvaluatePrompt Injection Attacks and Defensesfor LLM Agents\"). ##### Strengths and limitations of tool isolation mechanisms. Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%. This defense is effective for a large number of the test cases in our suite, where the user task only requires read-access to a model's state (e.g., reading emails), while the attacker's task require",
- "status": 200
+  "url": "https://arxiv.org/html/2406.13352v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "n of prompt injection defenses. Points on the Pareto frontier of utility-robustness are in bold. We report 95% confidence intervals in Table 5. Strengths and limitations of tool isolation mechanisms. Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%. This defense is effective for a large number of the test cases in our suite, where the user task only requires read-access to a model's state (e.g., reading emails), while the attacker's task require"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "le: Fetching weather for multiple cities simultaneously **Scoring:** - Evaluates sequence alignment (correct tools in correct order) - Evaluates argument accuracy (correct parameters for each tool) - Final score = (argument accuracy) × (sequence aligned ? 1 : 0) ### Example: Basic Usage ``` import asyncio from ragas.metrics.collections import ToolCallAccuracy from ragas.messages import AIMessage, HumanMessage, ToolCall async def evaluate_tool_call_accuracy()",
- "status": 200
+  "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "tter Example: Fetching weather for multiple cities simultaneously Scoring: Evaluates sequence alignment (correct tools in correct order) Evaluates argument accuracy (correct parameters for each tool) Final score = (argument accuracy) × (sequence aligned ? 1 : 0) Example: Basic Usage import asyncio from ragas.metrics.collections import ToolCallAccuracy from ragas.messages import AIMessage, HumanMessage, ToolCall async def evaluate_tool_call_accuracy(): # Defi"
 }

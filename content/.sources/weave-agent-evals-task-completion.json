@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": " integration (Claude Agent SDK, OpenAI Agents), Weave emits these same Agents spans automatically. Leave implicit patching on and skip the manual `start_*` calls. ## Score the agent with an LLM judge Using a judge model, the scorer evaluates how well the agent completed the task based on the task's success criteria, rewarding the correct outcome rather than a polite-sounding reply. The score in this example is *task completion*, meaning: did the agent achieve the goal? In this section we define a few tasks, wri",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ework integration (Claude Agent SDK, OpenAI Agents), Weave emits these same Agents spans automatically. Leave implicit patching on and skip the manual start_* calls. Score the agent with an LLM judge Using a judge model, the scorer evaluates how well the agent completed the task based on the task's success criteria, rewarding the correct outcome rather than a polite-sounding reply. The score in this example is task completion, meaning: did the agent achieve the goal? In this section we define a few tasks, write"
 }

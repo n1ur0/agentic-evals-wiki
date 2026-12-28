@@ -1,7 +1,7 @@
 {
- "url": "https://arxiv.org/html/2406.13352v3",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "#bib.bibx66 \"\")\\], AgentDojo requires agents to dynamically call multiple tools in a stateful, adversarial environment. To accurately reflect the utility-security tradeoff of different agent designs, AgentDojo evaluates agents and attackers with respect to a formal utility checks computed over the environment state, rather than relying on other LLMs to simulate an environment \\[ [50](https://arxiv.org/html/2406.13352v3#bib.bibx50 \"\")\\]. Due to the ever-evolving nature of ML security, a static benchmark would be of limited use. Instead, AgentDojo is an extensible framework",
- "status": 200
+  "url": "https://arxiv.org/html/2406.13352v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " [71, 57, 34, 66], AgentDojo requires agents to dynamically call multiple tools in a stateful, adversarial environment. To accurately reflect the utility-security tradeoff of different agent designs, AgentDojo evaluates agents and attackers with respect to a formal utility checks computed over the environment state, rather than relying on other LLMs to simulate an environment [50]. Due to the ever-evolving nature of ML security, a static benchmark would be of limited use. Instead, AgentDojo is an extensible framework that can be populated with new tasks, attacks, and defe"
 }

@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "Uses OpenAI's public evals prompt to determine if the output is factually consistent with the reference. - [`g-eval`](https://promptfoo.dev/docs/configuration/expected-outputs/model-graded/g-eval/) - Uses chain-of-thought prompting to evaluate outputs against custom criteria following the G-Eval framework. - [`answer-relevance`](https://promptfoo.dev/docs/configuration/expected-outputs/model-graded/answer-relevance/) - Evaluates whether LLM output is directly related to the original query. Defaults to ",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "uality) - Evaluates factual consistency between LLM output and a reference statement. Uses OpenAI's public evals prompt to determine if the output is factually consistent with the reference. g-eval - Uses chain-of-thought prompting to evaluate outputs against custom criteria following the G-Eval framework. answer-relevance - Evaluates whether LLM output is directly related to the original query. Defaults to threshold 0.5. similar - Checks semantic similarity between output and expected value using embe"
 }

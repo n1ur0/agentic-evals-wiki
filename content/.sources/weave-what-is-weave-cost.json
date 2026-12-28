@@ -1,7 +1,7 @@
 {
- "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "ducts/wandb/weave/guides/integrations) for all supported frameworks. ### Instrument and trace functions To trace individual function calls, application code, or custom logic, use Weave Ops and Calls. Add one line to any function to track inputs, outputs, cost, token count, and latency. You can also: - Track end-to-end how data flows through your LLM application. - See source documents used to produce the LLM feedback. - Drill down into specific prompts and how answers are produced.",
- "status": 200
+  "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " with no additional code. See Integrations for all supported frameworks. Instrument and trace functions To trace individual function calls, application code, or custom logic, use Weave Ops and Calls. Add one line to any function to track inputs, outputs, cost, token count, and latency. You can also: Track end-to-end how data flows through your LLM application. See source documents used to produce the LLM feedback. Drill down into specific prompts and how answers are produced. To tr"
 }

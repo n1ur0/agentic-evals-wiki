@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "l-used) | Ensure normalized provider skill metadata includes expected skills | | [trajectory:tool-used](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorytool-used) | Ensure a traced agent trajectory used specific tools | | [trajectory:tool-args-match](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorytool-args-match) | Ensure traced tool calls used the expected arguments | | [trajec",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "percentiles trace-error-spans Check error counts and rates in spans selected by name and attributes skill-used Ensure normalized provider skill metadata includes expected skills trajectory :tool-used Ensure a traced agent trajectory used specific tools trajectory :tool-args-match Ensure traced tool calls used the expected arguments trajectory :tool-sequence Ensure traced tool usage happened in the expected order trajectory :step-count Count normali"
 }

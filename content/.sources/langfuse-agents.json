@@ -1,7 +1,7 @@
 {
- "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "t evaluation explained: how to measure trajectory, tool use, task completion, and multi-turn quality, with offline and online evaluation patterns.\" tags: [guide, evaluation] --- # AI agent evaluation AI agent evaluation is the practice of measuring whether an agent accomplishes its task, and whether it gets there in an acceptable way. Unlike a single LLM call, an agent produces a multi-step execution: it plans, calls tools, reacts to tool results, and often spans several conversation turns. Evaluating only the final answer misses ",
- "status": 200
+  "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ces 3 weeks ago When agents write the code, component APIs matter more 3 weeks ago Resources Engineering AI agent evaluation: trajectory, tool calls, and task completion Copy page AI agent evaluation AI agent evaluation is the practice of measuring whether an agent accomplishes its task, and whether it gets there in an acceptable way. Unlike a single LLM call, an agent produces a multi-step execution: it plans, calls tools, reacts to tool results, and often spans several conversation turns. Evaluating only the final answer misses "
 }

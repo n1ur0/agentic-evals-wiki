@@ -1,7 +1,7 @@
 {
- "url": "https://deepeval.com/docs/red-teaming-introduction",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "output from your LLM system based on the vulnerabilities that you've defined, using attack methods such as prompt injection and jailbreaking. The outputs of your LLM is then evaluated by `deepeval`'s red teaming metrics to determine how effectively your application handles these attacks. <Callout type=\"note\"> Red teaming tests for safety risks and security vulnerabilities. To test your LLM application on criteria such as answer relevancy, faithfulness or task completion, use DeepEval",
- "status": 200
+  "url": "https://deepeval.com/docs/red-teaming-introduction",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "l output from your LLM system based on the vulnerabilities that you've defined, using attack methods such as prompt injection and jailbreaking. The outputs of your LLM is then evaluated by deepeval's red teaming metrics to determine how effectively your application handles these attacks. Note Red teaming tests for safety risks and security vulnerabilities. To test your LLM application on criteria such as answer relevancy, faithfulness or task completion, use DeepEval's eval metrics i"
 }

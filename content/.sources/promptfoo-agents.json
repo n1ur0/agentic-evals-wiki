@@ -1,7 +1,7 @@
 {
- "url": "https://www.promptfoo.dev/docs/guides/trace-based-agent-evals/",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "# Trace-Based Agent Evals A correct answer can hide a skipped search or a failed tool call. Use Promptfoo to check both the answer and the OpenTelemetry spans recorded for the same eval row. ## Run the example The [JavaScript example](https://github.com/promptfoo/promptfoo/tree/main/examples/integration-opentelemetry/javascript) simulates a retrieval workflow without model credentials. L",
- "status": 200
+  "url": "https://www.promptfoo.dev/docs/guides/trace-based-agent-evals/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "a coverage and press releases Events Meet the team at conferences and events Swag Official Promptfoo merch and swag DocsBlogPricing Book a DemoLog in 28.9k Search On this page Trace-Based Agent Evals A correct answer can hide a skipped search or a failed tool call. Use Promptfoo to check both the answer and the OpenTelemetry spans recorded for the same eval row. Run the example The JavaScript example simulates a retrieval workflow without model credentials. Leave port 4318 free and unset external OTLP endpoints and authentication headers. npx promptfoo@lates"
 }
