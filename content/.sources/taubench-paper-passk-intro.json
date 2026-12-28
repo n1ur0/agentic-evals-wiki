@@ -3,5 +3,6 @@
   "fetchedAt": "2026-12-28",
   "rendering": "pdf",
   "status": 200,
-  "excerpt": "on making, while also providing room for stochastic variation in the conversation itself, since the user may pose the same request in different ways that result in the same end state of the database. We also introduce the metric of pass^k, which measures the consistency and robustness of the agent across k i.i.d. trials. Our experiments reveal that agents built with simple LM constructs (like function calling or ReAct) perform poorly, highlighting the need for more sophisticated agent architectures. For instance, eve"
+  "excerpt": "on making, while also providing room for stochastic variation in the conversation itself, since the user may pose the same request in different ways that result in the same end state of the database. We also introduce the metric of pass^k, which measures the consistency and robustness of the agent across k i.i.d. trials. Our experiments reveal that agents built with simple LM constructs (like function calling or ReAct) perform poorly, highlighting the need for more sophisticated agent architectures. For instance, eve",
+  "variant": "layout"
 }

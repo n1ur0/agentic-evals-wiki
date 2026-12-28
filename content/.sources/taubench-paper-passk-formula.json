@@ -3,5 +3,6 @@
   "fetchedAt": "2026-12-28",
   "rendering": "pdf",
   "status": 200,
-  "excerpt": "ine API tools Tasks 500 users, 50 products, 1,000 orders 500 users, 300 flights, 2,000 reservations 7 write, 8 non-write 6 write, 7 non-write 115 50 Table 1: Key statistics from -retail and -airline. those trials end up successful (r = 1), unbiased estimates for pass^k and pass@k would be: c n n-c n pass^k = Etask k k , pass@k = 1 - Etask k . k In our case, for the same task, the user prompt and database transitions are the same, with just the LM sampling of the user and agent messages"
+  "excerpt": "ine API tools Tasks 500 users, 50 products, 1,000 orders 500 users, 300 flights, 2,000 reservations 7 write, 8 non-write 6 write, 7 non-write 115 50 Table 1: Key statistics from -retail and -airline. those trials end up successful (r = 1), unbiased estimates for pass^k and pass@k would be: c n n-c n pass^k = Etask k k , pass@k = 1 - Etask k . k In our case, for the same task, the user prompt and database transitions are the same, with just the LM sampling of the user and agent messages",
+  "variant": "layout"
 }
