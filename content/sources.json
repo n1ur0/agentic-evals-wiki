@@ -790,7 +790,17 @@
       "url": "https://arxiv.org/pdf/2107.03374",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "which pass unit tests, and calculate the unbiased estimator"
+      "quote": "which pass unit tests, and calculate the unbiased estimator",
+      "formula_note": "Chen et al. (arXiv:2107.03374v2, section 2.1 Functional Correctness) give the unbiased estimator as display eq. (1) on p. 3: pass@k := E_Problems[ 1 - C(n-c, k)/C(n, k) ], followed by Figure 3's numerically stable numpy code. Eq. (1) is not quoted linearly: arXiv HTML (LaTeXML) duplicates every math token (n≥kn, k≤100k), and pdftotext drops the ≥/≤ glyphs and flattens the equation to 'pass@k := E 1 - kn'. The estimator is quoted from OpenAI's human-eval code instead."
+    },
+    {
+      "id": "passk-humaneval-estimator",
+      "publisher": "OpenAI — HumanEval GitHub repository",
+      "title": "human_eval/evaluation.py — estimator docstring",
+      "url": "https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Calculates 1 - comb(n - c, k) / comb(n, k)."
     },
     {
       "id": "promptfoo-agents",

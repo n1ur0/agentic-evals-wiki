@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/openai/human-eval/blob/master/human_eval/evaluation.py",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ndarray], num_correct: Union[List[int], np.ndarray], k: int ) -> np.ndarray: \"\"\" Estimates pass@k of each problem and returns them in an array. \"\"\" def estimator(n: int, c: int, k: int) -> float: \"\"\" Calculates 1 - comb(n - c, k) / comb(n, k). \"\"\" if n - c < k: return 1.0 return 1.0 - np.prod(1.0 - k / np.arange(n - c + 1, n + 1)) if isinstance(num_samples, int): num_samples_it = itertools.repeat(num_samples, len(num_correct)) else: assert"
+}

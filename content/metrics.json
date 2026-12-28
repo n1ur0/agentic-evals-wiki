@@ -29,12 +29,14 @@
         "passk-chen-arxiv-abstract",
         "passk-chen-html-solved",
         "passk-chen-paper",
+        "passk-humaneval-estimator",
         "taubench-paper-passk-formula"
       ],
       "evidence": {
         "definition": "passk-chen-html-solved",
-        "formula": "passk-chen-paper"
+        "formula": "passk-humaneval-estimator"
       },
+      "formula_note": "Chen et al. (arXiv:2107.03374v2, section 2.1 Functional Correctness) give the unbiased estimator as display eq. (1) on p. 3: pass@k := E_Problems[ 1 - C(n-c, k)/C(n, k) ], followed by Figure 3's numerically stable numpy code. Eq. (1) is not quoted linearly: arXiv HTML (LaTeXML) duplicates every math token (n≥kn, k≤100k), and pdftotext drops the ≥/≤ glyphs and flattens the equation to 'pass@k := E 1 - kn'. The estimator is quoted from OpenAI's human-eval code instead.",
       "last_verified": "2026-12-28"
     },
     {

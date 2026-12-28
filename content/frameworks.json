@@ -197,6 +197,7 @@
         "capabilities.llm_judge": "ragas-llm-judge",
         "capabilities.human_eval": "ragas-align-annotated-dataset"
       },
+      "evidence_note": "human_eval=false is indirect: Ragas documents no human annotation feature. Its judge-alignment guide is the only docs page that mentions annotators, and it imports the expert-annotated EvalsBench CSV ('target': Human expert's binary judgment) to measure how well an LLM judge agrees with those supplied labels; the judge_alignment quickstart likewise takes pre-existing human labels as ground truth. Human judgments enter as data, not as a Ragas scoring workflow.",
       "last_verified": "2026-12-28"
     },
     {
@@ -642,6 +643,7 @@
         "capabilities.llm_judge": "lighteval-metric-list-llm-judge",
         "capabilities.human_eval": "lighteval-agents"
       },
+      "evidence_note": "agents=none, trajectory=false and human_eval=false are indirect: none of the 27 docs pages or the README in huggingface/lighteval (main, fetched 2026-12-28) mentions agents, annotations, trajectories or tool use, and 'human' occurs once, as Humanity's Last Exam. The cited sentence shows scoring is a sample-level function plus a corpus-level aggregate over model outputs, leaving no agent loop, trajectory or annotation step.",
       "last_verified": "2026-12-28"
     },
     {
