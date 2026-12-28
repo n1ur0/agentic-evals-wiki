@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Trajectory match is how closely the recorded tool sequence follows a reference trajectory. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/trajectory-match"
+}

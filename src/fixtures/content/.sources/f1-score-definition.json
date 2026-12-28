@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. F1 is the harmonic mean of precision and recall against the labeled outcomes. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/f1-score"
+}

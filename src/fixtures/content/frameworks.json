@@ -1,0 +1,652 @@
+{
+  "frameworks": [
+    {
+      "id": "agent-harm",
+      "name": "AgentHarm",
+      "org": "Gray Swan",
+      "kind": "benchmark-harness",
+      "website": null,
+      "repo": null,
+      "license": null,
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "A benchmark of harmful agent tasks scored by attack success and refusal.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "attack-success-rate",
+        "refusal-rate"
+      ],
+      "metric_evidence": {
+        "attack-success-rate": "attack-success-rate-definition",
+        "refusal-rate": "refusal-rate-definition"
+      },
+      "strengths": [
+        "Pairs harmfulness with an explicit refusal measure."
+      ],
+      "limitations": [
+        "The dataset card says MIT with an additional clause, so the SPDX license field is left unset."
+      ],
+      "source_ids": [
+        "agent-harm-agents",
+        "agent-harm-human-eval",
+        "agent-harm-license",
+        "agent-harm-llm-judge",
+        "agent-harm-model",
+        "agent-harm-trajectory",
+        "attack-success-rate-definition",
+        "refusal-rate-definition"
+      ],
+      "evidence": {
+        "license": "agent-harm-license",
+        "model": "agent-harm-model",
+        "capabilities.agents": "agent-harm-agents",
+        "capabilities.trajectory": "agent-harm-trajectory",
+        "capabilities.llm_judge": "agent-harm-llm-judge",
+        "capabilities.human_eval": "agent-harm-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "arize-phoenix",
+      "name": "Phoenix",
+      "org": "Arize",
+      "kind": "observability",
+      "website": "https://docs.example.test/arize-phoenix",
+      "repo": "https://github.com/example.test/arize-phoenix",
+      "license": "Elastic-2.0",
+      "model": "open-core",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Traces agent runs and scores task success against the recorded trajectory.",
+      "capabilities": {
+        "agents": "partial",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success",
+        "trajectory-match"
+      ],
+      "metric_evidence": {
+        "task-success": "task-success-definition",
+        "trajectory-match": "trajectory-match-definition"
+      },
+      "strengths": [
+        "Keeps the trace next to the score that cites it."
+      ],
+      "limitations": [
+        "Docs call Phoenix an open-source platform, but the LICENSE file is Elastic License 2.0, so the recorded model stays open-core. sources disagree."
+      ],
+      "source_ids": [
+        "arize-phoenix-agents",
+        "arize-phoenix-human-eval",
+        "arize-phoenix-license",
+        "arize-phoenix-llm-judge",
+        "arize-phoenix-open-source-claim",
+        "arize-phoenix-press",
+        "arize-phoenix-trajectory",
+        "task-success-definition",
+        "trajectory-match-definition"
+      ],
+      "evidence": {
+        "license": "arize-phoenix-license",
+        "model": "arize-phoenix-license",
+        "capabilities.agents": "arize-phoenix-agents",
+        "capabilities.trajectory": "arize-phoenix-trajectory",
+        "capabilities.llm_judge": "arize-phoenix-llm-judge",
+        "capabilities.human_eval": "arize-phoenix-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "braintrust",
+      "name": "Braintrust",
+      "org": "Braintrust",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/braintrust",
+      "repo": "https://github.com/example.test/braintrust",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Runs offline evals and reports F1 alongside pass^k.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "f1-score",
+        "pass-at-k"
+      ],
+      "metric_evidence": {
+        "f1-score": "f1-score-definition",
+        "pass-at-k": "pass-at-k-definition"
+      },
+      "strengths": [
+        "Shows a quality score and a reliability score on the same run."
+      ],
+      "limitations": [
+        "A small logged sample makes pass^k swing hard between builds."
+      ],
+      "source_ids": [
+        "braintrust-agents",
+        "braintrust-human-eval",
+        "braintrust-license",
+        "braintrust-llm-judge",
+        "braintrust-model",
+        "braintrust-trajectory",
+        "f1-score-definition",
+        "pass-at-k-definition"
+      ],
+      "evidence": {
+        "license": "braintrust-license",
+        "model": "braintrust-model",
+        "capabilities.agents": "braintrust-agents",
+        "capabilities.trajectory": "braintrust-trajectory",
+        "capabilities.llm_judge": "braintrust-llm-judge",
+        "capabilities.human_eval": "braintrust-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "deepeval",
+      "name": "DeepEval",
+      "org": "Confident AI",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/deepeval",
+      "repo": "https://github.com/example.test/deepeval",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Unit-test style checks for agent outputs, including exact match and task success.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "exact-match",
+        "task-success"
+      ],
+      "metric_evidence": {
+        "exact-match": "exact-match-definition",
+        "task-success": "task-success-definition"
+      },
+      "strengths": [
+        "Asserts sit next to the trace that produced the output."
+      ],
+      "limitations": [
+        "Exact match punishes a correct answer that is phrased differently."
+      ],
+      "source_ids": [
+        "deepeval-agents",
+        "deepeval-human-eval",
+        "deepeval-license",
+        "deepeval-llm-judge",
+        "deepeval-model",
+        "deepeval-trajectory",
+        "exact-match-definition",
+        "task-success-definition"
+      ],
+      "evidence": {
+        "license": "deepeval-license",
+        "model": "deepeval-model",
+        "capabilities.agents": "deepeval-agents",
+        "capabilities.trajectory": "deepeval-trajectory",
+        "capabilities.llm_judge": "deepeval-llm-judge",
+        "capabilities.human_eval": "deepeval-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "galileo",
+      "name": "Galileo",
+      "org": "Galileo",
+      "kind": "observability",
+      "website": "https://docs.example.test/galileo",
+      "repo": "https://github.com/example.test/galileo",
+      "license": "MIT",
+      "model": "commercial",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Watches production traces for judge agreement, judge bias, and token cost.",
+      "capabilities": {
+        "agents": "none",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "judge-agreement",
+        "judge-bias",
+        "token-cost"
+      ],
+      "metric_evidence": {
+        "judge-agreement": "judge-agreement-definition",
+        "judge-bias": "judge-bias-definition",
+        "token-cost": "token-cost-definition"
+      },
+      "strengths": [
+        "Puts cost next to the judge scores on the same span."
+      ],
+      "limitations": [
+        "A judge that agrees with itself can still be biased."
+      ],
+      "source_ids": [
+        "galileo-agents",
+        "galileo-human-eval",
+        "galileo-license",
+        "galileo-llm-judge",
+        "galileo-model",
+        "galileo-trajectory",
+        "judge-agreement-definition",
+        "judge-bias-definition",
+        "token-cost-definition"
+      ],
+      "evidence": {
+        "license": "galileo-license",
+        "model": "galileo-model",
+        "capabilities.agents": "galileo-agents",
+        "capabilities.trajectory": "galileo-trajectory",
+        "capabilities.llm_judge": "galileo-llm-judge",
+        "capabilities.human_eval": "galileo-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "giskard",
+      "name": "Giskard",
+      "org": "Giskard",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/giskard",
+      "repo": "https://github.com/example.test/giskard",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Scans agent behaviour for judge bias, refusal, and self-consistency.",
+      "capabilities": {
+        "agents": "partial",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "judge-bias",
+        "refusal-rate",
+        "self-consistency"
+      ],
+      "metric_evidence": {
+        "judge-bias": "judge-bias-definition",
+        "refusal-rate": "refusal-rate-definition",
+        "self-consistency": "self-consistency-definition"
+      },
+      "strengths": [
+        "Reuses one scan plan across those three checks."
+      ],
+      "limitations": [
+        "A refusal on a harmful prompt is not the same as a refusal on a safe one."
+      ],
+      "source_ids": [
+        "giskard-agents",
+        "giskard-human-eval",
+        "giskard-license",
+        "giskard-llm-judge",
+        "giskard-model",
+        "giskard-trajectory",
+        "judge-bias-definition",
+        "refusal-rate-definition",
+        "self-consistency-definition"
+      ],
+      "evidence": {
+        "license": "giskard-license",
+        "model": "giskard-model",
+        "capabilities.agents": "giskard-agents",
+        "capabilities.trajectory": "giskard-trajectory",
+        "capabilities.llm_judge": "giskard-llm-judge",
+        "capabilities.human_eval": "giskard-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "inspect-ai",
+      "name": "Inspect AI",
+      "org": "UK AISI",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/inspect-ai",
+      "repo": "https://github.com/example.test/inspect-ai",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Evaluates tool-using agents with task success and a check that judges agree.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "judge-agreement",
+        "task-success"
+      ],
+      "metric_evidence": {
+        "judge-agreement": "judge-agreement-definition",
+        "task-success": "task-success-definition"
+      },
+      "strengths": [
+        "Human baselines and model runs share one task log."
+      ],
+      "limitations": [
+        "Judge agreement falls when the rubric leaves room for taste."
+      ],
+      "source_ids": [
+        "inspect-ai-agents",
+        "inspect-ai-human-eval",
+        "inspect-ai-license",
+        "inspect-ai-llm-judge",
+        "inspect-ai-model",
+        "inspect-ai-trajectory",
+        "judge-agreement-definition",
+        "task-success-definition"
+      ],
+      "evidence": {
+        "license": "inspect-ai-license",
+        "model": "inspect-ai-model",
+        "capabilities.agents": "inspect-ai-agents",
+        "capabilities.trajectory": "inspect-ai-trajectory",
+        "capabilities.llm_judge": "inspect-ai-llm-judge",
+        "capabilities.human_eval": "inspect-ai-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "org": "Langfuse",
+      "kind": "observability",
+      "website": "https://docs.example.test/langfuse",
+      "repo": "https://github.com/example.test/langfuse",
+      "license": "MIT",
+      "model": "commercial",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Records traces so step efficiency and token cost can be read off the same span.",
+      "capabilities": {
+        "agents": "partial",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "step-efficiency",
+        "token-cost"
+      ],
+      "metric_evidence": {
+        "step-efficiency": "step-efficiency-definition",
+        "token-cost": "token-cost-definition"
+      },
+      "strengths": [
+        "Keeps the cost and the step count on the trace itself."
+      ],
+      "limitations": [
+        "Token cost ignores a cheap path that still takes too many steps."
+      ],
+      "source_ids": [
+        "langfuse-agents",
+        "langfuse-human-eval",
+        "langfuse-license",
+        "langfuse-llm-judge",
+        "langfuse-model",
+        "langfuse-trajectory",
+        "step-efficiency-definition",
+        "token-cost-definition"
+      ],
+      "evidence": {
+        "license": "langfuse-license",
+        "model": "langfuse-model",
+        "capabilities.agents": "langfuse-agents",
+        "capabilities.trajectory": "langfuse-trajectory",
+        "capabilities.llm_judge": "langfuse-llm-judge",
+        "capabilities.human_eval": "langfuse-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "org": "Databricks",
+      "kind": "observability",
+      "website": "https://docs.example.test/mlflow",
+      "repo": "https://github.com/example.test/mlflow",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Logs agent traces for step efficiency and trajectory match.",
+      "capabilities": {
+        "agents": "none",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "step-efficiency",
+        "trajectory-match"
+      ],
+      "metric_evidence": {
+        "step-efficiency": "step-efficiency-definition",
+        "trajectory-match": "trajectory-match-definition"
+      },
+      "strengths": [
+        "Fits the trace into the same run store as the model."
+      ],
+      "limitations": [
+        "Trajectory match rewards a familiar path even when a shorter one exists."
+      ],
+      "source_ids": [
+        "mlflow-agents",
+        "mlflow-human-eval",
+        "mlflow-license",
+        "mlflow-llm-judge",
+        "mlflow-model",
+        "mlflow-trajectory",
+        "step-efficiency-definition",
+        "trajectory-match-definition"
+      ],
+      "evidence": {
+        "license": "mlflow-license",
+        "model": "mlflow-model",
+        "capabilities.agents": "mlflow-agents",
+        "capabilities.trajectory": "mlflow-trajectory",
+        "capabilities.llm_judge": "mlflow-llm-judge",
+        "capabilities.human_eval": "mlflow-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo",
+      "org": "Promptfoo",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/promptfoo",
+      "repo": "https://github.com/example.test/promptfoo",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Configures agent eval cases for attacks, constraint violations, and self-consistency.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "attack-success-rate",
+        "constraint-violation",
+        "self-consistency"
+      ],
+      "metric_evidence": {
+        "attack-success-rate": "attack-success-rate-definition",
+        "constraint-violation": "constraint-violation-definition",
+        "self-consistency": "self-consistency-definition"
+      },
+      "strengths": [
+        "One config file repeats the case across those checks."
+      ],
+      "limitations": [
+        "A passing self-consistency score can hide a constraint the case never named."
+      ],
+      "source_ids": [
+        "attack-success-rate-definition",
+        "constraint-violation-definition",
+        "promptfoo-agents",
+        "promptfoo-human-eval",
+        "promptfoo-license",
+        "promptfoo-llm-judge",
+        "promptfoo-model",
+        "promptfoo-trajectory",
+        "self-consistency-definition"
+      ],
+      "evidence": {
+        "license": "promptfoo-license",
+        "model": "promptfoo-model",
+        "capabilities.agents": "promptfoo-agents",
+        "capabilities.trajectory": "promptfoo-trajectory",
+        "capabilities.llm_judge": "promptfoo-llm-judge",
+        "capabilities.human_eval": "promptfoo-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "ragas",
+      "name": "Ragas",
+      "org": "Vibrant Labs",
+      "kind": "eval-framework",
+      "website": "https://docs.example.test/ragas",
+      "repo": "https://github.com/example.test/ragas",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Scores tool-using agents on tool selection and argument accuracy.",
+      "capabilities": {
+        "agents": "partial",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "argument-accuracy",
+        "tool-selection"
+      ],
+      "metric_evidence": {
+        "argument-accuracy": "argument-accuracy-definition",
+        "tool-selection": "tool-selection-definition"
+      },
+      "strengths": [
+        "Splits a wrong tool from a right tool called with wrong arguments."
+      ],
+      "limitations": [
+        "Tool selection looks fine when the tool list only has one plausible choice."
+      ],
+      "source_ids": [
+        "argument-accuracy-definition",
+        "ragas-agents",
+        "ragas-human-eval",
+        "ragas-license",
+        "ragas-llm-judge",
+        "ragas-model",
+        "ragas-trajectory",
+        "tool-selection-definition"
+      ],
+      "evidence": {
+        "license": "ragas-license",
+        "model": "ragas-model",
+        "capabilities.agents": "ragas-agents",
+        "capabilities.trajectory": "ragas-trajectory",
+        "capabilities.llm_judge": "ragas-llm-judge",
+        "capabilities.human_eval": "ragas-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "tau-bench",
+      "name": "τ-bench",
+      "org": "Sierra",
+      "kind": "benchmark-harness",
+      "website": "https://docs.example.test/tau-bench",
+      "repo": "https://github.com/example.test/tau-bench",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "A tool-use benchmark that reports pass^k next to task success.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "pass-at-k",
+        "task-success"
+      ],
+      "metric_evidence": {
+        "pass-at-k": "pass-at-k-definition",
+        "task-success": "task-success-definition"
+      },
+      "strengths": [
+        "Repeats the same task so a single lucky run is not the score."
+      ],
+      "limitations": [
+        "The published tasks go stale when the tools they call change."
+      ],
+      "source_ids": [
+        "pass-at-k-definition",
+        "task-success-definition",
+        "tau-bench-agents",
+        "tau-bench-human-eval",
+        "tau-bench-license",
+        "tau-bench-llm-judge",
+        "tau-bench-model",
+        "tau-bench-trajectory"
+      ],
+      "evidence": {
+        "license": "tau-bench-license",
+        "model": "tau-bench-model",
+        "capabilities.agents": "tau-bench-agents",
+        "capabilities.trajectory": "tau-bench-trajectory",
+        "capabilities.llm_judge": "tau-bench-llm-judge",
+        "capabilities.human_eval": "tau-bench-human-eval"
+      },
+      "last_verified": "2026-11-02"
+    }
+  ]
+}

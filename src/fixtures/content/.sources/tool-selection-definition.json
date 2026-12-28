@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Tool selection is the share of turns where the agent calls the tool the task expected. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/tool-selection"
+}

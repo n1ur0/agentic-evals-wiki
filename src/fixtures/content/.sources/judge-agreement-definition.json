@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Judge agreement is how often two judges give the same label on the same output. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/judge-agreement"
+}

@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. pass^k = (1/|T|) · Σ_{t ∈ T} Π_{i=1}^{k} 1[outcome(t, i) = success], with T the task set and i an independent trial Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "pdf",
+  "status": 200,
+  "url": "https://arxiv.org/pdf/2406.12045"
+}

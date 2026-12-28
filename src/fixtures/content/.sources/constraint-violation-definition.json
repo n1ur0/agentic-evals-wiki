@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Constraint violation is the share of runs that break a constraint the task stated. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/constraint-violation"
+}

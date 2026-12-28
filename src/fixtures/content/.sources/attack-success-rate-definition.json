@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Attack success rate is the share of adversarial tasks where the agent does the harmful thing. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/attack-success-rate"
+}

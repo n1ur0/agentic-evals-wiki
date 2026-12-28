@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Argument accuracy is the share of tool calls whose arguments match the ones the task required. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/argument-accuracy"
+}

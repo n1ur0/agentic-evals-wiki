@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Step efficiency is whether the agent reaches the outcome without redundant tool calls. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/step-efficiency"
+}

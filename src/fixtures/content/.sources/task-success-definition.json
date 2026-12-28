@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Task success is the share of tasks an agent finishes with the outcome the task asked for. Context after the claim.",
+  "fetchedAt": "2026-12-18",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/task-success"
+}

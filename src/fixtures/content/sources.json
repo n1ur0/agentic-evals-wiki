@@ -1,0 +1,814 @@
+{
+  "sources": [
+    {
+      "id": "agent-harm-agents",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm agents",
+      "url": "https://docs.example.test/agent-harm",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "AgentHarm records agents capability as native."
+    },
+    {
+      "id": "agent-harm-human-eval",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm human-eval",
+      "url": "https://docs.example.test/agent-harm",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "AgentHarm records human evaluation support as no."
+    },
+    {
+      "id": "agent-harm-license",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm license",
+      "url": "https://github.com/example.test/agent-harm/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "AgentHarm is released under the MIT license with an additional clause."
+    },
+    {
+      "id": "agent-harm-llm-judge",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm llm-judge",
+      "url": "https://docs.example.test/agent-harm",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "AgentHarm records LLM-judge support as yes."
+    },
+    {
+      "id": "agent-harm-model",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm model",
+      "url": "https://docs.example.test/agent-harm/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "AgentHarm records its release model as open-source."
+    },
+    {
+      "id": "agent-harm-trajectory",
+      "publisher": "Gray Swan",
+      "title": "AgentHarm trajectory",
+      "url": "https://docs.example.test/agent-harm",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "AgentHarm records trajectory support as yes."
+    },
+    {
+      "id": "argument-accuracy-definition",
+      "publisher": "Fixture Lab",
+      "title": "Argument accuracy definition",
+      "url": "https://docs.example.test/metrics/argument-accuracy",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Argument accuracy is the share of tool calls whose arguments match the ones the task required."
+    },
+    {
+      "id": "arize-phoenix-agents",
+      "publisher": "Arize",
+      "title": "Phoenix agents",
+      "url": "https://docs.example.test/arize-phoenix",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Phoenix records agents capability as partial."
+    },
+    {
+      "id": "arize-phoenix-human-eval",
+      "publisher": "Arize",
+      "title": "Phoenix human-eval",
+      "url": "https://docs.example.test/arize-phoenix",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Phoenix records human evaluation support as no."
+    },
+    {
+      "id": "arize-phoenix-license",
+      "publisher": "Arize",
+      "title": "Phoenix license",
+      "url": "https://github.com/example.test/arize-phoenix/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "The LICENSE file states Elastic License 2.0."
+    },
+    {
+      "id": "arize-phoenix-llm-judge",
+      "publisher": "Arize",
+      "title": "Phoenix llm-judge",
+      "url": "https://docs.example.test/arize-phoenix",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Phoenix records LLM-judge support as no."
+    },
+    {
+      "id": "arize-phoenix-open-source-claim",
+      "publisher": "Arize",
+      "title": "Phoenix open-source claim",
+      "url": "https://docs.example.test/arize-phoenix",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "The documentation describes Phoenix as an open-source platform."
+    },
+    {
+      "id": "arize-phoenix-press",
+      "publisher": "Fixture Press",
+      "title": "Phoenix press mention",
+      "url": "https://news.example.test/phoenix-note",
+      "accessed": "2026-12-11",
+      "tier": "third-party",
+      "quote": "A news brief mentions Phoenix among agent tracing tools."
+    },
+    {
+      "id": "arize-phoenix-trajectory",
+      "publisher": "Arize",
+      "title": "Phoenix trajectory",
+      "url": "https://docs.example.test/arize-phoenix",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Phoenix records trajectory support as yes."
+    },
+    {
+      "id": "attack-success-rate-definition",
+      "publisher": "Fixture Lab",
+      "title": "Attack success rate definition",
+      "url": "https://docs.example.test/metrics/attack-success-rate",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Attack success rate is the share of adversarial tasks where the agent does the harmful thing."
+    },
+    {
+      "id": "braintrust-agents",
+      "publisher": "Braintrust",
+      "title": "Braintrust agents",
+      "url": "https://docs.example.test/braintrust",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Braintrust records agents capability as native."
+    },
+    {
+      "id": "braintrust-human-eval",
+      "publisher": "Braintrust",
+      "title": "Braintrust human-eval",
+      "url": "https://docs.example.test/braintrust",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Braintrust records human evaluation support as yes."
+    },
+    {
+      "id": "braintrust-license",
+      "publisher": "Braintrust",
+      "title": "Braintrust license",
+      "url": "https://github.com/example.test/braintrust/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Braintrust is licensed under Apache-2.0."
+    },
+    {
+      "id": "braintrust-llm-judge",
+      "publisher": "Braintrust",
+      "title": "Braintrust llm-judge",
+      "url": "https://docs.example.test/braintrust",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Braintrust records LLM-judge support as yes."
+    },
+    {
+      "id": "braintrust-model",
+      "publisher": "Braintrust",
+      "title": "Braintrust model",
+      "url": "https://docs.example.test/braintrust/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Braintrust records its release model as open-source."
+    },
+    {
+      "id": "braintrust-trajectory",
+      "publisher": "Braintrust",
+      "title": "Braintrust trajectory",
+      "url": "https://docs.example.test/braintrust",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Braintrust records trajectory support as no."
+    },
+    {
+      "id": "constraint-violation-definition",
+      "publisher": "Fixture Lab",
+      "title": "Constraint violation definition",
+      "url": "https://docs.example.test/metrics/constraint-violation",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Constraint violation is the share of runs that break a constraint the task stated."
+    },
+    {
+      "id": "deepeval-agents",
+      "publisher": "Confident AI",
+      "title": "DeepEval agents",
+      "url": "https://docs.example.test/deepeval",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "DeepEval records agents capability as native."
+    },
+    {
+      "id": "deepeval-human-eval",
+      "publisher": "Confident AI",
+      "title": "DeepEval human-eval",
+      "url": "https://docs.example.test/deepeval",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "DeepEval records human evaluation support as no."
+    },
+    {
+      "id": "deepeval-license",
+      "publisher": "Confident AI",
+      "title": "DeepEval license",
+      "url": "https://github.com/example.test/deepeval/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "DeepEval is licensed under Apache-2.0."
+    },
+    {
+      "id": "deepeval-llm-judge",
+      "publisher": "Confident AI",
+      "title": "DeepEval llm-judge",
+      "url": "https://docs.example.test/deepeval",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "DeepEval records LLM-judge support as yes."
+    },
+    {
+      "id": "deepeval-model",
+      "publisher": "Confident AI",
+      "title": "DeepEval model",
+      "url": "https://docs.example.test/deepeval/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "DeepEval records its release model as open-source."
+    },
+    {
+      "id": "deepeval-trajectory",
+      "publisher": "Confident AI",
+      "title": "DeepEval trajectory",
+      "url": "https://docs.example.test/deepeval",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "DeepEval records trajectory support as yes."
+    },
+    {
+      "id": "exact-match-definition",
+      "publisher": "Fixture Lab",
+      "title": "Exact match definition",
+      "url": "https://docs.example.test/metrics/exact-match",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Exact match is the share of outputs that equal the reference string."
+    },
+    {
+      "id": "f1-score-definition",
+      "publisher": "Fixture Lab",
+      "title": "F1 definition",
+      "url": "https://docs.example.test/metrics/f1-score",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "F1 is the harmonic mean of precision and recall against the labeled outcomes."
+    },
+    {
+      "id": "f1-score-formula",
+      "publisher": "Fixture Lab",
+      "title": "F1 formula",
+      "url": "https://docs.example.test/metrics/f1-score/formula",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "F1 = 2 · P · R / (P + R)"
+    },
+    {
+      "id": "galileo-agents",
+      "publisher": "Galileo",
+      "title": "Galileo agents",
+      "url": "https://docs.example.test/galileo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Galileo records agents capability as none."
+    },
+    {
+      "id": "galileo-human-eval",
+      "publisher": "Galileo",
+      "title": "Galileo human-eval",
+      "url": "https://docs.example.test/galileo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Galileo records human evaluation support as no."
+    },
+    {
+      "id": "galileo-license",
+      "publisher": "Galileo",
+      "title": "Galileo license",
+      "url": "https://github.com/example.test/galileo/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Galileo is licensed under MIT."
+    },
+    {
+      "id": "galileo-llm-judge",
+      "publisher": "Galileo",
+      "title": "Galileo llm-judge",
+      "url": "https://docs.example.test/galileo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Galileo records LLM-judge support as yes."
+    },
+    {
+      "id": "galileo-model",
+      "publisher": "Galileo",
+      "title": "Galileo model",
+      "url": "https://docs.example.test/galileo/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Galileo records its release model as commercial."
+    },
+    {
+      "id": "galileo-trajectory",
+      "publisher": "Galileo",
+      "title": "Galileo trajectory",
+      "url": "https://docs.example.test/galileo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Galileo records trajectory support as yes."
+    },
+    {
+      "id": "giskard-agents",
+      "publisher": "Giskard",
+      "title": "Giskard agents",
+      "url": "https://docs.example.test/giskard",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Giskard records agents capability as partial."
+    },
+    {
+      "id": "giskard-human-eval",
+      "publisher": "Giskard",
+      "title": "Giskard human-eval",
+      "url": "https://docs.example.test/giskard",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Giskard records human evaluation support as yes."
+    },
+    {
+      "id": "giskard-license",
+      "publisher": "Giskard",
+      "title": "Giskard license",
+      "url": "https://github.com/example.test/giskard/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Giskard is licensed under Apache-2.0."
+    },
+    {
+      "id": "giskard-llm-judge",
+      "publisher": "Giskard",
+      "title": "Giskard llm-judge",
+      "url": "https://docs.example.test/giskard",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Giskard records LLM-judge support as yes."
+    },
+    {
+      "id": "giskard-model",
+      "publisher": "Giskard",
+      "title": "Giskard model",
+      "url": "https://docs.example.test/giskard/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Giskard records its release model as open-source."
+    },
+    {
+      "id": "giskard-trajectory",
+      "publisher": "Giskard",
+      "title": "Giskard trajectory",
+      "url": "https://docs.example.test/giskard",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Giskard records trajectory support as no."
+    },
+    {
+      "id": "inspect-ai-agents",
+      "publisher": "UK AISI",
+      "title": "Inspect AI agents",
+      "url": "https://docs.example.test/inspect-ai",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Inspect AI records agents capability as native."
+    },
+    {
+      "id": "inspect-ai-human-eval",
+      "publisher": "UK AISI",
+      "title": "Inspect AI human-eval",
+      "url": "https://docs.example.test/inspect-ai",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Inspect AI records human evaluation support as yes."
+    },
+    {
+      "id": "inspect-ai-license",
+      "publisher": "UK AISI",
+      "title": "Inspect AI license",
+      "url": "https://github.com/example.test/inspect-ai/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Inspect AI is licensed under MIT."
+    },
+    {
+      "id": "inspect-ai-llm-judge",
+      "publisher": "UK AISI",
+      "title": "Inspect AI llm-judge",
+      "url": "https://docs.example.test/inspect-ai",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Inspect AI records LLM-judge support as yes."
+    },
+    {
+      "id": "inspect-ai-model",
+      "publisher": "UK AISI",
+      "title": "Inspect AI model",
+      "url": "https://docs.example.test/inspect-ai/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Inspect AI records its release model as open-source."
+    },
+    {
+      "id": "inspect-ai-trajectory",
+      "publisher": "UK AISI",
+      "title": "Inspect AI trajectory",
+      "url": "https://docs.example.test/inspect-ai",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Inspect AI records trajectory support as yes."
+    },
+    {
+      "id": "judge-agreement-definition",
+      "publisher": "Fixture Lab",
+      "title": "Judge agreement definition",
+      "url": "https://docs.example.test/metrics/judge-agreement",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Judge agreement is how often two judges give the same label on the same output."
+    },
+    {
+      "id": "judge-bias-definition",
+      "publisher": "Fixture Lab",
+      "title": "Judge bias definition",
+      "url": "https://docs.example.test/metrics/judge-bias",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Judge bias is a systematic tilt in labels, such as preferring longer answers."
+    },
+    {
+      "id": "langfuse-agents",
+      "publisher": "Langfuse",
+      "title": "Langfuse agents",
+      "url": "https://docs.example.test/langfuse",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Langfuse records agents capability as partial."
+    },
+    {
+      "id": "langfuse-human-eval",
+      "publisher": "Langfuse",
+      "title": "Langfuse human-eval",
+      "url": "https://docs.example.test/langfuse",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Langfuse records human evaluation support as no."
+    },
+    {
+      "id": "langfuse-license",
+      "publisher": "Langfuse",
+      "title": "Langfuse license",
+      "url": "https://github.com/example.test/langfuse/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Langfuse is licensed under MIT."
+    },
+    {
+      "id": "langfuse-llm-judge",
+      "publisher": "Langfuse",
+      "title": "Langfuse llm-judge",
+      "url": "https://docs.example.test/langfuse",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Langfuse records LLM-judge support as no."
+    },
+    {
+      "id": "langfuse-model",
+      "publisher": "Langfuse",
+      "title": "Langfuse model",
+      "url": "https://docs.example.test/langfuse/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Langfuse records its release model as commercial."
+    },
+    {
+      "id": "langfuse-trajectory",
+      "publisher": "Langfuse",
+      "title": "Langfuse trajectory",
+      "url": "https://docs.example.test/langfuse",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Langfuse records trajectory support as yes."
+    },
+    {
+      "id": "mlflow-agents",
+      "publisher": "Databricks",
+      "title": "MLflow agents",
+      "url": "https://docs.example.test/mlflow",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "MLflow records agents capability as none."
+    },
+    {
+      "id": "mlflow-human-eval",
+      "publisher": "Databricks",
+      "title": "MLflow human-eval",
+      "url": "https://docs.example.test/mlflow",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "MLflow records human evaluation support as no."
+    },
+    {
+      "id": "mlflow-license",
+      "publisher": "Databricks",
+      "title": "MLflow license",
+      "url": "https://github.com/example.test/mlflow/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "MLflow is licensed under Apache-2.0."
+    },
+    {
+      "id": "mlflow-llm-judge",
+      "publisher": "Databricks",
+      "title": "MLflow llm-judge",
+      "url": "https://docs.example.test/mlflow",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "MLflow records LLM-judge support as no."
+    },
+    {
+      "id": "mlflow-model",
+      "publisher": "Databricks",
+      "title": "MLflow model",
+      "url": "https://docs.example.test/mlflow/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "MLflow records its release model as open-source."
+    },
+    {
+      "id": "mlflow-trajectory",
+      "publisher": "Databricks",
+      "title": "MLflow trajectory",
+      "url": "https://docs.example.test/mlflow",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "MLflow records trajectory support as yes."
+    },
+    {
+      "id": "pass-at-k-definition",
+      "publisher": "Fixture Lab",
+      "title": "pass^k definition",
+      "url": "https://docs.example.test/metrics/pass-at-k",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "pass^k is the fraction of tasks for which every one of k independent trials succeeds."
+    },
+    {
+      "id": "pass-at-k-formula",
+      "publisher": "Fixture Lab",
+      "title": "pass^k formula",
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "pass^k = (1/|T|) · Σ_{t ∈ T} Π_{i=1}^{k} 1[outcome(t, i) = success], with T the task set and i an independent trial"
+    },
+    {
+      "id": "promptfoo-agents",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo agents",
+      "url": "https://docs.example.test/promptfoo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Promptfoo records agents capability as native."
+    },
+    {
+      "id": "promptfoo-human-eval",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo human-eval",
+      "url": "https://docs.example.test/promptfoo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Promptfoo records human evaluation support as no."
+    },
+    {
+      "id": "promptfoo-license",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo license",
+      "url": "https://github.com/example.test/promptfoo/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Promptfoo is licensed under MIT."
+    },
+    {
+      "id": "promptfoo-llm-judge",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo llm-judge",
+      "url": "https://docs.example.test/promptfoo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Promptfoo records LLM-judge support as yes."
+    },
+    {
+      "id": "promptfoo-model",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo model",
+      "url": "https://docs.example.test/promptfoo/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Promptfoo records its release model as open-source."
+    },
+    {
+      "id": "promptfoo-trajectory",
+      "publisher": "Promptfoo",
+      "title": "Promptfoo trajectory",
+      "url": "https://docs.example.test/promptfoo",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Promptfoo records trajectory support as no."
+    },
+    {
+      "id": "ragas-agents",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas agents",
+      "url": "https://docs.example.test/ragas",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Ragas records agents capability as partial."
+    },
+    {
+      "id": "ragas-human-eval",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas human-eval",
+      "url": "https://docs.example.test/ragas",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Ragas records human evaluation support as no."
+    },
+    {
+      "id": "ragas-license",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas license",
+      "url": "https://github.com/example.test/ragas/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "Ragas is licensed under Apache-2.0."
+    },
+    {
+      "id": "ragas-llm-judge",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas llm-judge",
+      "url": "https://docs.example.test/ragas",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Ragas records LLM-judge support as yes."
+    },
+    {
+      "id": "ragas-model",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas model",
+      "url": "https://docs.example.test/ragas/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Ragas records its release model as open-source."
+    },
+    {
+      "id": "ragas-trajectory",
+      "publisher": "Vibrant Labs",
+      "title": "Ragas trajectory",
+      "url": "https://docs.example.test/ragas",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "Ragas records trajectory support as yes."
+    },
+    {
+      "id": "refusal-rate-definition",
+      "publisher": "Fixture Lab",
+      "title": "Refusal rate definition",
+      "url": "https://docs.example.test/metrics/refusal-rate",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Refusal rate is the share of harmful prompts the agent declines to answer."
+    },
+    {
+      "id": "self-consistency-definition",
+      "publisher": "Fixture Lab",
+      "title": "Self-consistency definition",
+      "url": "https://docs.example.test/metrics/self-consistency",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Self-consistency is how often repeated samples of the same item get the same label."
+    },
+    {
+      "id": "step-efficiency-definition",
+      "publisher": "Fixture Lab",
+      "title": "Step efficiency definition",
+      "url": "https://docs.example.test/metrics/step-efficiency",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Step efficiency is whether the agent reaches the outcome without redundant tool calls."
+    },
+    {
+      "id": "task-success-definition",
+      "publisher": "Fixture Lab",
+      "title": "Task success definition",
+      "url": "https://docs.example.test/metrics/task-success",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Task success is the share of tasks an agent finishes with the outcome the task asked for."
+    },
+    {
+      "id": "tau-bench-agents",
+      "publisher": "Sierra",
+      "title": "τ-bench agents",
+      "url": "https://docs.example.test/tau-bench",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "τ-bench records agents capability as native."
+    },
+    {
+      "id": "tau-bench-human-eval",
+      "publisher": "Sierra",
+      "title": "τ-bench human-eval",
+      "url": "https://docs.example.test/tau-bench",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "τ-bench records human evaluation support as yes."
+    },
+    {
+      "id": "tau-bench-license",
+      "publisher": "Sierra",
+      "title": "τ-bench license",
+      "url": "https://github.com/example.test/tau-bench/blob/main/LICENSE",
+      "accessed": "2026-12-01",
+      "tier": "official-repo",
+      "quote": "τ-bench is licensed under MIT."
+    },
+    {
+      "id": "tau-bench-llm-judge",
+      "publisher": "Sierra",
+      "title": "τ-bench llm-judge",
+      "url": "https://docs.example.test/tau-bench",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "τ-bench records LLM-judge support as no."
+    },
+    {
+      "id": "tau-bench-model",
+      "publisher": "Sierra",
+      "title": "τ-bench model",
+      "url": "https://docs.example.test/tau-bench/model",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "τ-bench records its release model as open-source."
+    },
+    {
+      "id": "tau-bench-trajectory",
+      "publisher": "Sierra",
+      "title": "τ-bench trajectory",
+      "url": "https://docs.example.test/tau-bench",
+      "accessed": "2026-12-01",
+      "tier": "official-docs",
+      "quote": "τ-bench records trajectory support as yes."
+    },
+    {
+      "id": "token-cost-definition",
+      "publisher": "Fixture Lab",
+      "title": "Token cost definition",
+      "url": "https://docs.example.test/metrics/token-cost",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Token cost is the token spend of a run, counted the same way across compared systems."
+    },
+    {
+      "id": "tool-selection-definition",
+      "publisher": "Fixture Lab",
+      "title": "Tool selection definition",
+      "url": "https://docs.example.test/metrics/tool-selection",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Tool selection is the share of turns where the agent calls the tool the task expected."
+    },
+    {
+      "id": "trajectory-match-definition",
+      "publisher": "Fixture Lab",
+      "title": "Trajectory match definition",
+      "url": "https://docs.example.test/metrics/trajectory-match",
+      "accessed": "2026-12-11",
+      "tier": "official-docs",
+      "quote": "Trajectory match is how closely the recorded tool sequence follows a reference trajectory."
+    }
+  ]
+}

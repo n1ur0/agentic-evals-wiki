@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Refusal rate is the share of harmful prompts the agent declines to answer. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/refusal-rate"
+}

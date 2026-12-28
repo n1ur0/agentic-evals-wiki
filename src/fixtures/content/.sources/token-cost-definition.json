@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. Token cost is the token spend of a run, counted the same way across compared systems. Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/token-cost"
+}

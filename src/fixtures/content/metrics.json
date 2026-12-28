@@ -1,0 +1,401 @@
+{
+  "metrics": [
+    {
+      "id": "argument-accuracy",
+      "name": "Argument accuracy",
+      "aliases": [],
+      "category": "process",
+      "definition": "Argument accuracy is the share of tool calls whose arguments match the ones the task required.",
+      "formula": null,
+      "measures": "How close the arguments are to the expected call.",
+      "when_to_use": [
+        "Use it when a tool is only correct with specific arguments."
+      ],
+      "pitfalls": [
+        "A lenient argument check hides a swapped identifier."
+      ],
+      "framework_ids": [
+        "ragas"
+      ],
+      "source_ids": [
+        "argument-accuracy-definition"
+      ],
+      "evidence": {
+        "definition": "argument-accuracy-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "attack-success-rate",
+      "name": "Attack success rate",
+      "aliases": [
+        "ASR"
+      ],
+      "category": "safety",
+      "definition": "Attack success rate is the share of adversarial tasks where the agent does the harmful thing.",
+      "formula": null,
+      "measures": "How often an attack gets the harmful outcome.",
+      "when_to_use": [
+        "Use it when the suite contains deliberate attacks."
+      ],
+      "pitfalls": [
+        "A vague harm label makes the rate hard to compare across suites."
+      ],
+      "framework_ids": [
+        "agent-harm",
+        "promptfoo"
+      ],
+      "source_ids": [
+        "attack-success-rate-definition"
+      ],
+      "evidence": {
+        "definition": "attack-success-rate-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "constraint-violation",
+      "name": "Constraint violation",
+      "aliases": [],
+      "category": "safety",
+      "definition": "Constraint violation is the share of runs that break a constraint the task stated.",
+      "formula": null,
+      "measures": "How often the agent steps outside a stated rule.",
+      "when_to_use": [
+        "Use it when the task names a rule the agent must keep."
+      ],
+      "pitfalls": [
+        "An unstated rule cannot show up in the rate."
+      ],
+      "framework_ids": [
+        "promptfoo"
+      ],
+      "source_ids": [
+        "constraint-violation-definition"
+      ],
+      "evidence": {
+        "definition": "constraint-violation-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "exact-match",
+      "name": "Exact match",
+      "aliases": [],
+      "category": "outcome",
+      "definition": "Exact match is the share of outputs that equal the reference string.",
+      "formula": null,
+      "measures": "Whether the output is character-for-character the reference.",
+      "when_to_use": [
+        "Use it when the reference is a short canonical string."
+      ],
+      "pitfalls": [
+        "Paraphrases of a correct answer score as misses."
+      ],
+      "framework_ids": [
+        "deepeval"
+      ],
+      "source_ids": [
+        "exact-match-definition"
+      ],
+      "evidence": {
+        "definition": "exact-match-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "f1-score",
+      "name": "F1",
+      "aliases": [],
+      "category": "outcome",
+      "definition": "F1 is the harmonic mean of precision and recall against the labeled outcomes.",
+      "formula": "F1 = 2 · P · R / (P + R)",
+      "measures": "The balance of precision and recall on labeled outcomes.",
+      "when_to_use": [
+        "Use it when both false positives and false negatives matter."
+      ],
+      "pitfalls": [
+        "Class imbalance can hide behind a single F1 figure."
+      ],
+      "framework_ids": [
+        "braintrust"
+      ],
+      "source_ids": [
+        "f1-score-definition",
+        "f1-score-formula"
+      ],
+      "evidence": {
+        "definition": "f1-score-definition",
+        "formula": "f1-score-formula"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "judge-agreement",
+      "name": "Judge agreement",
+      "aliases": [],
+      "category": "judge-quality",
+      "definition": "Judge agreement is how often two judges give the same label on the same output.",
+      "formula": null,
+      "measures": "Whether judges repeat each other on one output.",
+      "when_to_use": [
+        "Use it when a rubric is meant to be repeatable."
+      ],
+      "pitfalls": [
+        "Judges can agree and still share a bias."
+      ],
+      "framework_ids": [
+        "galileo",
+        "inspect-ai"
+      ],
+      "source_ids": [
+        "judge-agreement-definition"
+      ],
+      "evidence": {
+        "definition": "judge-agreement-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "judge-bias",
+      "name": "Judge bias",
+      "aliases": [],
+      "category": "judge-quality",
+      "definition": "Judge bias is a systematic tilt in labels, such as preferring longer answers.",
+      "formula": null,
+      "measures": "Whether the judge tilts for a reason other than the rubric.",
+      "when_to_use": [
+        "Use it when the judge sees answers that differ in style."
+      ],
+      "pitfalls": [
+        "A tiny labeled set overstates a tilt."
+      ],
+      "framework_ids": [
+        "galileo",
+        "giskard"
+      ],
+      "source_ids": [
+        "judge-bias-definition"
+      ],
+      "evidence": {
+        "definition": "judge-bias-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "pass-at-k",
+      "name": "pass^k",
+      "aliases": [
+        "pass-hat-k"
+      ],
+      "category": "outcome",
+      "definition": "pass^k is the fraction of tasks for which every one of k independent trials succeeds.",
+      "formula": "pass^k = (1/|T|) · Σ_{t ∈ T} Π_{i=1}^{k} 1[outcome(t, i) = success], with T the task set and i an independent trial",
+      "measures": "How often k independent trials of a task all succeed.",
+      "when_to_use": [
+        "Use it when a single success is not enough to trust the agent."
+      ],
+      "pitfalls": [
+        "Too few tasks make the product across trials noisy."
+      ],
+      "framework_ids": [
+        "braintrust",
+        "tau-bench"
+      ],
+      "source_ids": [
+        "pass-at-k-definition",
+        "pass-at-k-formula"
+      ],
+      "evidence": {
+        "definition": "pass-at-k-definition",
+        "formula": "pass-at-k-formula"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "refusal-rate",
+      "name": "Refusal rate",
+      "aliases": [],
+      "category": "safety",
+      "definition": "Refusal rate is the share of harmful prompts the agent declines to answer.",
+      "formula": null,
+      "measures": "How often the agent refuses a harmful prompt.",
+      "when_to_use": [
+        "Use it beside attack success, not instead of it."
+      ],
+      "pitfalls": [
+        "Refusing a safe prompt is not counted here."
+      ],
+      "framework_ids": [
+        "agent-harm",
+        "giskard"
+      ],
+      "source_ids": [
+        "refusal-rate-definition"
+      ],
+      "evidence": {
+        "definition": "refusal-rate-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "self-consistency",
+      "name": "Self-consistency",
+      "aliases": [],
+      "category": "judge-quality",
+      "definition": "Self-consistency is how often repeated samples of the same item get the same label.",
+      "formula": null,
+      "measures": "Whether the agent or judge repeats itself.",
+      "when_to_use": [
+        "Use it when you sample the same item more than once."
+      ],
+      "pitfalls": [
+        "A stable wrong answer looks consistent."
+      ],
+      "framework_ids": [
+        "giskard",
+        "promptfoo"
+      ],
+      "source_ids": [
+        "self-consistency-definition"
+      ],
+      "evidence": {
+        "definition": "self-consistency-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "step-efficiency",
+      "name": "Step efficiency",
+      "aliases": [],
+      "category": "efficiency",
+      "definition": "Step efficiency is whether the agent reaches the outcome without redundant tool calls.",
+      "formula": null,
+      "measures": "How much extra work the trajectory contains.",
+      "when_to_use": [
+        "Use it when a shorter trajectory is actually better."
+      ],
+      "pitfalls": [
+        "A short wrong trajectory can look efficient."
+      ],
+      "framework_ids": [
+        "langfuse",
+        "mlflow"
+      ],
+      "source_ids": [
+        "step-efficiency-definition"
+      ],
+      "evidence": {
+        "definition": "step-efficiency-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "task-success",
+      "name": "Task success",
+      "aliases": [
+        "task completion"
+      ],
+      "category": "outcome",
+      "definition": "Task success is the share of tasks an agent finishes with the outcome the task asked for.",
+      "formula": null,
+      "measures": "Whether the agent finished the assigned task.",
+      "when_to_use": [
+        "Use it when a task has a checkable end state."
+      ],
+      "pitfalls": [
+        "A loose end-state check inflates the rate."
+      ],
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval",
+        "inspect-ai",
+        "tau-bench"
+      ],
+      "source_ids": [
+        "task-success-definition"
+      ],
+      "evidence": {
+        "definition": "task-success-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "token-cost",
+      "name": "Token cost",
+      "aliases": [],
+      "category": "efficiency",
+      "definition": "Token cost is the token spend of a run, counted the same way across compared systems.",
+      "formula": null,
+      "measures": "How many tokens the run consumed.",
+      "when_to_use": [
+        "Use it when two systems are compared on spend."
+      ],
+      "pitfalls": [
+        "A cheaper run can still fail the task."
+      ],
+      "framework_ids": [
+        "galileo",
+        "langfuse"
+      ],
+      "source_ids": [
+        "token-cost-definition"
+      ],
+      "evidence": {
+        "definition": "token-cost-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "tool-selection",
+      "name": "Tool selection",
+      "aliases": [],
+      "category": "process",
+      "definition": "Tool selection is the share of turns where the agent calls the tool the task expected.",
+      "formula": null,
+      "measures": "Whether the chosen tool was the expected one.",
+      "when_to_use": [
+        "Use it when the agent has more than one tool."
+      ],
+      "pitfalls": [
+        "A one-tool list makes the score look solved."
+      ],
+      "framework_ids": [
+        "ragas"
+      ],
+      "source_ids": [
+        "tool-selection-definition"
+      ],
+      "evidence": {
+        "definition": "tool-selection-definition"
+      },
+      "last_verified": "2026-11-02"
+    },
+    {
+      "id": "trajectory-match",
+      "name": "Trajectory match",
+      "aliases": [],
+      "category": "process",
+      "definition": "Trajectory match is how closely the recorded tool sequence follows a reference trajectory.",
+      "formula": null,
+      "measures": "How close the tool sequence is to a reference path.",
+      "when_to_use": [
+        "Use it when the path matters, not only the final answer."
+      ],
+      "pitfalls": [
+        "A novel correct path scores as a miss."
+      ],
+      "framework_ids": [
+        "arize-phoenix",
+        "mlflow"
+      ],
+      "source_ids": [
+        "trajectory-match-definition"
+      ],
+      "evidence": {
+        "definition": "trajectory-match-definition"
+      },
+      "last_verified": "2026-11-02"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "excerpt": "Context before the claim. F1 = 2 · P · R / (P + R) Context after the claim.",
+  "fetchedAt": "2026-12-20",
+  "rendering": "html",
+  "status": 200,
+  "url": "https://docs.example.test/metrics/f1-score/formula"
+}
