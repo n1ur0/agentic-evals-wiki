@@ -183,6 +183,10 @@ function sourceBits(s) {
   return `<blockquote>${esc(s.excerpt)}</blockquote><p><a class="source-link" href="${esc(s.url)}">source: ${esc(s.title)}</a></p>`
 }
 
+function noteHtml(label, value) {
+  return value ? `<p class="note"><strong>${esc(label)}:</strong> ${esc(value)}</p>` : ''
+}
+
 function kindNav(fromFile, frameworks) {
   const links = KINDS.map((kind) => {
     const n = frameworks.filter((fw) => fw.kind === kind).length
@@ -379,7 +383,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
 <p class="lede">${esc(fw.summary)}</p>
 <dl class="rows">${facts.join('')}</dl>
 ${conflictHtml}
-<section><h2>Capabilities</h2><dl class="rows">${capHtml}</dl></section>
+<section><h2>Capabilities</h2><dl class="rows">${capHtml}</dl>${noteHtml('Evidence note', fw.evidence_note)}</section>
 <section><h2>Metrics</h2><ul>${metricHtml}</ul></section>
 <section><h2>Strengths</h2><ul>${(fw.strengths || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
 <section><h2>Limitations</h2><ul>${(fw.limitations || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul></section>
@@ -439,9 +443,16 @@ ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metr
     const file = `metrics/${metric.id}/index.html`
     const def = pack(metric.evidence.definition)
     const alias = metric.aliases && metric.aliases.length ? `<p>Also called ${esc(metric.aliases.join(', '))}.</p>` : ''
-    const formula =
-      metric.formula != null
-        ? `<section><h2>Formula</h2><p class="formula">${esc(metric.formula)}</p>${sourceBits(pack(metric.evidence.formula))}</section>`
+    const formulaSource = metric.formula != null ? pack(metric.evidence.formula) : null
+    const formulaNote = noteHtml('Formula note', metric.formula_note)
+    const sourceFormulaNote =
+      formulaSource && formulaSource.formula_note && formulaSource.formula_note !== metric.formula_note
+        ? noteHtml('Formula note', formulaSource.formula_note)
+        : ''
+    const formula = formulaSource
+      ? `<section><h2>Formula</h2><p class="formula">${esc(metric.formula)}</p>${sourceBits(formulaSource)}${formulaNote}${sourceFormulaNote}</section>`
+      : formulaNote
+        ? `<section><h2>Formula</h2>${formulaNote}</section>`
         : ''
     const users = [...(metric.framework_ids || [])].sort()
     const userHtml = users.length
@@ -493,7 +504,7 @@ ${formula}
       const n = items.length
       const rows = items
         .map(
-          (s) => `<li id="src-${esc(s.id)}"><p class="badge">${esc(TIERS[s.tier] || s.tier)}</p><p>accessed ${esc(s.accessed)}</p><p>fetched ${esc(day(s.fetchedAt) || '')}</p><p>${esc(s.publisher)}, ${esc(s.title)}</p><blockquote>${esc(s.quote)}</blockquote></li>`,
+          (s) => `<li id="src-${esc(s.id)}"><p class="badge">${esc(TIERS[s.tier] || s.tier)}</p><p>accessed ${esc(s.accessed)}</p><p>fetched ${esc(day(s.fetchedAt) || '')}</p><p>${esc(s.publisher)}, ${esc(s.title)}</p><blockquote>${esc(s.quote)}</blockquote>${noteHtml('Formula note', s.formula_note)}</li>`,
         )
         .join('')
       return `<section class="url-group"><h2><a href="${esc(url)}">${esc(url)}</a></h2><details><summary>${n} ${n === 1 ? 'quote' : 'quotes'}</summary><ul>${rows}</ul></details></section>`

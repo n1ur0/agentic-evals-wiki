@@ -14,11 +14,17 @@
 // Rules:
 //   1 rule1-schema     required fields, types, enums, https URLs, kebab unique
 //                      ids, length caps, dates <= today, sources unique on
-//                      (normaliseUrl(url), normaliseQuote(quote))
+//                      (normaliseUrl(url), normaliseQuote(quote)); optional
+//                      free-text notes (framework.evidence_note,
+//                      metric.formula_note, source.formula_note) must be
+//                      non-empty strings of at most 600 chars when present
 //   2 rule2-resolution every source_ids / evidence / metric_evidence value
 //                      resolves; every required evidence key present;
 //                      metric_evidence keyed exactly by metric_ids;
 //                      evidence.formula present iff formula != null
+//   2b rule2b-evidence-subset  every evidence.* / metric_evidence.* id is also
+//                      listed in that entry's source_ids (mirrors build.mjs N8
+//                      check so a bad entry fails here, naming both ids)
 //   3 rule3-symmetry   framework.metric_ids <-> metric.framework_ids
 //   4 rule4-minima     dataset and per-row minimum counts
 //   5 rule5-hermetic   every source has a committed excerpt, status 200, whose
@@ -32,6 +38,7 @@ import { normaliseQuote, normaliseUrl } from "./normalise.mjs";
 
 const RULE1 = "rule1-schema";
 const RULE2 = "rule2-resolution";
+const RULE2B = "rule2b-evidence-subset";
 const RULE3 = "rule3-symmetry";
 const RULE4 = "rule4-minima";
 const RULE5 = "rule5-hermetic";
@@ -132,6 +139,18 @@ export function validateContent(contentDir) {
     });
   };
 
+  // Optional free-text note fields: absent by default, and if present they must
+  // be non-empty strings (never null, never a container).
+  const checkNote = (kind, id, record, field) => {
+    if (!Object.prototype.hasOwnProperty.call(record, field)) return;
+    const value = record[field];
+    if (!isNonEmptyStr(value)) {
+      add(kind, id, RULE1, `${field} must be a non-empty string (got ${JSON.stringify(value)})`);
+    } else if (charLen(value) > 600) {
+      add(kind, id, RULE1, `${field} is ${charLen(value)} chars, cap is 600`);
+    }
+  };
+
   // ── rule 1: sources ───────────────────────────────────────────────────────
   const sourceById = new Map();
   const seenSourceIds = new Set();
@@ -174,6 +193,7 @@ export function validateContent(contentDir) {
     } else if (charLen(s.quote) > 300) {
       add("source", id, RULE1, `quote is ${charLen(s.quote)} chars, cap is 300`);
     }
+    checkNote("source", id, s, "formula_note");
     if (first && isStr(s.url) && isStr(s.quote)) {
       const key = `${normaliseUrl(s.url)}\u0000${normaliseQuote(s.quote)}`;
       const owner = seenUrlQuote.get(key);
@@ -222,6 +242,7 @@ export function validateContent(contentDir) {
     }
     if (!isNonEmptyStr(f.summary)) add("framework", id, RULE1, "summary must be a non-empty string");
     else if (charLen(f.summary) > 240) add("framework", id, RULE1, `summary is ${charLen(f.summary)} chars, cap is 240`);
+    checkNote("framework", id, f, "evidence_note");
     if (!isObj(f.capabilities)) {
       add("framework", id, RULE1, "capabilities must be an object");
     } else {
@@ -293,6 +314,7 @@ export function validateContent(contentDir) {
     if (!isNonEmptyStr(m.definition)) add("metric", id, RULE1, "definition must be a non-empty string");
     else if (charLen(m.definition) > 400) add("metric", id, RULE1, `definition is ${charLen(m.definition)} chars, cap is 400`);
     if (!(m.formula === null || isNonEmptyStr(m.formula))) add("metric", id, RULE1, `formula must be null or a non-empty string (got ${JSON.stringify(m.formula)})`);
+    checkNote("metric", id, m, "formula_note");
     if (!isNonEmptyStr(m.measures)) add("metric", id, RULE1, "measures must be a non-empty string");
     else if (charLen(m.measures) > 240) add("metric", id, RULE1, `measures is ${charLen(m.measures)} chars, cap is 240`);
     checkStringArray("metric", id, m.when_to_use, "when_to_use");
@@ -370,6 +392,32 @@ export function validateContent(contentDir) {
     } else if ("formula" in ev && isStr(ev.formula) && !sourceById.has(ev.formula)) {
       add("metric", id, RULE2, `evidence.formula references unknown source "${ev.formula}"`);
     }
+  }
+
+  // ── rule 2b: evidence ids must be listed in source_ids ───────────────────
+  // build.mjs (N8) refuses a record whose evidence id is not in source_ids;
+  // checking it here turns a late, cryptic build failure into a validator
+  // error naming the entry id and the unlisted evidence id.
+  const checkEvidenceSubset = (kind, record, maps) => {
+    if (!Array.isArray(record.source_ids)) return;
+    const cited = new Set(record.source_ids.filter(isStr));
+    for (const [label, map] of maps) {
+      if (!isObj(map)) continue;
+      for (const [key, sid] of Object.entries(map)) {
+        if (isStr(sid) && !cited.has(sid)) {
+          add(kind, record.id, RULE2B, `${label}.${key} references source "${sid}" which is not listed in source_ids`);
+        }
+      }
+    }
+  };
+  for (const f of frameworkById.values()) {
+    checkEvidenceSubset("framework", f, [
+      ["evidence", f.evidence],
+      ["metric_evidence", f.metric_evidence],
+    ]);
+  }
+  for (const m of metricById.values()) {
+    checkEvidenceSubset("metric", m, [["evidence", m.evidence]]);
   }
 
   // ── rule 3: symmetry ──────────────────────────────────────────────────────
