@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/tracing/tutorial/your-first-traces",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "at I couldn't find any details at the moment. If you could provide me with more information or check back later, I'd be happy to assist you further! ``` # Summary You can now: - **Trace LLM calls** - Capture inputs, outputs, tokens, and latency automatically once tracing is registered - **Trace tool calls** - See tool decisions, parameters, and responses as child spans - **Trace RAG pipelines** - Monitor embeddings and see retrieved context in generation prompts - **Group with par",
+ "status": 200
+}

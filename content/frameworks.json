@@ -185,12 +185,11 @@
     "ragas-align-llm-judge",
     "ragas-license",
     "ragas-llm-judge",
-    "ragas-model",
     "ragas-trajectory"
    ],
    "evidence": {
     "license": "ragas-license",
-    "model": "ragas-model",
+    "model": "ragas-license",
     "capabilities.agents": "ragas-agents",
     "capabilities.trajectory": "ragas-trajectory",
     "capabilities.llm_judge": "ragas-llm-judge",

@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/evaluation/concepts-evals/llm-as-a-judge",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ach of these would be hard to measure To overcome this challenge, the concept of \"LLM as a Judge\" employs an LLM to evaluate another's output, combining human-like assessment with machine efficiency. An LLM judge fills the variables of a prompt template with values from your data, such as the input and output of a span. The judge LLM reads the rendered prompt and returns a label and an explanation. The evaluator's choices map the label to a score. For example, the built-in correctness evaluator maps `correct` to 1.0",
+ "status": 200
+}

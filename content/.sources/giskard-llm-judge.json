@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.giskard.ai/oss/checks",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "swers differently every time, so an exact-string assertion fails on the next run. You write two things instead. A scenario is one test case: a message, or a short conversation, to send to your agent. A check is a rule the reply has to satisfy, either plain Python or a rule written in English and graded by an LLM, called a judge. Take the example used through these docs, a support agent for a retail bank: a Python check confirms the reply quotes the reference of the disputed transaction, and a judge decides whether the reply ",
+ "status": 200
+}

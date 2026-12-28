@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2107.03374v2",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "onsidered solved if any sample passes the unit tests, and the total fraction of problems solved is reported. However, computing pass@k in this way can have high variance. Instead, to evaluate pass@k, we generate n≥k samples per task (in this paper, we use n=200 and k≤100), count the number of correct samples c≤n which pass unit tests, and calculate the unbiased estimator | | pass@k | :=𝔼_(Problems)[1−(((n−c)/(k)))/(((n)/(k)))] | | (1) | |---|---|---|---|---| Calculating this estimator directly results in very large numbers and numerical instability. In Figure 3, we i",
+ "status": 200
+}

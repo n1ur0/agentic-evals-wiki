@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/abs/2406.13352",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ubmitted on 19 Jun 2024 (v1), last revised 24 Nov 2024 (this version, v3)] **Authors:** Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer, Florian Tramèr ## Abstract AI agents aim to solve complex tasks by combining text-based reasoning with external tool calls. Unfortunately, AI agents are vulnerable to prompt injection attacks where data returned by external tools hijacks the agent to execute malicious tasks. To measure the adversarial robustness of AI age",
+ "status": 200
+}

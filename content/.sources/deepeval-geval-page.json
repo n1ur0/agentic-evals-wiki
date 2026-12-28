@@ -1,0 +1,7 @@
+{
+ "url": "https://deepeval.com/docs/metrics-llm-evals",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# G-Eval (/docs/metrics-llm-evals) <MetricTagsDisplayer singleTurn=\"true\" multiTurn=\"true\" custom=\"true\" /> G-Eval is a framework that uses LLM-as-a-judge with chain-of-thoughts (CoT) to evaluate LLM outputs based on **ANY** custom criteria. The G-Eval metric is the most versatile type of metric `deepeval` has to offer, and is capable of evaluating almost any use case with human-like accuracy. Usually, a `GEval` ",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/alignment",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# Judge Alignment: Teaching AI to Match Human Preferences ## Transform Generic Judges into Domain Experts Judge alignment is the process of refining LLM judges to match human evaluation standards. Through systematic learning from human feedback, judges evolve from generic evaluators to domain-specific experts that understand your unique quality criteria. ## Why Alignment Matters Even the most ",
+ "status": 200
+}

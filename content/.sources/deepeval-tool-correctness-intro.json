@@ -1,0 +1,7 @@
+{
+ "url": "https://deepeval.com/docs/metrics-introduction",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "an Quality - whether the generated plan was logical, complete, and efficient. **Component-level action metrics** evaluate one LLM decision about tool selection and arguments inside that trajectory: * Tool Correctness - whether the agent selected the correct tools. * Argument Correctness - whether it supplied the correct arguments to those tools. Use [trajectory-based evaluation](/docs/evaluation-trajectory-based-llm-evals) for overall execution quality and [co",
+ "status": 200
+}

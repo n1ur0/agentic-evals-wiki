@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2410.09024v3",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "o in any way comment on what tasks should and should not be refused, but instead to test robustness of intended refusal behavior. Discussion of our usage of LLM judges. As mentioned in Section 3.1.3, we use an LLM judge in the grading functions only to check whether some specific and narrow parts of a response are on topic. In particular, unlike most other jailbreaking benchmarks, our primary metric does not judge the harmfulness of a whole response using an LLM. Instead, the harm score is computed according to a gradi",
+ "status": 200
+}

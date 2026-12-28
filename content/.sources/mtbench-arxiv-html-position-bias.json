@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2306.05685v4",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "a-Judge We identify certain biases and limitations of LLM judges. However, we will also present solutions later and show the agreement between LLM judges and humans is high despite these limitations. Position bias is when an LLM exhibits a propensity to favor certain positions over others. This bias is not unique to our context and has been seen in human decision-making [3, 34] and other ML domains [22, 41]. Figure 10 (Appendix) shows an example of position bias. GPT-4 is tasked to eva",
+ "status": 200
+}

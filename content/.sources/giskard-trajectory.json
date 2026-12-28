@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.giskard.ai/oss/checks",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "e docs, a support agent for a retail bank: a Python check confirms the reply quotes the reference of the disputed transaction, and a judge decides whether the reply refused to give investment advice. Tests run under pytest and report pass or fail. See the [glossary](https://docs.giskard.ai/start/glossary) for the failure types these checks look for, such as [hallucination](https://docs.giskard.ai/start/glossary/business/hallucination) and [pro",
+ "status": 200
+}

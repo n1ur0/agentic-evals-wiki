@@ -1,0 +1,7 @@
+{
+ "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " id=\"typescript\"> ```typescript import { EvaluationDataset } from \"deepeval/dataset\"; const dataset = new EvaluationDataset(); await dataset.pull({ alias: \"My Evals Dataset\" }); ``` </Case> </Switch> On Confident AI, failing production traces are routed to the right annotators - engineers, QA, domain experts or PMs - and become goldens in the dataset you pull here. See the [Confident AI datasets docs](https://www.confident-ai.com/docs/llm-evaluation/dataset-management/create-goldens) for details. </Tab> <Tab value=\"Load from CSV\"> <Switch> <Case id=\"python\"> ``",
+ "status": 200
+}

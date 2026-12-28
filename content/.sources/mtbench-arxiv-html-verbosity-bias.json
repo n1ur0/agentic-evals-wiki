@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2306.05685v4",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "t LLaMA-13B vs. Vicuna-13B and swap positions. A failure means when GPT-4 says an incorrect answer is correct. | | Default | CoT | Reference | |---|---|---|---| | Failure rate | 14/20 | 6/20 | 3/20 | Verbosity bias is when an LLM judge favors longer, verbose responses, even if they are not as clear, high-quality, or accurate as shorter alternatives. To examine this bias, we design a \"repetitive list\" attack with model answers from MT-bench. We first select 23 model answers from MT-bench that contain a numbered list. We then make them unnecessari",
+ "status": 200
+}

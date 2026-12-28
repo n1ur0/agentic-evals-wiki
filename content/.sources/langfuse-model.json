@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/handbook/chapters/open-source",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "s via [GitHub Discussions](/gh-support). All product capabilities-tracing, evaluations, prompt management, experiments, annotation, the playground, and more-are MIT licensed without any usage limits. Enterprise modules such as SCIM, audit logging, and data retention policies require a commercial license when you self-host Langfuse. Self-hosting keeps data within your infrastructure; Cloud offloads operational overhead. Because every deployment runs the same codebase and schema, **you can switch between OSS, Enterprise self-host",
+ "status": 200
+}

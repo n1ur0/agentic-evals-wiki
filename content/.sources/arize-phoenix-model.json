@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " is free to [self-host](/docs/phoenix/self-hosting), including single sign-on, roles, and data retention policies. Your data stays on your infrastructure, and Phoenix can run without internet access. For a managed platform, use Arize AX. It reads the same OpenTelemetry and OpenInference data, so your instrumentation stays the same. ![phoenix](https://storage.googleapis.com/arize-phoenix-assets/assets/images/docs-cards/integrations/phoenix.avif) ## Self-host Phoenix Deploy, configure, and secure your own instance ![arizeax](http",
+ "status": 200
+}

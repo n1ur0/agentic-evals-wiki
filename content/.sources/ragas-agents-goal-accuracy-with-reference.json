@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "s of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal. ### With Reference `AgentGoalAccuracyWithReference` evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome. The reference represents the expected/ideal outcome. ``` import asyncio from openai import AsyncOpenAI from ragas.llms.base import llm_factory from ragas.metrics.collections import AgentGoalAccuracy",
+ "status": 200
+}

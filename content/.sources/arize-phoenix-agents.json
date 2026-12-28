@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "hoenix/integrations) ## What you can do with Phoenix Start with tracing. Add evaluations and experiments when you need them. - Tracing - Evaluation - Experiments - Prompts - Evaluation tests - Agents A trace records one run of your agent step by step: model calls, retrievals, tool calls, and your own code. Open a trace to find the step where a run went wrong, and where its time and tokens went.Phoenix groups the traces of one conversation into a [session](/docs/phoenix/tracing/llm-traces/sessions), so ",
+ "status": 200
+}

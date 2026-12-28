@@ -1,0 +1,7 @@
+{
+ "url": "https://www.promptfoo.dev/docs/providers/slack/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# Slack Provider The Slack provider enables human-in-the-loop evaluations by sending prompts to Slack channels or users and collecting responses. This is useful for: - Collecting human feedback on AI outputs - Comparing human responses with AI responses - Building golden datasets from expert feedback - Running evaluations with domain experts #",
+ "status": 200
+}

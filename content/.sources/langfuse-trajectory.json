@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": ". ![Configuring and live-testing a task_completion LLM-as-a-judge evaluator on root assistant-request observations in Langfuse](/images/docs/evaluation/test-llm-evaluator.png) ## Scoring trajectories Trajectory evaluation checks the path, not the destination: which steps ran, in what order, and at what cost. It splits into a quantitative and a qualitative half. The quantitative half is code-evaluator territory. Step counts, loop detection, required-step presence, and budget checks are all decidable, and ",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "LLMStringSimilarity from ragas.metrics._tool_call_accuracy import ToolCallAccuracy metric = ToolCallAccuracy() metric.arg_comparison_metric = NonLLMStringSimilarity() ``` ## Tool Call F1 `ToolCallF1` is a metric that return F1-score based on precision and recall of tool calls made by an agent, comparing them to a set of expected calls (`reference_tool_calls`). While `ToolCallAccuracy` provides a binary score based on exact order and content match, `ToolCallF1` complements it by offering a softer evaluation useful for onboarding an",
+ "status": 200
+}

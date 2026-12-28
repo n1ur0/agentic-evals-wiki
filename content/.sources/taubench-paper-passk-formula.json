@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2406.12045v1",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " requiring reliability and consistency like customer service, we propose a new metric - pass^k (pass hat k), defined as the chance that all k i.i.d. task trials are successful, averaged across tasks. Therefore, if a task is run for n trials and c of those trials end up successful (r=1), unbiased estimates for pass^k and pass@k would be: | | pass^k =𝔼_(task)[((c)/(k))/((n)/(k))], pass@k =1−𝔼_(task)[((n−c)/(k))/((n)/(k))]. | | |---|---|---| In our case, for the same task, the user prompt and database transitions are the same, with jus",
+ "status": 200
+}

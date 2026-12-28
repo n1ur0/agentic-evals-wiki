@@ -1,0 +1,7 @@
+{
+ "url": "https://huggingface.co/docs/lighteval/metric-list",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " number of bits per byte according to model probabilities. - `log_prob`: Predicted output's average log probability (input's log prob for language modeling). ## Automatic metrics for generative tasks These metrics need the model to generate an output. They are therefore slower. - Base: - `exact_match`: Fraction of instances where the prediction matches the gold. Several variations can be made through parametrization: - normalization on string pre-",
+ "status": 200
+}

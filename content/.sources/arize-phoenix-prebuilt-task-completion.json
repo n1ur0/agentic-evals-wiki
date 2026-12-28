@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ons and unsupported claims. ## Hallucination Detects claims in a response that are unsupported by, or contradict, the conversation. The conversation-level counterpart to Faithfulness. ## Completeness Checks whether every active user request in a conversation was actually completed, not merely acknowledged. ## Conciseness Evaluates whether a response is concise and free of unnecessary content like filler, hedging, and meta-commentary. ## Correctness Evaluates the general correctness of an LLM response. ",
+ "status": 200
+}

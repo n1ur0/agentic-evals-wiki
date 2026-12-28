@@ -1,0 +1,7 @@
+{
+ "url": "https://deepeval.com/docs/metrics-task-completion",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "yer jev=\"true\" singleTurn=\"true\" agent=\"true\" trajectory=\"true\" referenceless=\"true\" /> The task completion metric uses LLM-as-a-judge to evaluate how effectively an **AI agent accomplishes a task**. Task Completion is a self-explaining LLM-Eval, meaning it outputs a reason for its metric score. <Callout type=\"info\"> Task Completion analyzes your **agent's full trace** to determine task success, which requires [setting up tracing](/docs/evaluation-llm-tracing). </Callout> ## Usage [#usage] F",
+ "status": 200
+}

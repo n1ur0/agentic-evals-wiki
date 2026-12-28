@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/docs",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "thumbs-down feedback the chat widget sent through the API, with the customer's comment such as \"Still charged twice.\" Click a row's trace to open the conversation in a side panel._ **LLM-as-a-Judge** Run fully managed LLM-as-a-judge evaluations on production or development traces. Can be applied to any step within your application for step-wise evaluations. _[Video: Set up an LLM-as-a-judge evaluator](https://static.langfuse.com/docs-videos/2026-08-21-evaluator-llmaaj-setup.mp",
+ "status": 200
+}

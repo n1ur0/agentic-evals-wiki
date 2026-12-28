@@ -1,0 +1,7 @@
+{
+ "url": "https://www.tbench.ai/news/terminal-bench-4-1",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "and all scores remain within previously reported 95% CIs. The [4.0 leaderboard submissions](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4?tab=leaderboard&leaderboard=4-0-0) totalled $116k in inference cost. Regrading their saved artifacts with the TB 4.1 verifiers required $0 in additional inference. ## Verifier Improvements We addressed a number of issues identified in recent benchmark audits by [Epoch",
+ "status": 200
+}

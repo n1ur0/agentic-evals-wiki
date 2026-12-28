@@ -1,0 +1,7 @@
+{
+ "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "l-used) | Ensure normalized provider skill metadata includes expected skills | | [trajectory:tool-used](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorytool-used) | Ensure a traced agent trajectory used specific tools | | [trajectory:tool-args-match](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#trajectorytool-args-match) | Ensure traced tool calls used the expected arguments | | [trajec",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://www.promptfoo.dev/docs/red-team/troubleshooting/best-practices/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "mation, you **must** provide rich application context and a diverse set of attack strategies. Without proper configuration, your scan will **miss vulnerabilities** and **produce unreliable results**. This page describes methods to improve key metrics such as attack success rate and false positive rate. ## 1. Provide Comprehensive Application Details Improves: *Attack Success Rate*, *False Positive Rate*, *Coverage* - Fill out the fields under [Application Details](https://promptfoo.dev/docs/red-tea",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ion methods, and monitor scores over time. sidebarTitle: Analytics --- # Score Analytics Score Analytics provides a lightweight, zero-configuration way to analyze your evaluation data out of the box. Whether you're validating that different LLM judges produce consistent results, checking if human annotations align with automated evaluations, or exploring score distributions and trends, Score Analytics helps you build confidence in your evaluation process. <iframe width=\"100%\" className=\"aspect-[16/9] rounded-lg border mt-6 w-full\" src=\"https://www.youtube-nocookie.com/embed/HSpayZnwHdw?rel=0\" title=\"Langfuse Launch Week Day 5: Score Analytics\" framebo",
+ "status": 200
+}

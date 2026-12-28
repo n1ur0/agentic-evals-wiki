@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "Phoenix allows you to track token-based costs for LLM, decision-model, and embedding runs automatically. The costs are calculated from token counts and model pricing data, then rolled up to trace, session, experiment, and project costs. In most cases it is simplest to let Phoenix handle cost calculation",
+ "status": 200
+}

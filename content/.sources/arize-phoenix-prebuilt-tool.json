@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "correctness of an LLM response. ## Retrieval Relevance Assesses whether externally retrieved information is relevant to the request, from any source: RAG, tools, MCP, or web search. ## Tool Selection Determines whether the correct tool was selected for a given context from the available options. ## Tool Invocation Checks if a tool was invoked correctly with proper arguments, formatting, and safe content. ## Tool Response Handling Evaluates whether an agent correctly processed a tool's result",
+ "status": 200
+}

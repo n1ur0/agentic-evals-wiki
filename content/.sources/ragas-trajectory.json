@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "_llm, mode=\"precision\") score = await scorer.multi_turn_ascore(sample) ``` ## Tool call Accuracy `ToolCallAccuracy` measures how accurately an LLM agent invokes tools compared to expected tool calls. It evaluates both the sequence of tool calls and the accuracy of their arguments. This metric is particularly useful for validating that agents call the right tools with the right parameters in multi-step workflows. The metric requires `user_input` (conversation messages) and `ref",
+ "status": 200
+}

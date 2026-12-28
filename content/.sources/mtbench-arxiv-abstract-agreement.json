@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/abs/2306.05685",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "e of them. We then verify the agreement between LLM judges and human preferences by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform. Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans. Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain. Additionally, we show our benchmark and traditional benchmarks ",
+ "status": 200
+}

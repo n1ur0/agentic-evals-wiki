@@ -1,0 +1,7 @@
+{
+ "url": "https://inspect.aisi.org.uk/model-graded.html",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# Model Grading ## Overview Model graded scorers are well suited to assessing open ended answers as well as factual answers that are embedded in a longer narrative. The built-in model graded scorers can be customised in several ways; you can also create entirely new model scorers (see the [model graded example](https://inspect.aisi.org.uk/custom-scorers.html#exa",
+ "status": 200
+}

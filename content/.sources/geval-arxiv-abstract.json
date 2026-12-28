@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/abs/2303.16634",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "tion, which have the benefit of being applicable to new tasks that lack human references. However, these LLM-based evaluators still have lower human correspondence than medium-size neural evaluators. In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs. We experiment with two generation tasks, text summarization and dialogue generation. We show that G-Eval with GPT-4 as the backbone model achieves a Spearman correlation of 0.514 with human on summar",
+ "status": 200
+}

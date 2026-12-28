@@ -1,0 +1,7 @@
+{
+ "url": "https://huggingface.co/docs/lighteval/main/package_reference/metrics",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " Additional keyword arguments. Returns float Aggregated score over the current sample's items. Computes the metric over a list of golds and predictions for one single item with possibly many samples. It applies normalisation (if needed) to model prediction and gold, computes their per prediction score, then aggregates the scores over the samples using a pass@k. #### MajAtN ### class lighteval.metrics.metrics_sample.MajAtN [< >](https://github.com/huggingface/lighteval/blob/main/src/lighteval/metrics/metrics_sample.py#L1211) ( n: int | None = None**kwargs ) ",
+ "status": 200
+}

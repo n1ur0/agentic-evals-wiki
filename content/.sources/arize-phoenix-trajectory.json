@@ -1,0 +1,7 @@
+{
+ "url": "https://arize.com/docs/phoenix/evaluation/legacy/llm-evals/agent-evaluation",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "an lead to strange responses downstream. How do you pinpoint where a problem originated? This page will walk you through a framework for navigating these pitfalls. ## How do you evaluate an AI Agent? An agent is characterized by what it knows about the world, the set of actions it can perform, and the pathway it took to get there. To evaluate an agent, we must evaluate each of these components. We've built evaluation templates for every step: - [Agent Function Calling](/docs/phoenix/evaluation/running-pre-tested-evals/tool-cal",
+ "status": 200
+}

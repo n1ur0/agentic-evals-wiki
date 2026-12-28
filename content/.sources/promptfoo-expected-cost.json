@@ -1,0 +1,7 @@
+{
+ "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "/promptfoo.dev/docs/configuration/expected-outputs/deterministic/#perplexity-score) | Normalized perplexity | | [cost](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#cost) | Finite, non-negative cost is at or below a limit or recorded as a metric | | [is-valid-function-call](https://promptfoo.dev/docs/configuration/expected-outputs/deterministic/#is-valid-function-call) | Ensure that the function call matches the function's JSON schema | | [i",
+ "status": 200
+}

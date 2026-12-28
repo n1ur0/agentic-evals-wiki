@@ -1,0 +1,7 @@
+{
+ "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "provides built-in scorers for evaluating agent tool usage: - [ToolCallCorrectness](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html#mlflow.genai.scorers.ToolCallCorrectness): Evaluates if tool calls and arguments are correct for the user query - [ToolCallEfficiency](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html#mlflow.genai.scorers.ToolCallEfficiency): Evaluates if tool calls are efficient without redundancy The",
+ "status": 200
+}

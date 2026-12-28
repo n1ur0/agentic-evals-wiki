@@ -93,11 +93,11 @@
   {
    "id": "agentdojo-license",
    "publisher": "ETH Zurich SPY Lab — AgentDojo GitHub repository",
-   "title": "ethz-spylab/agentdojo README",
-   "url": "https://github.com/ethz-spylab/agentdojo",
+   "title": "agentdojo LICENSE (MIT License)",
+   "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, MIT License"
+   "quote": "MIT License"
   },
   {
    "id": "agentdojo-llm-judge",
@@ -381,11 +381,11 @@
   {
    "id": "giskard-license",
    "publisher": "Giskard — GitHub repository",
-   "title": "Giskard-AI/giskard-oss README",
-   "url": "https://github.com/Giskard-AI/giskard-oss",
+   "title": "giskard-oss LICENSE (Apache License 2.0)",
+   "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, Apache License 2.0"
+   "quote": "Apache License"
   },
   {
    "id": "giskard-llm-judge",
@@ -615,11 +615,11 @@
   {
    "id": "lighteval-license",
    "publisher": "Hugging Face — Lighteval GitHub repository",
-   "title": "huggingface/lighteval README",
-   "url": "https://github.com/huggingface/lighteval",
+   "title": "lighteval LICENSE (MIT License)",
+   "url": "https://github.com/huggingface/lighteval/blob/main/LICENSE",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, MIT License"
+   "quote": "MIT License"
   },
   {
    "id": "lighteval-metric-list-accuracy",
@@ -898,7 +898,7 @@
    "url": "https://github.com/promptfoo/promptfoo",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, MIT License"
+   "quote": "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."
   },
   {
    "id": "promptfoo-llm-judge",
@@ -1018,15 +1018,6 @@
    "quote": "LLM Based metrics might use one or more LLM calls to arrive at the score or result."
   },
   {
-   "id": "ragas-model",
-   "publisher": "Ragas — GitHub repository",
-   "title": "vibrantlabsai/ragas README",
-   "url": "https://github.com/vibrantlabsai/ragas",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Public, Apache License 2.0"
-  },
-  {
    "id": "ragas-trajectory",
    "publisher": "Ragas docs",
    "title": "Agentic or Tool use",
@@ -1047,11 +1038,11 @@
   {
    "id": "tau-bench-license",
    "publisher": "Sierra — τ-bench GitHub repository",
-   "title": "sierra-research/tau-bench README",
-   "url": "https://github.com/sierra-research/tau-bench",
+   "title": "τ-bench LICENSE (MIT)",
+   "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, MIT License"
+   "quote": "MIT License"
   },
   {
    "id": "tau-bench-model",
@@ -1146,11 +1137,11 @@
   {
    "id": "terminal-bench-license",
    "publisher": "Harbor — Terminal-Bench GitHub repository",
-   "title": "harbor-framework/terminal-bench-1 README",
-   "url": "https://github.com/harbor-framework/terminal-bench-1",
+   "title": "terminal-bench-1 LICENSE (Apache License 2.0)",
+   "url": "https://github.com/harbor-framework/terminal-bench-1/blob/main/LICENSE",
    "accessed": "2026-12-28",
    "tier": "official-repo",
-   "quote": "Public, Apache License 2.0"
+   "quote": "Apache License"
   },
   {
    "id": "terminal-bench-trajectory",

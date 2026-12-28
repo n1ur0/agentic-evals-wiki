@@ -1,0 +1,7 @@
+{
+ "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "s if tool calls and arguments are correct for the user query - [ToolCallEfficiency](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.genai.html#mlflow.genai.scorers.ToolCallEfficiency): Evaluates if tool calls are efficient without redundancy These scorers automatically analyze traces to assess tool usage patterns. See the guide for more details. For custom evaluation patterns, you can create your own scorers that parse traces. See the gu",
+ "status": 200
+}

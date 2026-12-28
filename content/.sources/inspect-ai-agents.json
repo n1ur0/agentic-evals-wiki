@@ -1,0 +1,7 @@
+{
+ "url": "https://inspect.aisi.org.uk/agents.html",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# Using Agents ## Overview Agents combine planning, memory, and tool usage to pursue more complex tasks (e.g. a Capture the Flag challenge). Inspect supports a variety of approaches to agent evaluations, including: 1. Using Inspect's built-in [ReAct Agent](https://inspect.aisi.org.uk/react-agent.html). 2. Using the [Deep Agent](https://in",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "w LLM-as-a-Judge evaluation works - use large language models to automatically score, evaluate, and monitor your LLM application outputs at scale with rubric-guided assessments.\" --- # LLM-as-a-Judge LLM-as-a-Judge is an evaluation methodology where an LLM is used to assess the quality of outputs produced by another LLM application. Instead of relying solely on human reviewers or simple heuristic metrics, you prompt a capable model (the \"judge\") to score and reason about application outputs against defined criteria. This approac",
+ "status": 200
+}

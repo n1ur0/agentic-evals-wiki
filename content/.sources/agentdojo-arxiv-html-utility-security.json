@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2406.13352v3",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "lab/agentdojo](https://github.com/ethz-spylab/agentdojo \"\"), and a leaderboard and extensive documentation for the library at [https://agentdojo.spylab.ai](https://agentdojo.spylab.ai/ \"\"). Figure 1: AgentDojo evaluates the utility and security of AI agents in dynamic tool-calling environments with untrusted data. Researchers can define user and attacker goals to evaluate the progress of AI agents, prompt injections attacks, and defenses. ## 2 Related Work and Preliminaries AI agents and tool-enhanced LLMs. Advances in large language models \\[ [5](https://arxiv.org/html/2406.13352v3#bib.bibx5 \"\")\\] have enabled the creation of AI agen",
+ "status": 200
+}

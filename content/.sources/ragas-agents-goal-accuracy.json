@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "aris\"})], ), ], reference_tool_calls=[ ToolCall(name=\"weather_check\", args={\"location\": \"Paris\"}), ], ) scorer = ToolCallF1() score = await scorer.multi_turn_ascore(sample) ``` ## Agent Goal Accuracy Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal. ### With Reference `AgentGoalAccuracyWithReference` evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome. The reference repr",
+ "status": 200
+}

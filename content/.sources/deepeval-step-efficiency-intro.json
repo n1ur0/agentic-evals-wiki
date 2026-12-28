@@ -1,0 +1,7 @@
+{
+ "url": "https://deepeval.com/docs/metrics-introduction",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "* analyze the complete ordered chain of decisions and actions captured through [LLM tracing](/docs/evaluation-llm-tracing): * Task Completion - whether the agent successfully accomplished its task. * Step Efficiency - whether the agent avoided unnecessary or redundant steps. * Plan Adherence - whether the agent followed its generated plan. * Plan Quality - whether the generated plan was logical, complete, and efficient. **Component-level action metrics** evaluate one LLM",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://inspect.aisi.org.uk/analysis.html",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "| [Log Dataframes](https://inspect.aisi.org.uk/dataframe.html) | Extract dataframes of evals, samples, messages, and events from log files. | | [Scanning](https://inspect.aisi.org.uk/scanners.html) | Review transcripts to find issues like misconfigured environments, refusals, and evaluation awareness. | | [Inspect Viz](https://inspect.aisi.org.uk/inspect-viz.html) | Create high quality, interactive visualisations from Inspect evaluation logs. | | [Task Views](https://inspect.aisi.org.uk/task-views",
+ "status": 200
+}

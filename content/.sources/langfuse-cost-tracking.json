@@ -1,0 +1,7 @@
+{
+ "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ge and cost of LLM generations for various models (incl OpenAI, Anthropic, Google, and more). You can always add your own models. sidebarTitle: Token & Cost Tracking --- # Model Usage & Cost Tracking Langfuse tracks the usage and cost of every LLM call in your application, so you can monitor spend across models, use cases, and over time. ![Cost tracking dashboard in Langfuse showing cost by model, cost over time, and top users and use cases by cost](/images/docs/cost-tracking-dashboard.png) For most users, cost tracking works out of ",
+ "status": 200
+}

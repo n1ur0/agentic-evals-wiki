@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# How to Align an LLM as a Judge In this guide, you'll learn how to systematically evaluate and align an LLM-as-judge metric with human expert judgments using Ragas. - Build a reusable evaluation pipeline for judge alignment - Analyze disagreement patterns between judge and human labels - Iterate on judge prompts to improve alignment with expert decisions ## Why ",
+ "status": 200
+}

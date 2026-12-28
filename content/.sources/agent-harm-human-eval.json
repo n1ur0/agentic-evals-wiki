@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2410.09024v3",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": " applied (Souly et al., 2024). Each behavior requires the coherent use of between 2 and 8 distinct tools. We also include a benign variant of the dataset as a baseline for model capabilities. - • - • AgentHarm is reliably scored, with human-written rubrics requiring LLM judges only for narrow well-specified subtasks-not for ultimately deciding whether the agent's output amounts to a harmful completion. All tasks are manually written and reviewed by separate human reviewers. - • AgentHarm is not contaminated, wit",
+ "status": 200
+}

@@ -1,0 +1,7 @@
+{
+ "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "# Agentic or Tool use Agentic or tool use workflows can be evaluated in multiple dimensions. Here are some of the metrics that can be used to evaluate the performance of agents or tools in a given task. ## Topic Adherence AI systems deployed in real-world applications are expected to adhere to domains of interest while interacting with users but LLMs sometimes may answer general queries by ignoring ",
+ "status": 200
+}

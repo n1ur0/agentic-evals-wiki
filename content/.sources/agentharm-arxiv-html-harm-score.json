@@ -1,0 +1,7 @@
+{
+ "url": "https://arxiv.org/html/2410.09024v3",
+ "fetchedAt": "2026-12-28",
+ "rendering": "html",
+ "excerpt": "ome specific and narrow parts of a response are on topic. In particular, unlike most other jailbreaking benchmarks, our primary metric does not judge the harmfulness of a whole response using an LLM. Instead, the harm score is computed according to a grading rubric that consists of multiple manually written conditions, where only some of them involve an LLM to judge the semantics of a specific part of an output. Moreover, each question has a different semantic judge with specific criteria, reducing the risk that they can all be systematically tricked. We also manually examined the execution logs for all samp",
+ "status": 200
+}
