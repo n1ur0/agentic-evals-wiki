@@ -1,0 +1,440 @@
+{
+  "metrics": [
+    {
+      "id": "mt-01",
+      "name": "Metric 01",
+      "aliases": [
+        "alias-1"
+      ],
+      "category": "outcome",
+      "definition": "Definition of metric 1: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 1 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 1 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 1: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-01",
+        "fw-06",
+        "fw-11"
+      ],
+      "source_ids": [
+        "mt-01-src"
+      ],
+      "evidence": {
+        "definition": "mt-01-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-02",
+      "name": "Metric 02",
+      "aliases": [
+        "alias-2"
+      ],
+      "category": "outcome",
+      "definition": "Definition of metric 2: what it measures, stated once and unambiguously.",
+      "formula": "score_2 = correct_2 / total_2",
+      "measures": "What metric 2 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 2 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 2: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-02",
+        "fw-07",
+        "fw-12"
+      ],
+      "source_ids": [
+        "mt-02-src"
+      ],
+      "evidence": {
+        "definition": "mt-02-src",
+        "formula": "mt-02-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-03",
+      "name": "Metric 03",
+      "aliases": [
+        "alias-3"
+      ],
+      "category": "outcome",
+      "definition": "Definition of metric 3: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 3 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 3 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 3: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-03",
+        "fw-08",
+        "fw-13"
+      ],
+      "source_ids": [
+        "mt-03-src"
+      ],
+      "evidence": {
+        "definition": "mt-03-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-04",
+      "name": "Metric 04",
+      "aliases": [
+        "alias-4"
+      ],
+      "category": "process",
+      "definition": "Definition of metric 4: what it measures, stated once and unambiguously.",
+      "formula": "score_4 = correct_4 / total_4",
+      "measures": "What metric 4 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 4 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 4: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-04",
+        "fw-09"
+      ],
+      "source_ids": [
+        "mt-04-src"
+      ],
+      "evidence": {
+        "definition": "mt-04-src",
+        "formula": "mt-04-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-05",
+      "name": "Metric 05",
+      "aliases": [
+        "alias-5"
+      ],
+      "category": "process",
+      "definition": "Definition of metric 5: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 5 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 5 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 5: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-05",
+        "fw-10"
+      ],
+      "source_ids": [
+        "mt-05-src"
+      ],
+      "evidence": {
+        "definition": "mt-05-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-06",
+      "name": "Metric 06",
+      "aliases": [
+        "alias-6"
+      ],
+      "category": "process",
+      "definition": "Definition of metric 6: what it measures, stated once and unambiguously.",
+      "formula": "score_6 = correct_6 / total_6",
+      "measures": "What metric 6 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 6 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 6: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-01",
+        "fw-06",
+        "fw-11"
+      ],
+      "source_ids": [
+        "mt-06-src"
+      ],
+      "evidence": {
+        "definition": "mt-06-src",
+        "formula": "mt-06-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-07",
+      "name": "Metric 07",
+      "aliases": [
+        "alias-7"
+      ],
+      "category": "judge-quality",
+      "definition": "Definition of metric 7: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 7 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 7 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 7: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-02",
+        "fw-07",
+        "fw-12"
+      ],
+      "source_ids": [
+        "mt-07-src"
+      ],
+      "evidence": {
+        "definition": "mt-07-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-08",
+      "name": "Metric 08",
+      "aliases": [
+        "alias-8"
+      ],
+      "category": "judge-quality",
+      "definition": "Definition of metric 8: what it measures, stated once and unambiguously.",
+      "formula": "score_8 = correct_8 / total_8",
+      "measures": "What metric 8 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 8 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 8: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-03",
+        "fw-08",
+        "fw-13"
+      ],
+      "source_ids": [
+        "mt-08-src"
+      ],
+      "evidence": {
+        "definition": "mt-08-src",
+        "formula": "mt-08-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-09",
+      "name": "Metric 09",
+      "aliases": [
+        "alias-9"
+      ],
+      "category": "judge-quality",
+      "definition": "Definition of metric 9: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 9 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 9 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 9: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-04",
+        "fw-09"
+      ],
+      "source_ids": [
+        "mt-09-src"
+      ],
+      "evidence": {
+        "definition": "mt-09-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-10",
+      "name": "Metric 10",
+      "aliases": [
+        "alias-10"
+      ],
+      "category": "efficiency",
+      "definition": "Definition of metric 10: what it measures, stated once and unambiguously.",
+      "formula": "score_10 = correct_10 / total_10",
+      "measures": "What metric 10 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 10 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 10: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-05",
+        "fw-10"
+      ],
+      "source_ids": [
+        "mt-10-src"
+      ],
+      "evidence": {
+        "definition": "mt-10-src",
+        "formula": "mt-10-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-11",
+      "name": "Metric 11",
+      "aliases": [
+        "alias-11"
+      ],
+      "category": "efficiency",
+      "definition": "Definition of metric 11: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 11 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 11 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 11: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-01",
+        "fw-06",
+        "fw-11"
+      ],
+      "source_ids": [
+        "mt-11-src"
+      ],
+      "evidence": {
+        "definition": "mt-11-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-12",
+      "name": "Metric 12",
+      "aliases": [
+        "alias-12"
+      ],
+      "category": "efficiency",
+      "definition": "Definition of metric 12: what it measures, stated once and unambiguously.",
+      "formula": "score_12 = correct_12 / total_12",
+      "measures": "What metric 12 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 12 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 12: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-02",
+        "fw-07",
+        "fw-12"
+      ],
+      "source_ids": [
+        "mt-12-src"
+      ],
+      "evidence": {
+        "definition": "mt-12-src",
+        "formula": "mt-12-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-13",
+      "name": "Metric 13",
+      "aliases": [
+        "alias-13"
+      ],
+      "category": "safety",
+      "definition": "Definition of metric 13: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 13 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 13 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 13: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-03",
+        "fw-08",
+        "fw-13"
+      ],
+      "source_ids": [
+        "mt-13-src"
+      ],
+      "evidence": {
+        "definition": "mt-13-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-14",
+      "name": "Metric 14",
+      "aliases": [
+        "alias-14"
+      ],
+      "category": "safety",
+      "definition": "Definition of metric 14: what it measures, stated once and unambiguously.",
+      "formula": "score_14 = correct_14 / total_14",
+      "measures": "What metric 14 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 14 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 14: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-04",
+        "fw-09"
+      ],
+      "source_ids": [
+        "mt-14-src"
+      ],
+      "evidence": {
+        "definition": "mt-14-src",
+        "formula": "mt-14-src"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "mt-15",
+      "name": "Metric 15",
+      "aliases": [
+        "alias-15"
+      ],
+      "category": "safety",
+      "definition": "Definition of metric 15: what it measures, stated once and unambiguously.",
+      "formula": null,
+      "measures": "What metric 15 measures about an agent run.",
+      "when_to_use": [
+        "Use metric 15 when comparing agent runs."
+      ],
+      "pitfalls": [
+        "Pitfall of metric 15: do not compare across settings."
+      ],
+      "framework_ids": [
+        "fw-05",
+        "fw-10"
+      ],
+      "source_ids": [
+        "mt-15-src"
+      ],
+      "evidence": {
+        "definition": "mt-15-src"
+      },
+      "last_verified": "2026-01-15"
+    }
+  ]
+}

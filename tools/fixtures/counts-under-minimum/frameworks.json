@@ -1,0 +1,543 @@
+{
+  "frameworks": [
+    {
+      "id": "fw-01",
+      "name": "Framework 01",
+      "org": "Org 01",
+      "kind": "eval-framework",
+      "website": "https://example.org/fw-01",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-01.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-01",
+        "mt-06",
+        "mt-11"
+      ],
+      "metric_evidence": {
+        "mt-01": "fw-01-s1",
+        "mt-06": "fw-01-s1",
+        "mt-11": "fw-01-s1"
+      },
+      "strengths": [
+        "Strength of fw-01"
+      ],
+      "limitations": [
+        "Limitation of fw-01"
+      ],
+      "source_ids": [
+        "fw-01-s1",
+        "fw-01-s2"
+      ],
+      "evidence": {
+        "license": "fw-01-s1",
+        "model": "fw-01-s1",
+        "capabilities.agents": "fw-01-s1",
+        "capabilities.trajectory": "fw-01-s1",
+        "capabilities.llm_judge": "fw-01-s1",
+        "capabilities.human_eval": "fw-01-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-02",
+      "name": "Framework 02",
+      "org": "Org 02",
+      "kind": "eval-framework",
+      "website": "https://example.org/fw-02",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-02.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-02",
+        "mt-07",
+        "mt-12"
+      ],
+      "metric_evidence": {
+        "mt-02": "fw-02-s1",
+        "mt-07": "fw-02-s1",
+        "mt-12": "fw-02-s1"
+      },
+      "strengths": [
+        "Strength of fw-02"
+      ],
+      "limitations": [
+        "Limitation of fw-02"
+      ],
+      "source_ids": [
+        "fw-02-s1",
+        "fw-02-s2"
+      ],
+      "evidence": {
+        "license": "fw-02-s1",
+        "model": "fw-02-s1",
+        "capabilities.agents": "fw-02-s1",
+        "capabilities.trajectory": "fw-02-s1",
+        "capabilities.llm_judge": "fw-02-s1",
+        "capabilities.human_eval": "fw-02-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-03",
+      "name": "Framework 03",
+      "org": "Org 03",
+      "kind": "eval-framework",
+      "website": "https://example.org/fw-03",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-03.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-03",
+        "mt-08",
+        "mt-13"
+      ],
+      "metric_evidence": {
+        "mt-03": "fw-03-s1",
+        "mt-08": "fw-03-s1",
+        "mt-13": "fw-03-s1"
+      },
+      "strengths": [
+        "Strength of fw-03"
+      ],
+      "limitations": [
+        "Limitation of fw-03"
+      ],
+      "source_ids": [
+        "fw-03-s1",
+        "fw-03-s2"
+      ],
+      "evidence": {
+        "license": "fw-03-s1",
+        "model": "fw-03-s1",
+        "capabilities.agents": "fw-03-s1",
+        "capabilities.trajectory": "fw-03-s1",
+        "capabilities.llm_judge": "fw-03-s1",
+        "capabilities.human_eval": "fw-03-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-04",
+      "name": "Framework 04",
+      "org": "Org 04",
+      "kind": "eval-framework",
+      "website": "https://example.org/fw-04",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-04.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-04",
+        "mt-09",
+        "mt-14"
+      ],
+      "metric_evidence": {
+        "mt-04": "fw-04-s1",
+        "mt-09": "fw-04-s1",
+        "mt-14": "fw-04-s1"
+      },
+      "strengths": [
+        "Strength of fw-04"
+      ],
+      "limitations": [
+        "Limitation of fw-04"
+      ],
+      "source_ids": [
+        "fw-04-s1",
+        "fw-04-s2"
+      ],
+      "evidence": {
+        "license": "fw-04-s1",
+        "model": "fw-04-s1",
+        "capabilities.agents": "fw-04-s1",
+        "capabilities.trajectory": "fw-04-s1",
+        "capabilities.llm_judge": "fw-04-s1",
+        "capabilities.human_eval": "fw-04-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-05",
+      "name": "Framework 05",
+      "org": "Org 05",
+      "kind": "eval-framework",
+      "website": "https://example.org/fw-05",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-05.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-05",
+        "mt-10",
+        "mt-15"
+      ],
+      "metric_evidence": {
+        "mt-05": "fw-05-s1",
+        "mt-10": "fw-05-s1",
+        "mt-15": "fw-05-s1"
+      },
+      "strengths": [
+        "Strength of fw-05"
+      ],
+      "limitations": [
+        "Limitation of fw-05"
+      ],
+      "source_ids": [
+        "fw-05-s1",
+        "fw-05-s2"
+      ],
+      "evidence": {
+        "license": "fw-05-s1",
+        "model": "fw-05-s1",
+        "capabilities.agents": "fw-05-s1",
+        "capabilities.trajectory": "fw-05-s1",
+        "capabilities.llm_judge": "fw-05-s1",
+        "capabilities.human_eval": "fw-05-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-06",
+      "name": "Framework 06",
+      "org": "Org 06",
+      "kind": "observability",
+      "website": "https://example.org/fw-06",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-06.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-06",
+        "mt-11",
+        "mt-01"
+      ],
+      "metric_evidence": {
+        "mt-06": "fw-06-s1",
+        "mt-11": "fw-06-s1",
+        "mt-01": "fw-06-s1"
+      },
+      "strengths": [
+        "Strength of fw-06"
+      ],
+      "limitations": [
+        "Limitation of fw-06"
+      ],
+      "source_ids": [
+        "fw-06-s1",
+        "fw-06-s2"
+      ],
+      "evidence": {
+        "license": "fw-06-s1",
+        "model": "fw-06-s1",
+        "capabilities.agents": "fw-06-s1",
+        "capabilities.trajectory": "fw-06-s1",
+        "capabilities.llm_judge": "fw-06-s1",
+        "capabilities.human_eval": "fw-06-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-07",
+      "name": "Framework 07",
+      "org": "Org 07",
+      "kind": "observability",
+      "website": "https://example.org/fw-07",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-07.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-07",
+        "mt-12",
+        "mt-02"
+      ],
+      "metric_evidence": {
+        "mt-07": "fw-07-s1",
+        "mt-12": "fw-07-s1",
+        "mt-02": "fw-07-s1"
+      },
+      "strengths": [
+        "Strength of fw-07"
+      ],
+      "limitations": [
+        "Limitation of fw-07"
+      ],
+      "source_ids": [
+        "fw-07-s1",
+        "fw-07-s2"
+      ],
+      "evidence": {
+        "license": "fw-07-s1",
+        "model": "fw-07-s1",
+        "capabilities.agents": "fw-07-s1",
+        "capabilities.trajectory": "fw-07-s1",
+        "capabilities.llm_judge": "fw-07-s1",
+        "capabilities.human_eval": "fw-07-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-08",
+      "name": "Framework 08",
+      "org": "Org 08",
+      "kind": "observability",
+      "website": "https://example.org/fw-08",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-08.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-08",
+        "mt-13",
+        "mt-03"
+      ],
+      "metric_evidence": {
+        "mt-08": "fw-08-s1",
+        "mt-13": "fw-08-s1",
+        "mt-03": "fw-08-s1"
+      },
+      "strengths": [
+        "Strength of fw-08"
+      ],
+      "limitations": [
+        "Limitation of fw-08"
+      ],
+      "source_ids": [
+        "fw-08-s1",
+        "fw-08-s2"
+      ],
+      "evidence": {
+        "license": "fw-08-s1",
+        "model": "fw-08-s1",
+        "capabilities.agents": "fw-08-s1",
+        "capabilities.trajectory": "fw-08-s1",
+        "capabilities.llm_judge": "fw-08-s1",
+        "capabilities.human_eval": "fw-08-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-09",
+      "name": "Framework 09",
+      "org": "Org 09",
+      "kind": "observability",
+      "website": "https://example.org/fw-09",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-09.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-09",
+        "mt-14",
+        "mt-04"
+      ],
+      "metric_evidence": {
+        "mt-09": "fw-09-s1",
+        "mt-14": "fw-09-s1",
+        "mt-04": "fw-09-s1"
+      },
+      "strengths": [
+        "Strength of fw-09"
+      ],
+      "limitations": [
+        "Limitation of fw-09"
+      ],
+      "source_ids": [
+        "fw-09-s1",
+        "fw-09-s2"
+      ],
+      "evidence": {
+        "license": "fw-09-s1",
+        "model": "fw-09-s1",
+        "capabilities.agents": "fw-09-s1",
+        "capabilities.trajectory": "fw-09-s1",
+        "capabilities.llm_judge": "fw-09-s1",
+        "capabilities.human_eval": "fw-09-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-10",
+      "name": "Framework 10",
+      "org": "Org 10",
+      "kind": "judge-service",
+      "website": "https://example.org/fw-10",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-10.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-10",
+        "mt-15",
+        "mt-05"
+      ],
+      "metric_evidence": {
+        "mt-10": "fw-10-s1",
+        "mt-15": "fw-10-s1",
+        "mt-05": "fw-10-s1"
+      },
+      "strengths": [
+        "Strength of fw-10"
+      ],
+      "limitations": [
+        "Limitation of fw-10"
+      ],
+      "source_ids": [
+        "fw-10-s1",
+        "fw-10-s2"
+      ],
+      "evidence": {
+        "license": "fw-10-s1",
+        "model": "fw-10-s1",
+        "capabilities.agents": "fw-10-s1",
+        "capabilities.trajectory": "fw-10-s1",
+        "capabilities.llm_judge": "fw-10-s1",
+        "capabilities.human_eval": "fw-10-s1"
+      },
+      "last_verified": "2026-01-15"
+    },
+    {
+      "id": "fw-11",
+      "name": "Framework 11",
+      "org": "Org 11",
+      "kind": "judge-service",
+      "website": "https://example.org/fw-11",
+      "repo": null,
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Summary of framework fw-11.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "mt-11",
+        "mt-01",
+        "mt-06"
+      ],
+      "metric_evidence": {
+        "mt-11": "fw-11-s1",
+        "mt-01": "fw-11-s1",
+        "mt-06": "fw-11-s1"
+      },
+      "strengths": [
+        "Strength of fw-11"
+      ],
+      "limitations": [
+        "Limitation of fw-11"
+      ],
+      "source_ids": [
+        "fw-11-s1",
+        "fw-11-s2"
+      ],
+      "evidence": {
+        "license": "fw-11-s1",
+        "model": "fw-11-s1",
+        "capabilities.agents": "fw-11-s1",
+        "capabilities.trajectory": "fw-11-s1",
+        "capabilities.llm_judge": "fw-11-s1",
+        "capabilities.human_eval": "fw-11-s1"
+      },
+      "last_verified": "2026-01-15"
+    }
+  ]
+}

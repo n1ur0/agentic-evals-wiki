@@ -1,0 +1,364 @@
+{
+  "sources": [
+    {
+      "id": "mt-01-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 1",
+      "url": "https://example.org/mt-01-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-01-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-02-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 2",
+      "url": "https://example.org/mt-02-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-02-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-03-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 3",
+      "url": "https://example.org/mt-03-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-03-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-04-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 4",
+      "url": "https://example.org/mt-04-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-04-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-05-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 5",
+      "url": "https://example.org/mt-05-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-05-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-06-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 6",
+      "url": "https://example.org/mt-06-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-06-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-07-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 7",
+      "url": "https://example.org/mt-07-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-07-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-08-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 8",
+      "url": "https://example.org/mt-08-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-08-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-09-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 9",
+      "url": "https://example.org/mt-09-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-09-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-10-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 10",
+      "url": "https://example.org/mt-10-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-10-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-11-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 11",
+      "url": "https://example.org/mt-11-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-11-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-12-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 12",
+      "url": "https://example.org/mt-12-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-12-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-13-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 13",
+      "url": "https://example.org/mt-13-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-13-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-14-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 14",
+      "url": "https://example.org/mt-14-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-14-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "mt-15-src",
+      "publisher": "Example Publisher",
+      "title": "Metric page 15",
+      "url": "https://example.org/mt-15-src",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for mt-15-src: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-01-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-01-s1",
+      "url": "https://example.org/fw-01-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-01-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-02-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-02-s1",
+      "url": "https://example.org/fw-02-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-02-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-02-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-02-s2",
+      "url": "https://example.org/fw-02-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-02-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-03-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-03-s1",
+      "url": "https://example.org/fw-03-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-03-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-03-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-03-s2",
+      "url": "https://example.org/fw-03-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-03-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-04-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-04-s1",
+      "url": "https://example.org/fw-04-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-04-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-04-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-04-s2",
+      "url": "https://example.org/fw-04-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-04-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-05-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-05-s1",
+      "url": "https://example.org/fw-05-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-05-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-05-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-05-s2",
+      "url": "https://example.org/fw-05-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-05-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-06-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-06-s1",
+      "url": "https://example.org/fw-06-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-06-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-06-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-06-s2",
+      "url": "https://example.org/fw-06-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-06-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-07-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-07-s1",
+      "url": "https://example.org/fw-07-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-07-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-07-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-07-s2",
+      "url": "https://example.org/fw-07-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-07-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-08-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-08-s1",
+      "url": "https://example.org/fw-08-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-08-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-08-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-08-s2",
+      "url": "https://example.org/fw-08-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-08-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-09-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-09-s1",
+      "url": "https://example.org/fw-09-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-09-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-09-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-09-s2",
+      "url": "https://example.org/fw-09-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-09-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-10-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-10-s1",
+      "url": "https://example.org/fw-10-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-10-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-10-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-10-s2",
+      "url": "https://example.org/fw-10-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-10-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-11-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-11-s1",
+      "url": "https://example.org/fw-11-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-11-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-11-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-11-s2",
+      "url": "https://example.org/fw-11-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-11-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-12-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-12-s1",
+      "url": "https://example.org/fw-12-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-12-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-12-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-12-s2",
+      "url": "https://example.org/fw-12-s2",
+      "accessed": "2026-01-15",
+      "tier": "official-repo",
+      "quote": "Source quote for fw-12-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-13-s1",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-13-s1",
+      "url": "https://example.org/fw-13-s1",
+      "accessed": "2026-01-15",
+      "tier": "official-docs",
+      "quote": "Source quote for fw-13-s1: this sentence must survive whitespace collapsing and whitespace checks."
+    },
+    {
+      "id": "fw-13-s2",
+      "publisher": "Example Publisher",
+      "title": "Framework page fw-13-s2",
+      "url": "https://example.org/fw-13-s2",
+      "accessed": "2026-01-15",
+      "tier": "third-party",
+      "quote": "Source quote for fw-13-s2: this sentence must survive whitespace collapsing and whitespace checks."
+    }
+  ]
+}
