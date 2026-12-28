@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "e application. uv pip install \"ragas[examples]\" export OPENAI_API_KEY=\"your-api-key-here\" Full code You can view the full code for the judge alignment evaluation pipeline here. Understand the dataset We'll use the EvalsBench dataset which contains expert-annotated examples of LLM responses to business questions. Each row includes: question: The original question asked grading_notes: Key points that should be covered in a good response response: The LLM's generated response target: Human expert's binary judgm"
+}

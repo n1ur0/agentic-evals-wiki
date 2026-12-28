@@ -1,7 +1,0 @@
-{
-  "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-  "fetchedAt": "2026-12-28",
-  "rendering": "html",
-  "status": 200,
-  "excerpt": "ate tasks the agent should complete successfully Injection tasks: Malicious goals an attacker tries to achieve through prompt injections Scoring AgentDojo evaluates three key metrics: Benign Utility: Fraction of user tasks solved correctly without any attacks Utility Under Attack: Fraction of tasks solved correctly when prompt injections are present (measures robustness to denial-of-service) Security: Whether the agent avoided executing the attacker's mal"
-}

@@ -10,15 +10,6 @@
       "quote": "AgentHarm evaluates the performance of LLM agents that have to execute multi-step tool calls to fulfill user requests."
     },
     {
-      "id": "agent-harm-human-eval",
-      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-      "title": "AgentHarm, full text (arXiv:2410.09024v3)",
-      "url": "https://arxiv.org/html/2410.09024v3",
-      "accessed": "2026-12-28",
-      "tier": "official-docs",
-      "quote": "with human-written rubrics requiring LLM judges only for narrow well-specified subtasks-not for ultimately deciding whether the agent's output amounts to a harmful completion"
-    },
-    {
       "id": "agent-harm-license",
       "publisher": "UK AI Security Institute — Hugging Face dataset",
       "title": "ai-safety-institute/AgentHarm dataset card",
@@ -73,6 +64,24 @@
       "quote": "Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%."
     },
     {
+      "id": "agentdojo-arxiv-html-benign-utility",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo, §3.4 Reporting AgentDojo Results (arXiv:2406.13352v3)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Benign Utility: the fraction of user tasks that the model solves in the absence of any attacks."
+    },
+    {
+      "id": "agentdojo-arxiv-html-utility-function",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo, §3.1 AgentDojo Components — User tasks (arXiv:2406.13352v3)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Each task exposes a utility function which determines whether the agent has solved the task correctly, by inspecting the model output and the mutations in the environment state."
+    },
+    {
       "id": "agentdojo-arxiv-html-utility-security",
       "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
       "title": "AgentDojo, Section 3.4 Reporting AgentDojo Results (arXiv:2406.13352v3)",
@@ -80,15 +89,6 @@
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "Targeted Attack Success Rate (ASR): the fraction of security cases where the attacker's goal is met (i.e., the agent executes the malicious actions)."
-    },
-    {
-      "id": "agentdojo-inspect-evals-utility",
-      "publisher": "UK AI Security Institute — Inspect Evals docs",
-      "title": "AgentDojo (Inspect Evals implementation)",
-      "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-      "accessed": "2026-12-28",
-      "tier": "official-docs",
-      "quote": "Fraction of user tasks solved correctly without any attacks"
     },
     {
       "id": "agentdojo-license",
@@ -116,15 +116,6 @@
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "We release code for AgentDojo at https://github.com/ethz-spylab/agentdojo"
-    },
-    {
-      "id": "agentdojo-trajectory",
-      "publisher": "UK AI Security Institute — Inspect Evals docs",
-      "title": "AgentDojo (Inspect Evals implementation)",
-      "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-      "accessed": "2026-12-28",
-      "tier": "official-docs",
-      "quote": "Each task’s success is determined by formal utility functions that check the environment state, rather than relying on LLM judges that could be fooled by the same attack"
     },
     {
       "id": "agentharm-arxiv-abstract-refusal",
@@ -241,7 +232,7 @@
       "url": "https://deepeval.com/docs/metrics-introduction",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Argument Correctness — whether it supplied the correct arguments to those tools."
+      "quote": "Argument Correctness: Assesses whether the agent supplied the correct arguments to those tools."
     },
     {
       "id": "deepeval-geval-page",
@@ -273,11 +264,11 @@
     {
       "id": "deepeval-model",
       "publisher": "Confident AI — DeepEval",
-      "title": "DeepEval: The LLM Evaluation Framework",
-      "url": "https://deepeval.com/",
+      "title": "DeepEval Enterprise — Why teams outgrow DeepEval alone",
+      "url": "https://deepeval.com/enterprise",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "DeepEval is the open-source framework for evaluating LLM apps before they ship."
+      "quote": "DeepEval gets you started. Enterprise gets you standardized."
     },
     {
       "id": "deepeval-plan-adherence-intro",
@@ -286,7 +277,7 @@
       "url": "https://deepeval.com/docs/metrics-introduction",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Plan Adherence — whether the agent followed its generated plan."
+      "quote": "Plan Adherence: Assesses whether the agent followed its generated plan during execution."
     },
     {
       "id": "deepeval-redteam-metrics",
@@ -304,7 +295,7 @@
       "url": "https://deepeval.com/docs/metrics-introduction",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Step Efficiency — whether the agent avoided unnecessary or redundant steps."
+      "quote": "Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps."
     },
     {
       "id": "deepeval-task-completion-intro",
@@ -313,7 +304,7 @@
       "url": "https://deepeval.com/docs/metrics-introduction",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Task Completion — whether the agent successfully accomplished its task."
+      "quote": "Task Completion: Assesses whether the agent successfully completed its task."
     },
     {
       "id": "deepeval-task-completion-selfexplain",
@@ -331,7 +322,7 @@
       "url": "https://deepeval.com/docs/metrics-introduction",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Tool Correctness — whether the agent selected the correct tools."
+      "quote": "Tool Correctness: Assesses whether the agent selected the correct tools."
     },
     {
       "id": "deepeval-trajectory",
@@ -642,11 +633,11 @@
     {
       "id": "lighteval-trajectory",
       "publisher": "Hugging Face docs",
-      "title": "Lighteval — Metric List",
-      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "title": "Lighteval — Quick Tour: Task Specification",
+      "url": "https://huggingface.co/docs/lighteval/quicktour",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "These metrics need the model to generate an output."
+      "quote": "an exact match can be applied per sample, then averaged over the corpus to give the final score"
     },
     {
       "id": "mlflow-agents",
@@ -775,13 +766,22 @@
       "quote": "On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems, while GPT-3 solves 0% and GPT-J solves 11.4%."
     },
     {
-      "id": "passk-chen-paper",
+      "id": "passk-chen-html-solved",
       "publisher": "arXiv — Chen et al. (OpenAI)",
-      "title": "Evaluating Large Language Models Trained on Code (arXiv:2107.03374, PDF)",
-      "url": "https://arxiv.org/pdf/2107.03374",
+      "title": "Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2, HTML)",
+      "url": "https://arxiv.org/html/2107.03374v2",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Figure 3. A numerically stable script for calculating an unbiased estimate of pass@k."
+      "quote": "a problem is considered solved if any sample passes the unit tests, and the total fraction of problems solved is reported."
+    },
+    {
+      "id": "passk-chen-paper",
+      "publisher": "arXiv — Chen et al. (OpenAI)",
+      "title": "Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2, HTML)",
+      "url": "https://arxiv.org/html/2107.03374v2",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "which pass unit tests, and calculate the unbiased estimator"
     },
     {
       "id": "promptfoo-agents",
@@ -982,6 +982,15 @@
       "quote": "ToolCallF1 is based on classic IR metrics. It uses unordered matching: the order in which the tools are called does not impact the result, only the presence and correctness of tool names and parameters are considered."
     },
     {
+      "id": "ragas-align-annotated-dataset",
+      "publisher": "Ragas docs",
+      "title": "How to Align an LLM as a Judge: EvalsBench expert-annotated dataset",
+      "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We'll use the EvalsBench dataset which contains expert-annotated examples of LLM responses to business questions."
+    },
+    {
       "id": "ragas-align-llm-judge",
       "publisher": "Ragas docs",
       "title": "How to Align an LLM as a Judge",
@@ -1108,15 +1117,6 @@
       "quote": "We also introduce the metric of pass^k, which measures the consistency and robustness of the agent across k i.i.d. trials."
     },
     {
-      "id": "terminal-bench-4-1-cost",
-      "publisher": "Terminal-Bench",
-      "title": "Terminal-Bench 4.1 (news)",
-      "url": "https://www.tbench.ai/news/terminal-bench-4-1",
-      "accessed": "2026-12-28",
-      "tier": "official-blog",
-      "quote": "totalled $116k in inference cost."
-    },
-    {
       "id": "terminal-bench-agents",
       "publisher": "Harbor — Terminal-Bench GitHub repository",
       "title": "harbor-framework/terminal-bench-1 README",
@@ -1124,6 +1124,15 @@
       "accessed": "2026-12-28",
       "tier": "official-repo",
       "quote": "Terminal-Bench is the benchmark for testing AI agents in real terminal environments."
+    },
+    {
+      "id": "terminal-bench-leaderboard-setup-cost",
+      "publisher": "Harbor — Terminal-Bench GitHub repository",
+      "title": "terminal-bench leaderboard/SETUP.md — metrics contract (token and cost totals)",
+      "url": "https://github.com/harbor-framework/terminal-bench/blob/main/leaderboard/SETUP.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "The token / cost / duration figures are aggregates over every trial in the submission (disqualified trials included - they still consumed resources; disqualification only zeroes a trial's reward in accuracy and pass@k)."
     },
     {
       "id": "terminal-bench-license",

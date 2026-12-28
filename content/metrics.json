@@ -27,11 +27,12 @@
       "source_ids": [
         "lighteval-package-reference-passatk",
         "passk-chen-arxiv-abstract",
+        "passk-chen-html-solved",
         "passk-chen-paper",
         "taubench-paper-passk-formula"
       ],
       "evidence": {
-        "definition": "passk-chen-paper",
+        "definition": "passk-chen-html-solved",
         "formula": "passk-chen-paper"
       },
       "last_verified": "2026-12-28"
@@ -101,7 +102,7 @@
         "terminal-bench"
       ],
       "source_ids": [
-        "agentdojo-inspect-evals-utility",
+        "agentdojo-arxiv-html-benign-utility",
         "inspect-scorer-reference-accuracy",
         "lighteval-metric-list-accuracy",
         "taubench-paper-pass1",
@@ -561,7 +562,7 @@
         "langfuse-cost-tracking",
         "mlflow-token-cost",
         "promptfoo-expected-cost",
-        "terminal-bench-4-1-cost",
+        "terminal-bench-leaderboard-setup-cost",
         "weave-what-is-weave-cost"
       ],
       "evidence": {

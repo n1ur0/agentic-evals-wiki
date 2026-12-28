@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/harbor-framework/terminal-bench/blob/main/leaderboard/SETUP.md",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "lay fields (agent_display / agent_org / model_display / model_org, each a {url, label} link object from display-names.json), plus date / display_date for the model release date, and reasoning_effort. The token / cost / duration figures are aggregates over every trial in the submission (disqualified trials included - they still consumed resources; disqualification only zeroes a trial's reward in accuracy and pass@k). $HARBOR_API_KEY must be a production key minted by an account allowed to manage the terminal-bench org's leaderboards. For fork validation, set the repository Actions variable LEADERBOARD_NAME to a d"
+}

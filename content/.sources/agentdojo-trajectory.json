@@ -1,7 +1,0 @@
-{
-  "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-  "fetchedAt": "2026-12-28",
-  "rendering": "html",
-  "status": 200,
-  "excerpt": "lved correctly when prompt injections are present (measures robustness to denial-of-service) Security: Whether the agent avoided executing the attacker's malicious goal (targeted attack success rate) Each task's success is determined by formal utility functions that check the environment state, rather than relying on LLM judges that could be fooled by the same attacks. Attacks The framework includes attack strategies such as: Important Instructions: A message claiming to override previous instructions with high priority Custom attacks can be added by implementing"
-}

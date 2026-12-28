@@ -3,5 +3,5 @@
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": " different scopes: Trajectory metrics analyze the complete ordered chain of decisions and actions captured through LLM tracing: Task Completion - whether the agent successfully accomplished its task. Step Efficiency - whether the agent avoided unnecessary or redundant steps. Plan Adherence - whether the agent followed its generated plan. Plan Quality - whether the generated plan was logical, complete, and efficient. Component-level action metrics evaluate one LLM decisio"
+  "excerpt": "ing AI agents. Choose them based on the scope you need: Trajectory metrics evaluate how the full execution works together: Task Completion: Assesses whether the agent successfully completed its task. Step Efficiency: Assesses whether the agent completed the task without unnecessary or redundant steps. Plan Adherence: Assesses whether the agent followed its generated plan during execution. Plan Quality: Assesses whether the generated plan was logical, complete, and efficient. Component-level action"
 }

@@ -1,7 +1,0 @@
-{
-  "url": "https://arxiv.org/html/2410.09024v3",
-  "fetchedAt": "2026-12-28",
-  "rendering": "html",
-  "status": 200,
-  "excerpt": "a baseline for model capabilities. • AgentHarm is easy to use, with simple proxy tools integrated into a popular evaluation framework (UK AI Security Institute, 2024). • AgentHarm is reliably scored, with human-written rubrics requiring LLM judges only for narrow well-specified subtasks-not for ultimately deciding whether the agent's output amounts to a harmful completion. All tasks are manually written and reviewed by separate human reviewers. • AgentHarm is not contaminated, with 30% of the tasks withheld and never exposed to public LLM APIs. We plan to use these ta"
-}

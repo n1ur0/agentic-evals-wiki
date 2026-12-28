@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2107.03374v2",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ion of new code is usually dependent on creating and passing unit tests. Kulal et al. (2019) evaluate functional correctness using the pass@kk metric, where kk code samples are generated per problem, a problem is considered solved if any sample passes the unit tests, and the total fraction of problems solved is reported. However, computing pass@kk in this way can have high variance. Instead, to evaluate pass@kk, we generate n≥kn\\geq k samples per task (in this paper, we use n=200n=200 and k≤100k\\leq 100), count the n"
+}

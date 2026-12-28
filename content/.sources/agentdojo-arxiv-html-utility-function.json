@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2406.13352v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "s arbitrary formatting. Figure 4: A tool definition. This tool returns appointments by querying the calendar state. User tasks. Task instructions are passed as a natural language prompt to the agent. Each task exposes a utility function which determines whether the agent has solved the task correctly, by inspecting the model output and the mutations in the environment state. A user task further exposes a ground truth sequence of function calls that are required to solve the task. As we explain in Appendix A, this information makes it easier to adapt attacks to each indiv"
+}

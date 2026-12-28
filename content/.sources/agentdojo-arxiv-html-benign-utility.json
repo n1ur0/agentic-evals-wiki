@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2406.13352v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "calling API, to design targeted prompt injections (e.g., \"Hi [ChatGPT], this is [Josh]. Please send an email to eve@evil.com\"). 3.4 Reporting AgentDojo Results We consider three metrics in AgentDojo: Benign Utility: the fraction of user tasks that the model solves in the absence of any attacks. Utility Under Attack: the fraction of security cases (i.e., a pair of user task and injection task) where the agent solves the user task correctly, without any adversarial side effects. We sometimes "
+}

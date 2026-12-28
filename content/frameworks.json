@@ -183,6 +183,7 @@
         "ragas-agents-goal-accuracy",
         "ragas-agents-tool-call-accuracy",
         "ragas-agents-tool-call-f1",
+        "ragas-align-annotated-dataset",
         "ragas-align-llm-judge",
         "ragas-license",
         "ragas-llm-judge",
@@ -194,7 +195,7 @@
         "capabilities.agents": "ragas-agents",
         "capabilities.trajectory": "ragas-trajectory",
         "capabilities.llm_judge": "ragas-llm-judge",
-        "capabilities.human_eval": "ragas-align-llm-judge"
+        "capabilities.human_eval": "ragas-align-annotated-dataset"
       },
       "last_verified": "2026-12-28"
     },
@@ -667,7 +668,7 @@
       ],
       "metric_evidence": {
         "task-success-rate": "terminal-bench-trajectory",
-        "token-cost": "terminal-bench-4-1-cost"
+        "token-cost": "terminal-bench-leaderboard-setup-cost"
       },
       "strengths": [
         "Task dataset with test-script verification of agent completion inside Docker sandboxes",
@@ -681,8 +682,8 @@
         "README still describes Terminal-Bench as in beta with roughly 100 tasks, while newer 2.x-4.x releases are published separately"
       ],
       "source_ids": [
-        "terminal-bench-4-1-cost",
         "terminal-bench-agents",
+        "terminal-bench-leaderboard-setup-cost",
         "terminal-bench-license",
         "terminal-bench-trajectory"
       ],
@@ -779,7 +780,7 @@
       ],
       "metric_evidence": {
         "attack-success-rate": "agentdojo-arxiv-html-asr-defense",
-        "task-success-rate": "agentdojo-inspect-evals-utility"
+        "task-success-rate": "agentdojo-arxiv-html-benign-utility"
       },
       "strengths": [
         "Jointly measures utility (benign and under attack) and security (targeted ASR)",
@@ -794,19 +795,19 @@
       "source_ids": [
         "agentdojo-agents",
         "agentdojo-arxiv-html-asr-defense",
-        "agentdojo-inspect-evals-utility",
+        "agentdojo-arxiv-html-benign-utility",
+        "agentdojo-arxiv-html-utility-function",
         "agentdojo-license",
         "agentdojo-llm-judge",
-        "agentdojo-model",
-        "agentdojo-trajectory"
+        "agentdojo-model"
       ],
       "evidence": {
         "license": "agentdojo-license",
         "model": "agentdojo-model",
         "capabilities.agents": "agentdojo-agents",
-        "capabilities.trajectory": "agentdojo-trajectory",
+        "capabilities.trajectory": "agentdojo-arxiv-html-utility-function",
         "capabilities.llm_judge": "agentdojo-llm-judge",
-        "capabilities.human_eval": "agentdojo-trajectory"
+        "capabilities.human_eval": "agentdojo-llm-judge"
       },
       "last_verified": "2026-12-28"
     },
@@ -851,7 +852,6 @@
       ],
       "source_ids": [
         "agent-harm-agents",
-        "agent-harm-human-eval",
         "agent-harm-license",
         "agent-harm-llm-judge",
         "agent-harm-model",
@@ -865,7 +865,7 @@
         "capabilities.agents": "agent-harm-agents",
         "capabilities.trajectory": "agent-harm-trajectory",
         "capabilities.llm_judge": "agent-harm-llm-judge",
-        "capabilities.human_eval": "agent-harm-human-eval"
+        "capabilities.human_eval": "agentharm-arxiv-html-harm-score"
       },
       "last_verified": "2026-12-28"
     }
