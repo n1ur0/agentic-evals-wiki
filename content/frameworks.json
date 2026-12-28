@@ -402,6 +402,16 @@
         "capabilities.llm_judge": "arize-phoenix-llm-judge",
         "capabilities.human_eval": "arize-phoenix-human-eval"
       },
+      "conflicts": [
+        {
+          "field": "license",
+          "source_ids": [
+            "arize-phoenix-open-source-claim",
+            "arize-phoenix-license"
+          ],
+          "note": "The docs page says \"Phoenix is an open-source platform to trace, evaluate, and improve AI agents.\"; the repository LICENSE file quotes Elastic License 2.0 (ELv2), which is source-available, not OSI-approved. The catalogue records license as Elastic-2.0."
+        }
+      ],
       "last_verified": "2026-12-28"
     },
     {
