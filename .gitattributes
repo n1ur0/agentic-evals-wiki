@@ -1,0 +1,3 @@
+# Force LF in the working tree. toolsVersion() hashes raw tools/*.mjs bytes;
+# core.autocrlf=true would otherwise smudge them to CRLF on clone and change dist/manifest.json.
+* text=auto eol=lf
