@@ -1,0 +1,7 @@
+{
+  "url": "https://www.ragas.io/",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Adopt AI as fast as it improves. AI gets good at anything it can verify. Ragas is the open-source library that makes your application verifiable: define what good looks like, see where you fall short, and let your coding agents close the gap. Read the docs 01 Define good. Write down what good and bad look like for your application, as metrics and test cases you can run. from ragas.metrics.collections import ( Faithfulness, ContextRecall, "
+}

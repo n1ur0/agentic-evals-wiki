@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2601.11868v1",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "and comprehensive tests for verification. We show that frontier models and agents score less than 65% on the benchmark and conduct an error analysis to identify areas for model and agent improvement. We publish the dataset and evaluation harness to assist developers and researchers in future work at tbench.ai. 1 Introduction As AI agents gain the abilities to operate autonomously over long time horizons (Kwa et al., 2025), complete complex tasks (Ghareeb et al., 2025), and function in high-risk and valuab"
+}

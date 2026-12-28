@@ -187,11 +187,12 @@
         "ragas-align-llm-judge",
         "ragas-license",
         "ragas-llm-judge",
+        "ragas-model",
         "ragas-trajectory"
       ],
       "evidence": {
         "license": "ragas-license",
-        "model": "ragas-license",
+        "model": "ragas-model",
         "capabilities.agents": "ragas-agents",
         "capabilities.trajectory": "ragas-trajectory",
         "capabilities.llm_judge": "ragas-llm-judge",
@@ -396,7 +397,7 @@
       ],
       "evidence": {
         "license": "arize-phoenix-license",
-        "model": "arize-phoenix-license",
+        "model": "arize-phoenix-open-source-claim",
         "capabilities.agents": "arize-phoenix-agents",
         "capabilities.trajectory": "arize-phoenix-trajectory",
         "capabilities.llm_judge": "arize-phoenix-llm-judge",
@@ -412,7 +413,7 @@
           "note": "The docs page says \"Phoenix is an open-source platform to trace, evaluate, and improve AI agents.\"; the repository LICENSE file quotes Elastic License 2.0 (ELv2), which is source-available, not OSI-approved. The catalogue records license as Elastic-2.0."
         }
       ],
-      "evidence_note": "trajectory=false is indirect: none of the 729 URLs in the Phoenix docs sitemap or its llms.txt documents a trajectory-level evaluator. 'trajectory' appears only in the ATIF upload and Harbor pages, where an agent trajectory is stored as a trace and the Harbor verifier's reward becomes the evaluation; the trace-level evaluation cookbook entry redirects to the docs home. The cited Harbor line shows Phoenix storing runs, rewards and traces while the verifier grades.",
+      "evidence_note": "trajectory=false is indirect: none of the 729 URLs in the Phoenix docs sitemap or its llms.txt documents a trajectory-level evaluator. 'trajectory' appears only in the ATIF upload and Harbor pages, where an agent trajectory is stored as a trace and the Harbor verifier's reward becomes the evaluation; the trace-level evaluation cookbook entry redirects to the docs home. The cited Harbor line shows Phoenix storing runs, rewards and traces while the verifier grades. model=open-core cites the docs' open-source claim; ELv2 is source-available and Arize AX is the managed product.",
       "last_verified": "2026-12-28"
     },
     {
@@ -700,11 +701,12 @@
         "terminal-bench-agents",
         "terminal-bench-leaderboard-setup-cost",
         "terminal-bench-license",
+        "terminal-bench-model",
         "terminal-bench-trajectory"
       ],
       "evidence": {
         "license": "terminal-bench-license",
-        "model": "terminal-bench-license",
+        "model": "terminal-bench-model",
         "capabilities.agents": "terminal-bench-agents",
         "capabilities.trajectory": "terminal-bench-trajectory",
         "capabilities.llm_judge": "terminal-bench-trajectory",

@@ -1485,6 +1485,24 @@
       "accessed": "2026-12-28",
       "tier": "official-blog",
       "quote": "They compare the agent’s actual tool path against the one you expected."
+    },
+    {
+      "id": "ragas-model",
+      "publisher": "Ragas — official website",
+      "title": "Ragas · Adopt AI as fast as it improves",
+      "url": "https://www.ragas.io/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Ragas is the open-source library that makes your application verifiable: define what good looks like, see where you fall short, and let your coding agents close the gap."
+    },
+    {
+      "id": "terminal-bench-model",
+      "publisher": "arXiv — Merrill et al. (Stanford, Laude Institute, Anthropic)",
+      "title": "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (arXiv:2601.11868v1, full text)",
+      "url": "https://arxiv.org/html/2601.11868v1",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We publish the dataset and evaluation harness to assist developers and researchers in future work at tbench.ai"
     }
   ]
 }
