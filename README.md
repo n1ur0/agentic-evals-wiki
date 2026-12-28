@@ -1,5 +1,7 @@
 serve it: npx http-server dist
 
+Deployed: https://n1ur0.github.io/agentic-evals-wiki/ (from 4fe3cf9, GitHub Pages, 2026-12-28)
+
 Open `dist/index.html` from disk (`file://`). The page is styled by the linked stylesheet, and every internal link is a relative path ending in `index.html`, so it resolves without a server.
 
 `python3 -m http.server`, started inside `dist/`, returns 200 for deep links and its own 404 body (`Error code: 404`, `File not found`) for unknown paths — not `404.html`. Unknown paths serve `404.html` only under `npx http-server dist`.
