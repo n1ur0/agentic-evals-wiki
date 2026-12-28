@@ -235,7 +235,7 @@ test('build honours WIKI_DIST_DIR and leaves the real dist/ byte-identical', { t
   }
 })
 
-test('sources page documents the PDF pdftotext-only / no-browser-Ctrl-F limitation', () => {
+test('sources page documents the PDF pdftotext-only limitation and does not match /offer no Ctrl-F/', () => {
   const { data } = dataset()
   const withoutPdf = page(renderAll(data, opts), 'sources/index.html')
   assert.doesNotMatch(withoutPdf, /pdftotext|Ctrl-F/, 'no PDF note when no source excerpt is a PDF')

@@ -111,33 +111,14 @@ function aggregateFetched(records, excerpts, kind) {
   return maxFetched(ids, excerpts)
 }
 
-// "open source" in an official quote is not a claim about this framework.
-// Probed on the shipped catalogue: bedrock-agentcore-evaluations has no
-// limitation matching /sources disagree/i. The aside fired because
-// aws-agentcore-third-party-evaluators ("DeepEval and AutoEval are open
-// source evaluators") matched /\bopen[-\s]?source\b/i and evidence.model
-// (the pricing page) did not. A text match cannot tell that subject apart,
-// so the note is gated on the licence evidence only: evidence.license must
-// quote a non-OSI licence (Elastic License / ELv2, the Phoenix shape) and a
-// different official cited quote must say "open-source". An explicit
-// conflicts: [{ field, source_ids, note }] field is not in the schema.
-const NON_OSI_LICENCE = /\b(?:elastic license|elv2)\b/i
+// Rendered asides come only from framework.conflicts. A field that names the
+// record itself (id, source_ids, conflicts) is a valid path for the validator
+// and is not a claim about catalogue content, so those entries are skipped.
+export const CONFLICT_META_FIELDS = new Set(['id', 'source_ids', 'conflicts'])
 
-export function disagreement(fw, byIdMap) {
-  if (fw.model === 'open-source') return []
-  const license = byIdMap.get(fw.evidence && fw.evidence.license)
-  if (!license || !String(license.tier || '').startsWith('official-')) return []
-  if (!NON_OSI_LICENCE.test(license.quote || '')) return []
-  const saysOpen = (s) => /\bopen[-\s]?source\b/i.test(s.quote || '')
-  if (saysOpen(license)) return []
-  const openClaims = (fw.source_ids || [])
-    .map((id) => byIdMap.get(id))
-    .filter((s) => s && s.id !== license.id && String(s.tier || '').startsWith('official-') && saysOpen(s))
-  if (openClaims.length === 0) return []
-  const picked = new Map()
-  for (const s of openClaims) picked.set(s.id, s)
-  picked.set(license.id, license)
-  return [...picked.values()].sort(byId)
+export function conflictEntries(fw) {
+  const entries = Array.isArray(fw && fw.conflicts) ? fw.conflicts : []
+  return entries.filter((entry) => entry && typeof entry === 'object' && !CONFLICT_META_FIELDS.has(entry.field))
 }
 
 function shell({ title, fromFile, cssFile, current, crumbs, main, fetched }) {
@@ -359,11 +340,13 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
         return `<li><a href="${esc(relHref(file, `metrics/${id}/index.html`))}">${esc(metric.name)}</a>${sourceBits(s)}</li>`
       })
       .join('')
-    const conflict = disagreement(fw, sourceById)
-      .map((s) => pack(s.id))
-    const conflictHtml = conflict.length
-      ? `<aside class="conflict"><p class="conflict-note">sources disagree</p>${conflict.map((s) => sourceBits(s)).join('')}</aside>`
-      : ''
+    const conflictHtml = conflictEntries(fw).map((entry) => {
+      const links = entry.source_ids.map((id) => {
+        const s = pack(id)
+        return `<p><a class="source-link" href="${esc(s.url)}">source: ${esc(s.title)}</a></p>`
+      }).join('')
+      return `<aside class="conflict"><p class="conflict-note">Sources disagree</p><p>${esc(entry.note)}</p>${links}</aside>`
+    }).join('')
     const cited = [...fw.source_ids]
       .sort()
       .map((id) => {

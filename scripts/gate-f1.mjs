@@ -4,6 +4,7 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { checkDist } from './links.mjs'
+import { conflictEntries } from '../src/render.mjs'
 
 const root = process.cwd()
 const dist = path.join(root, 'dist')
@@ -64,15 +65,33 @@ const plainRel = existsSync(path.join(dist, 'metrics', 'task-success', 'index.ht
   ? 'metrics/task-success/index.html'
   : 'metrics/task-completion/index.html'
 const plain = readHtml(plainRel)
-if (!phoenix.includes('sources disagree')) fail('phoenix missing sources disagree')
 if (!phoenix.includes('open-source platform')) fail('phoenix missing open-source claim')
 if (!phoenix.includes('Elastic License 2.0')) fail('phoenix missing license claim')
 if (!phoenix.includes('class="fact-license"')) fail('phoenix license row hidden')
-// Whitelist, not a blacklist of known false conflicts. The only honest
-// disagreement on the shipped catalogue is Phoenix (docs vs Elastic License 2.0).
-const conflictPages = htmlFiles.filter((rel) => readHtml(rel).includes('class="conflict"'))
-if (conflictPages.length !== 1 || conflictPages[0] !== 'frameworks/arize-phoenix/index.html') {
-  fail(`conflict pages [${conflictPages.join(', ')}], expected [frameworks/arize-phoenix/index.html]`)
+// Derived from the catalogue, not a hard-coded id. A page is a conflict page
+// when its framework has at least one renderable conflicts entry (non-empty
+// array, field not id / source_ids / conflicts). Zero pages and one page both pass.
+const contentDir = path.resolve(root, process.env.WIKI_CONTENT_DIR || 'content')
+const catalogue = JSON.parse(readFileSync(path.join(contentDir, 'frameworks.json'), 'utf8'))
+const catalogueFrameworks = Array.isArray(catalogue) ? catalogue : (catalogue.frameworks || [])
+const expectedConflict = catalogueFrameworks
+  .filter((fw) => conflictEntries(fw).length > 0)
+  .map((fw) => `frameworks/${fw.id}/index.html`)
+  .sort()
+const conflictPages = htmlFiles.filter((rel) => readHtml(rel).includes('class="conflict"')).sort()
+const conflictLine = `conflict pages [${conflictPages.join(', ') || 'none'}]`
+console.log(conflictLine)
+if (conflictPages.join('|') !== expectedConflict.join('|')) {
+  fail(`${conflictLine}, expected [${expectedConflict.join(', ') || 'none'}]`)
+}
+for (const rel of expectedConflict) {
+  const html = readHtml(rel)
+  const id = rel.split('/')[1]
+  const fw = catalogueFrameworks.find((item) => item.id === id)
+  const want = conflictEntries(fw).length
+  const got = (html.match(/<aside class="conflict">/g) || []).length
+  if (got !== want) fail(`${rel} asides ${got}, expected ${want}`)
+  if (!html.includes('>Sources disagree<')) fail(`${rel} missing Sources disagree heading`)
 }
 // Null fields are omitted, not printed. AgentHarm's website is set in the shipped catalogue, so that row may show.
 const nullPages = htmlFiles.filter((rel) => />null<|>undefined</.test(readHtml(rel)))

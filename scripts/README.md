@@ -38,3 +38,7 @@ Not measured, on purpose:
 - pseudo-elements on pages that are not in the route-type sample
 
 Rows are stored in `qa/f1/contrast.json` under names starting with `pseudo `.
+
+## Conflict pages
+
+The expected set is derived at gate time from `frameworks.json` in `WIKI_CONTENT_DIR` (default `content/`), the same directory the build reads. A framework is a conflict page when `conflictEntries` in `src/render.mjs` returns at least one entry: `conflicts` is a non-empty array, and entries whose `field` is `id`, `source_ids`, or `conflicts` are ignored and do not count. The gate expects `class="conflict"` on exactly `frameworks/<id>/index.html` for those ids, one `<aside>` per remaining entry, and no other page. An empty set (no framework carries a renderable entry) and a one-page set both pass. The line `conflict pages [...]` is printed before the axe run.
