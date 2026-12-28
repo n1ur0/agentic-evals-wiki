@@ -38,3 +38,29 @@ test("version.mjs CLI prints the hash", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout.trim(), toolsVersion());
 });
+
+test("toolsVersion hashes LF, CRLF and a leading BOM to the same digest", () => {
+  const dir = mkdtempSync(join(tmpdir(), "wiki-version-eol-"));
+  const lf = "export const a = 1;\nexport const b = 2;\n";
+  try {
+    writeFileSync(join(dir, "a.mjs"), lf);
+    const expected = toolsVersion(dir);
+
+    writeFileSync(join(dir, "a.mjs"), lf.replaceAll("\n", "\r\n"));
+    assert.equal(toolsVersion(dir), expected);
+
+    writeFileSync(join(dir, "a.mjs"), `\uFEFF${lf}`);
+    assert.equal(toolsVersion(dir), expected);
+
+    writeFileSync(join(dir, "a.mjs"), Buffer.concat([
+      Buffer.from([0xef, 0xbb, 0xbf]),
+      Buffer.from(lf.replaceAll("\n", "\r\n"), "utf8"),
+    ]));
+    assert.equal(toolsVersion(dir), expected);
+
+    const rawCrlf = createHash("sha256").update(lf.replaceAll("\n", "\r\n")).digest("hex");
+    assert.notEqual(rawCrlf, expected);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
