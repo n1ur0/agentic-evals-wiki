@@ -8,6 +8,8 @@ node scripts/gate-f1.mjs
 
 Evidence is written to `qa/f1/` (gitignored). Exit 0 prints `GATE OK`.
 
+The judge-service kind page is empty in the fixture ("0 entries" and a link reading "All frameworks") and populated in the shipped catalogue (at least two entries, including `microsoft-foundry` and `bedrock-agentcore-evaluations`, and no "0 entries" claim). The gate accepts either shape.
+
 ## Focus before axe
 
 `a.skip` sits off-screen (`transform: translateY(-200%)`) until `:focus`, when it covers the header brand. axe-core then reports a `color-contrast` incomplete on `.home-mark` ("overlapped by another element") even though that link's own contrast is fine. ROOT2 focused `a.skip` — `document.querySelector('main a, a')` matches it, because the skip link is the first `<a>` — before `axe.run`, and recorded 93 of those incompletes.

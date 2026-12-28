@@ -29,7 +29,7 @@ function relOf(file) {
 function routeType(rel) {
   if (rel === 'index.html') return 'home'
   if (rel === 'frameworks/index.html') return 'frameworks-index'
-  if (rel === 'frameworks/kind/judge-service/index.html') return 'kind-empty'
+  if (rel === 'frameworks/kind/judge-service/index.html') return 'kind-judge-service'
   if (rel === 'frameworks/kind/eval-framework/index.html') return 'kind'
   if (rel === 'frameworks/arize-phoenix/index.html') return 'framework-conflict'
   if (rel === 'frameworks/agent-harm/index.html') return 'framework-nulls'
@@ -58,7 +58,7 @@ if (linkProblems.length) fail(`link check ${linkProblems.length}`)
 
 const phoenix = readHtml('frameworks/arize-phoenix/index.html')
 const harm = readHtml('frameworks/agent-harm/index.html')
-const empty = readHtml('frameworks/kind/judge-service/index.html')
+const judgeKind = readHtml('frameworks/kind/judge-service/index.html')
 const formula = readHtml('metrics/pass-at-k/index.html')
 // Fixture catalogue uses task-success; the shipped catalogue's null-formula metric is task-completion.
 const plainRel = existsSync(path.join(dist, 'metrics', 'task-success', 'index.html'))
@@ -75,7 +75,17 @@ const nullPages = htmlFiles.filter((rel) => />null<|>undefined</.test(readHtml(r
 if (nullPages.length) fail(`rendered null: ${nullPages.join(', ')}`)
 if (harm.includes('sources disagree')) fail('agent-harm false conflict')
 if (promptfoo.includes('sources disagree')) fail('promptfoo false conflict')
-if (!empty.includes('0 entries') || !empty.includes('All frameworks')) fail('empty kind')
+// Fixture catalogue: empty judge-service kind, with a way back to the index.
+// Shipped v2 catalogue: two evidenced entries (no "0 entries" claim).
+const judgeEntries = (judgeKind.match(/<article class="entry">/g) || []).length
+if (judgeEntries === 0) {
+  if (!judgeKind.includes('0 entries') || !judgeKind.includes('All frameworks')) fail('empty kind')
+} else {
+  if (judgeKind.includes('0 entries')) fail('judge-service claims 0 entries while listing frameworks')
+  if (judgeEntries < 2) fail(`judge-service entries ${judgeEntries}, expected 0 or >= 2`)
+  if (!judgeKind.includes('bedrock-agentcore-evaluations/index.html')) fail('judge-service missing bedrock-agentcore-evaluations')
+  if (!judgeKind.includes('microsoft-foundry/index.html')) fail('judge-service missing microsoft-foundry')
+}
 if (!formula.includes('class="formula"')) fail('formula hidden')
 if (plain.includes('class="formula"')) fail('null formula shown')
 // "pdftotext-verified" on the Sources page is the PDF note, not a leaked last_verified field.
