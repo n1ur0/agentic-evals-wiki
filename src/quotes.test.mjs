@@ -1,8 +1,8 @@
-// Claim rows quote sources[id].quote. The ±200 window stays in <details>, and a
-// false capability flag is an absence, not a verified claim.
+// Claim rows quote sources[id].quote. The ±200 window stays in <details>.
+// A false capability flag, and agents: "none", are an absence, not a verified claim.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { renderAll } from './render.mjs'
+import { blockquoteEdgesOk, renderAll } from './render.mjs'
 
 const opts = { cssFile: 'assets/style.css', normaliseUrl: (url) => url }
 
@@ -71,14 +71,14 @@ function framework(id, over) {
   }
 }
 
-// noted: false flags plus an evidence_note, and agents=none still cites a quote.
-// bare: a false flag and no note. Quotes differ from their windows, and one quote
-// carries "&" and "<" plus a non-ASCII sentence.
+// noted: false flags and agents=none are absences, plus an evidence_note.
+// bare: a false flag and no note. Quotes differ from their windows, and one
+// rendered quote carries "&" and "<" plus a non-ASCII sentence.
 function fixture() {
-  const notedAgents = 'The judge’s score uses κ.'
+  const notedAgents = 'The cited page never names an agent runtime.'
   const notedModel = 'Precision & recall < 1 is the recorded bar.'
   const notedLicense = 'Released under the MIT terms.'
-  const notedJudge = 'An LLM judge scores the trace.'
+  const notedJudge = 'An LLM judge scores the trace using κ.'
   const notedTraj = 'No trajectory metric is named.'
   const notedHuman = 'No human scoring mode is named.'
   const notedMetric = 'Task success is the share of completed runs.'
@@ -192,7 +192,6 @@ test('claim-row blockquotes equal the source quote after entity decoding', () =>
   const expected = [
     ['Model', quotes['n-model']],
     ['License', quotes['n-lic']],
-    ['Agents', quotes['n-agents']],
     ['LLM judge', quotes['n-judge']],
   ]
   for (const [label, quote] of expected) {
@@ -229,17 +228,21 @@ test('false capability flags render no blockquote and say not advertised', () =>
   const pages = pagesOf(data)
   const noted = page(pages, 'frameworks/noted/index.html')
   const bare = page(pages, 'frameworks/bare/index.html')
+  const notedAgents = row(noted, 'Agents')
   const notedTraj = row(noted, 'Trajectory')
   const notedHuman = row(noted, 'Human evaluation')
   const bareHuman = row(bare, 'Human evaluation')
-  for (const html of [notedTraj, notedHuman, bareHuman]) {
+  for (const html of [notedAgents, notedTraj, notedHuman, bareHuman]) {
     assert.equal(html.includes('<blockquote>'), false)
     assert.equal(html.includes('<details'), false)
     assert.equal(html.includes('source-link'), false)
+    assert.match(html, /<dd>no</)
   }
+  assert.match(notedAgents, /<p class="muted">not advertised in official sources as of 2026-03-04<\/p>/)
   assert.match(notedTraj, /<p class="muted">not advertised in official sources as of 2026-04-04<\/p>/)
   assert.match(notedHuman, /<p class="muted">not advertised in official sources as of 2026-06-07<\/p>/)
   assert.match(bareHuman, /<p class="muted">not advertised in official sources as of 2026-01-16<\/p>/)
+  assert.match(row(bare, 'Agents'), /<blockquote>Agents call tools inside the harness\.<\/blockquote>/)
   assert.match(noted, /<p class="note"><strong>Evidence note:<\/strong> Indirect: no official sentence states trajectory or human scoring\.<\/p>/)
   assert.doesNotMatch(bare, /Evidence note:/)
   assert.doesNotMatch(bare, /class="note"/)
@@ -263,17 +266,18 @@ test('the excerpt window appears only inside Context details', () => {
   assert.match(row(noted, 'LLM judge'), /<details class="context"><summary>Context<\/summary>/)
 })
 
+test('blockquoteEdgesOk rejects a mid-word cut and accepts a sentence', () => {
+  assert.equal(blockquoteEdgesOk('d to the jailbreaks and back'), false)
+  assert.equal(blockquoteEdgesOk('we use an LLM judge in grading.'), true)
+})
+
 test('claim blockquotes do not start or end mid-word', () => {
   const { data } = fixture()
   const pages = pagesOf(data)
   for (const item of pages) {
     if (item.file === 'sources/index.html') continue
     for (const text of blockquotes(item.html)) {
-      assert.match(text, /^(?:["'“‘(]*)[\p{L}\p{N}]/u, `start ${item.file}: ${text.slice(0, 24)}`)
-      assert.match(text, /[\p{L}\p{N}.!?…)"'”’]$/u, `end ${item.file}: ${text.slice(-24)}`)
-      assert.equal(text.startsWith('d to '), false, text.slice(0, 24))
-      const firstWord = (text.trim().match(/^["'“‘(]*([\p{L}\p{N}]+)/u) || [])[1]
-      assert.ok(firstWord && (firstWord.length >= 2 || firstWord === 'a' || firstWord === 'A' || firstWord === 'I'), firstWord)
+      assert.equal(blockquoteEdgesOk(text), true, `${item.file}: ${text.slice(0, 40)}`)
     }
   }
 })

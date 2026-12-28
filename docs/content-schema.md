@@ -31,11 +31,10 @@ Rendered markup: a present note renders as
 no note markup is emitted at all.
 
 A capability flag that is boolean `false` (trajectory, llm_judge, human_eval)
-is not a verified claim. Its row shows `no` and
+or `agents: none` is not a verified claim. Its row shows `no` and
 `<p class="muted">not advertised in official sources as of YYYY-MM-DD</p>`,
 using that flag's evidence source `fetchedAt` (the day). It has no
-blockquote, no context window, and no source link. `agents: none` is a
-string value, not `false`, so it still quotes its source. The evidence note,
+blockquote, no context window, and no source link. The evidence note,
 when present, stays once in the Capabilities section beside those rows.
 
 Every other claim (model, licence, a truthy capability, a metric on the

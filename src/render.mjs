@@ -46,6 +46,9 @@ const EDGE_WORD = /[\p{L}\p{N}]/u
 // A claim blockquote is a whole quote, not a ±200 cut. The first token starts
 // a word (length >= 2, a single A/a/I, or a single capital before a hyphen, as
 // in "G-Eval"); the last character ends a word or a sentence.
+// Conservative on purpose: a real quote that ends in "," or "[1]", or that
+// starts "e.g." / "e-mail", is reported as a mid-word edge. That is a false
+// red at freeze, never a false green. Refine in a later wave.
 export function blockquoteEdgesOk(text) {
   const t = String(text ?? '').trim()
   if (!t) return false
@@ -367,7 +370,8 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
     const capHtml = caps
       .map(([name, value, key]) => {
         const src = pack(fw.evidence[key])
-        if (value === false) return absentFlag(name, src)
+        // Boolean false and agents: "none" are absences, not verified claims.
+        if (value === false || value === 'none') return absentFlag(name, src)
         const shown = value === true ? 'yes' : value
         return `<div class="claim"><dt>${esc(name)}</dt><dd>${esc(shown)}${sourceBits(src)}</dd></div>`
       })

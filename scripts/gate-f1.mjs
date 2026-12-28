@@ -100,12 +100,12 @@ for (const rel of expectedConflict) {
 // Null fields are omitted, not printed. AgentHarm's website is set in the shipped catalogue, so that row may show.
 const nullPages = htmlFiles.filter((rel) => />null<|>undefined</.test(readHtml(rel)))
 if (nullPages.length) fail(`rendered null: ${nullPages.join(', ')}`)
-// license: null must not render an empty licence row. The two judge services also have repo: null.
-for (const rel of [
-  'frameworks/agent-harm/index.html',
-  'frameworks/microsoft-foundry/index.html',
-  'frameworks/bedrock-agentcore-evaluations/index.html',
-]) {
+// license: null must not render a licence row. Which ids are null comes from
+// the catalogue: agent-harm is MIT, so a hard-coded id list false-fails.
+for (const fw of catalogueFrameworks) {
+  if (fw.license != null) continue
+  const rel = `frameworks/${fw.id}/index.html`
+  if (!htmlFiles.includes(rel)) continue
   if (/class="[^"]*\bfact-license\b/.test(readHtml(rel))) fail(`${rel} renders a licence row for a null licence`)
 }
 for (const rel of [
@@ -179,7 +179,7 @@ function claimQuotes(fw, sourceById) {
     ['capabilities.human_eval', fw.capabilities && fw.capabilities.human_eval],
   ]
   for (const [key, value] of caps) {
-    if (value === false) continue
+    if (value === false || value === 'none') continue
     if (evidence[key]) push(evidence[key])
   }
   for (const id of [...(fw.metric_ids || [])].sort()) {
@@ -188,35 +188,34 @@ function claimQuotes(fw, sourceById) {
   return out
 }
 
-const sourcesDoc = JSON.parse(readFileSync(path.join(contentDir, 'sources.json'), 'utf8'))
-const catalogueSources = Array.isArray(sourcesDoc) ? sourcesDoc : (sourcesDoc.sources || [])
-const sourceById = new Map(catalogueSources.map((source) => [source.id, source]))
-let quoteExpected = 0
-let quoteMatched = 0
-let midWord = 0
-let chromeHits = 0
-let falseFlags = 0
-let absentLines = 0
-for (const fw of catalogueFrameworks) {
-  const caps = fw.capabilities || {}
-  for (const key of ['trajectory', 'llm_judge', 'human_eval']) {
-    if (caps[key] === false) falseFlags++
+function metricClaimQuotes(metric) {
+  const out = []
+  const push = (id) => {
+    const source = sourceById.get(id)
+    if (!source) {
+      fail(`${metric.id}: missing source ${id}`)
+      return
+    }
+    out.push(source.quote)
   }
-  const rel = `frameworks/${fw.id}/index.html`
-  if (!htmlFiles.includes(rel)) {
-    fail(`${rel} missing for blockquote sweep`)
-    continue
-  }
+  const evidence = metric.evidence || {}
+  if (evidence.definition) push(evidence.definition)
+  if (metric.formula != null && evidence.formula) push(evidence.formula)
+  return out
+}
+
+function sweepClaimBlockquotes(rel, want) {
   const html = readHtml(rel)
-  absentLines += (html.match(/not advertised in official sources as of /g) || []).length
   const texts = [...html.matchAll(/<blockquote>([\s\S]*?)<\/blockquote>/g)].map((match) => decodeEntities(match[1]))
-  const want = claimQuotes(fw, sourceById)
   quoteExpected += want.length
   if (texts.length !== want.length) fail(`${rel} blockquotes ${texts.length}, expected ${want.length}`)
   const n = Math.min(texts.length, want.length)
+  let matched = 0
   for (let i = 0; i < n; i++) {
-    if (texts[i] === want[i]) quoteMatched++
-    else fail(`${rel} blockquote ${i + 1} is not the content quote`)
+    if (texts[i] === want[i]) {
+      quoteMatched++
+      matched++
+    } else fail(`${rel} blockquote ${i + 1} is not the content quote`)
     if (!blockquoteEdgesOk(texts[i])) {
       midWord++
       fail(`${rel} blockquote ${i + 1} mid-word edge: ${JSON.stringify(texts[i].slice(0, 24))} … ${JSON.stringify(texts[i].slice(-24))}`)
@@ -231,10 +230,53 @@ for (const fw of catalogueFrameworks) {
   const outside = html
     .replace(/<div class="claim(?: [^"]*)?">[\s\S]*?<\/div>/g, '')
     .replace(/<li class="claim">[\s\S]*?<\/li>/g, '')
+    .replace(/<section class="claim">[\s\S]*?<\/section>/g, '')
   if (outside.includes('<blockquote>')) fail(`${rel} blockquote outside a claim row`)
+  return matched
+}
+
+const sourcesDoc = JSON.parse(readFileSync(path.join(contentDir, 'sources.json'), 'utf8'))
+const catalogueSources = Array.isArray(sourcesDoc) ? sourcesDoc : (sourcesDoc.sources || [])
+const sourceById = new Map(catalogueSources.map((source) => [source.id, source]))
+let quoteExpected = 0
+let quoteMatched = 0
+let metricExpected = 0
+let metricMatched = 0
+let midWord = 0
+let chromeHits = 0
+let falseFlags = 0
+let absentLines = 0
+for (const fw of catalogueFrameworks) {
+  const caps = fw.capabilities || {}
+  if (caps.agents === 'none') falseFlags++
+  for (const key of ['trajectory', 'llm_judge', 'human_eval']) {
+    if (caps[key] === false) falseFlags++
+  }
+  const rel = `frameworks/${fw.id}/index.html`
+  if (!htmlFiles.includes(rel)) {
+    fail(`${rel} missing for blockquote sweep`)
+    continue
+  }
+  const html = readHtml(rel)
+  absentLines += (html.match(/not advertised in official sources as of /g) || []).length
+  sweepClaimBlockquotes(rel, claimQuotes(fw, sourceById))
+}
+const metricsDoc = JSON.parse(readFileSync(path.join(contentDir, 'metrics.json'), 'utf8'))
+const catalogueMetrics = Array.isArray(metricsDoc) ? metricsDoc : (metricsDoc.metrics || [])
+for (const metric of catalogueMetrics) {
+  const rel = `metrics/${metric.id}/index.html`
+  if (!htmlFiles.includes(rel)) {
+    fail(`${rel} missing for blockquote sweep`)
+    continue
+  }
+  const want = metricClaimQuotes(metric)
+  const before = quoteExpected
+  const matched = sweepClaimBlockquotes(rel, want)
+  metricExpected += quoteExpected - before
+  metricMatched += matched
 }
 if (absentLines !== falseFlags) fail(`not advertised ${absentLines}, false flags ${falseFlags}`)
-const blockquoteLine = `blockquote sweep ${quoteMatched}/${quoteExpected} mid-word ${midWord} chrome ${chromeHits} not-advertised ${absentLines}/${falseFlags}`
+const blockquoteLine = `blockquote sweep ${quoteMatched}/${quoteExpected} metrics ${metricMatched}/${metricExpected} mid-word ${midWord} chrome ${chromeHits} not-advertised ${absentLines}/${falseFlags}`
 console.log(blockquoteLine)
 
 const axeSource = readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8')

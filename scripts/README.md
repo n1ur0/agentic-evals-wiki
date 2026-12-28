@@ -45,10 +45,10 @@ The expected set is derived at gate time from `frameworks.json` in `WIKI_CONTENT
 
 ## Blockquote sweep
 
-Before axe, the gate compares every framework-page claim blockquote to the content quote, in claim order (model, licence when set, truthy capabilities, metrics sorted by id). Boolean `false` flags are not claims: the page says `not advertised in official sources as of YYYY-MM-DD` and has no blockquote. The line is:
+Before axe, the gate compares every framework-page and metric-page claim blockquote to the content quote. Framework order is model, licence when set, truthy capabilities (`agents: none` is an absence, same as boolean `false`), then metrics sorted by id. Metric order is the definition, then the formula when `formula` is set. Boolean `false` flags and `agents: none` are not claims: the page says `not advertised in official sources as of YYYY-MM-DD` and has no blockquote. The line is:
 
 ```
-blockquote sweep N/N mid-word 0 chrome 0 not-advertised F/F
+blockquote sweep N/N metrics M/M mid-word 0 chrome 0 not-advertised F/F
 ```
 
-`N` is the number of claim rows. A mismatch, a blockquote outside a `class="claim"` row, a mid-word edge (the quote does not start on a word or end on a word or sentence), or a chrome marker inside a blockquote fails the gate. Chrome markers are the excerpt-chrome phrases plus `Raw Copy raw file`, `renovate.json` and `uv.lock`. The same line is printed again under `GATE OK`.
+`N` is framework claim rows plus metric claim rows. `M` is the metric-page part of that sweep. `F` counts boolean `false` flags and `agents: none`. A mismatch, a blockquote outside a `class="claim"` row, a mid-word edge (the quote does not start on a word or end on a word or sentence), or a chrome marker inside a blockquote fails the gate. The edge check is conservative: a real quote ending in `,` or `[1]`, or starting `e.g.` / `e-mail`, is a false red, never a false green. Chrome markers are the excerpt-chrome phrases plus `Raw Copy raw file`, `renovate.json` and `uv.lock`. The same line is printed again under `GATE OK`.
