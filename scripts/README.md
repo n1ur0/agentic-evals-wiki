@@ -1,0 +1,38 @@
+# Gates
+
+Run against the current `dist/` (this does not build):
+
+```
+node scripts/gate-f1.mjs
+```
+
+Evidence is written to `qa/f1/` (gitignored). Exit 0 prints `GATE OK`.
+
+## Focus before axe
+
+`a.skip` sits off-screen (`transform: translateY(-200%)`) until `:focus`, when it covers the header brand. axe-core then reports a `color-contrast` incomplete on `.home-mark` ("overlapped by another element") even though that link's own contrast is fine. ROOT2 focused `a.skip` — `document.querySelector('main a, a')` matches it, because the skip link is the first `<a>` — before `axe.run`, and recorded 93 of those incompletes.
+
+`scripts/gate-f1.mjs` blurs `document.activeElement` when it is not `body` or `html`, in the same `page.evaluate` as `axe.run`. The run fails if axe still sees any other focused element. A regression on `frameworks/deepeval/index.html` at 1280 focuses `a.skip` on purpose and asserts the color-contrast incomplete count goes unfocused → focused (baseline + 1) → blurred (back to baseline). The suite's count for that same page must equal the unfocused baseline, and no result may include a `.home-mark` overlap incomplete. The three counts are in `qa/f1/focus-regression.json`.
+
+The focus-ring sample still calls `focus()` on `main a:not(.skip)` after axe, then blurs. That sample is not the skip link.
+
+## Pseudo-element contrast
+
+axe-core does not measure text on pseudo-elements. Decision: check it here with `getComputedStyle`, not with a new dependency and not with an axe rule.
+
+Measured, on the route-type pages at 1280 (the same pass as the other computed contrast rows):
+
+- `::before` and `::after` whose computed `content` is a single quoted string and which are visible (`display`, `visibility`, `opacity`)
+- the pseudo's `color` against its own opaque background, otherwise the same ancestor background used for element text
+- bar 4.5:1
+- the only generated text in `src/styles.css` is `summary::before` (`+` when closed; en dash when `details[open]`), color `--ink`
+
+Not measured, on purpose:
+
+- `::marker`, `::first-line`, `::first-letter`, `::selection`, `::placeholder`, `::-webkit-details-marker`
+- `content` that is `attr()`, `counter()`, `url()`, or more than one value
+- the `details[open]` glyph, unless that `details` is already open (it uses the same `--ink` token as the closed `+`)
+- glyphs painted as a background image, border, or shadow
+- pseudo-elements on pages that are not in the route-type sample
+
+Rows are stored in `qa/f1/contrast.json` under names starting with `pseudo `.

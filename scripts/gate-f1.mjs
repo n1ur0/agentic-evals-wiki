@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process'
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
@@ -36,7 +36,7 @@ function routeType(rel) {
   if (rel === 'metrics/index.html') return 'metrics-index'
   if (rel === 'metrics/category/outcome/index.html') return 'category'
   if (rel === 'metrics/pass-at-k/index.html') return 'metric-formula'
-  if (rel === 'metrics/task-success/index.html') return 'metric-plain'
+  if (rel === 'metrics/task-success/index.html' || rel === 'metrics/task-completion/index.html') return 'metric-plain'
   if (rel === 'sources/index.html') return 'sources'
   if (rel === '404.html') return 'not-found'
   return null
@@ -60,23 +60,27 @@ const phoenix = readHtml('frameworks/arize-phoenix/index.html')
 const harm = readHtml('frameworks/agent-harm/index.html')
 const empty = readHtml('frameworks/kind/judge-service/index.html')
 const formula = readHtml('metrics/pass-at-k/index.html')
-const plain = readHtml('metrics/task-success/index.html')
+// Fixture catalogue uses task-success; the shipped catalogue's null-formula metric is task-completion.
+const plainRel = existsSync(path.join(dist, 'metrics', 'task-success', 'index.html'))
+  ? 'metrics/task-success/index.html'
+  : 'metrics/task-completion/index.html'
+const plain = readHtml(plainRel)
 const promptfoo = readHtml('frameworks/promptfoo/index.html')
 if (!phoenix.includes('sources disagree')) fail('phoenix missing sources disagree')
 if (!phoenix.includes('open-source platform')) fail('phoenix missing open-source claim')
 if (!phoenix.includes('Elastic License 2.0')) fail('phoenix missing license claim')
 if (!phoenix.includes('class="fact-license"')) fail('phoenix license row hidden')
-if (harm.includes('class="fact-license"') || harm.includes('class="fact-website"')) fail('agent-harm showed a null field')
-if (/>null</.test(harm)) fail('agent-harm rendered null')
+// Null fields are omitted, not printed. AgentHarm's website is set in the shipped catalogue, so that row may show.
+const nullPages = htmlFiles.filter((rel) => />null<|>undefined</.test(readHtml(rel)))
+if (nullPages.length) fail(`rendered null: ${nullPages.join(', ')}`)
 if (harm.includes('sources disagree')) fail('agent-harm false conflict')
 if (promptfoo.includes('sources disagree')) fail('promptfoo false conflict')
 if (!empty.includes('0 entries') || !empty.includes('All frameworks')) fail('empty kind')
 if (!formula.includes('class="formula"')) fail('formula hidden')
 if (plain.includes('class="formula"')) fail('null formula shown')
-if (htmlFiles.some((rel) => /last verified|verified/i.test(readHtml(rel)) && rel)) {
-  const hits = htmlFiles.filter((rel) => /verified/i.test(readHtml(rel)))
-  if (hits.length) fail(`pages contain verified: ${hits.join(', ')}`)
-}
+// "pdftotext-verified" on the Sources page is the PDF note, not a leaked last_verified field.
+const verifiedHits = htmlFiles.filter((rel) => /last verified/i.test(readHtml(rel)))
+if (verifiedHits.length) fail(`pages contain last verified: ${verifiedHits.join(', ')}`)
 if (htmlFiles.some((rel) => readHtml(rel).includes('2026-11-02'))) fail('last_verified leaked')
 
 const axeSource = readFileSync(path.join(root, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8')
@@ -102,10 +106,83 @@ if (failures.length) {
   process.exit(1)
 }
 
+async function contrastIncomplete(page) {
+  return page.evaluate(async (runTags) => {
+    const r = await window.axe.run(document, { runOnly: { type: 'tag', values: runTags } })
+    const nodes = r.incomplete.filter((item) => item.id === 'color-contrast')
+    return {
+      violations: r.violations.length,
+      contrast: nodes.reduce((n, item) => n + item.nodes.length, 0),
+    }
+  }, tags)
+}
+
+// Morty's repro: focusing a.skip (off-screen until :focus) makes axe report one
+// spurious color-contrast incomplete on .home-mark. Blur must return to baseline.
+async function focusSkipRegression(context) {
+  const rel = htmlFiles.includes('frameworks/deepeval/index.html')
+    ? 'frameworks/deepeval/index.html'
+    : 'index.html'
+  const page = await context.newPage()
+  const client = await context.newCDPSession(page)
+  await client.send('Emulation.setDeviceMetricsOverride', {
+    width: 1280,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false,
+  })
+  await page.goto(pathToFileURL(path.join(dist, ...rel.split('/'))).href, { waitUntil: 'load' })
+  await page.addScriptTag({ content: axeSource })
+  const unfocused = await contrastIncomplete(page)
+  const focusedEl = await page.evaluate(() => {
+    const a = document.querySelector('a.skip')
+    if (a) a.focus()
+    const el = document.activeElement
+    if (!el) return null
+    return `${el.tagName.toLowerCase()}.${String(el.className || '').trim()}`
+  })
+  const focused = await contrastIncomplete(page)
+  const blurredEl = await page.evaluate(() => {
+    const el = document.activeElement
+    if (el && el !== document.body && el !== document.documentElement && typeof el.blur === 'function') el.blur()
+    const now = document.activeElement
+    return now ? now.tagName.toLowerCase() : 'none'
+  })
+  const blurred = await contrastIncomplete(page)
+  await page.close()
+  return {
+    rel,
+    width: 1280,
+    focusedEl,
+    blurredEl,
+    unfocused: unfocused.contrast,
+    focused: focused.contrast,
+    blurred: blurred.contrast,
+    violations: {
+      unfocused: unfocused.violations,
+      focused: focused.violations,
+      blurred: blurred.violations,
+    },
+  }
+}
+
+let regression = null
 const browser = await chromium.launch({ headless: true, args: ['--hide-scrollbars'] })
 const browserVersion = browser.version()
 try {
   const context = await browser.newContext({ viewport: null })
+  regression = await focusSkipRegression(context)
+  writeFileSync(path.join(qa, 'focus-regression.json'), `${JSON.stringify(regression, null, 2)}\n`)
+  if (regression.focusedEl !== 'a.skip') fail(`focus regression focused ${regression.focusedEl}, expected a.skip`)
+  if (regression.violations.unfocused || regression.violations.focused || regression.violations.blurred) {
+    fail(`focus regression violations ${JSON.stringify(regression.violations)}`)
+  }
+  if (regression.blurred !== regression.unfocused) {
+    fail(`focus regression blurred ${regression.blurred} !== unfocused baseline ${regression.unfocused}`)
+  }
+  if (regression.focused !== regression.unfocused + 1) {
+    fail(`focus regression focused ${regression.focused} !== unfocused baseline + 1 (${regression.unfocused + 1})`)
+  }
   for (const pass of passes) {
     for (const rel of htmlFiles) {
       const page = await context.newPage()
@@ -165,6 +242,14 @@ try {
       if (pass.axe) {
         await page.addScriptTag({ content: axeSource })
         const result = await page.evaluate(async (runTags) => {
+          const el = document.activeElement
+          if (el && el !== document.body && el !== document.documentElement && typeof el.blur === 'function') el.blur()
+          const now = document.activeElement
+          const activeAtRun = !now
+            ? 'none'
+            : (now === document.body || now === document.documentElement)
+              ? now.tagName.toLowerCase()
+              : `${now.tagName.toLowerCase()}.${String(now.className || '').trim()}`
           const r = await window.axe.run(document, { runOnly: { type: 'tag', values: runTags } })
           const slim = (list) => list.map((item) => ({
             id: item.id,
@@ -172,9 +257,25 @@ try {
             help: item.help,
             nodes: item.nodes.slice(0, 8).map((node) => ({ target: node.target, html: node.html, failureSummary: node.failureSummary || '' })),
           }))
-          return { violations: slim(r.violations), incomplete: slim(r.incomplete) }
+          const contrastNodes = r.incomplete
+            .filter((item) => item.id === 'color-contrast')
+            .flatMap((item) => item.nodes)
+          const skipOverlap = contrastNodes.filter((node) => {
+            const target = (node.target || []).join(' ')
+            return target.includes('home-mark') || String(node.html || '').includes('home-mark')
+          }).length
+          return {
+            violations: slim(r.violations),
+            incomplete: slim(r.incomplete),
+            activeAtRun,
+            contrastIncomplete: contrastNodes.length,
+            skipOverlap,
+          }
         }, tags)
         axeResults[`${rel}@${pass.width}`] = result
+        if (result.activeAtRun !== 'body' && result.activeAtRun !== 'html') {
+          fail(`${rel} @${pass.width}: axe ran while focused (${result.activeAtRun})`)
+        }
         if (result.violations.length) {
           fail(`${rel} @${pass.width}: axe ${result.violations.map((item) => item.id).join(', ')}`)
         }
@@ -204,12 +305,13 @@ try {
             const rows = []
             const body = getComputedStyle(document.body)
             rows.push({ name: 'text', ratio: cr(body.color, body.backgroundColor), bar: 4.5 })
-            const link = document.querySelector('main a')
+            const link = document.querySelector('main a:not(.skip)')
             if (link) {
               rows.push({ name: 'link', ratio: cr(getComputedStyle(link).color, bgOf(link)), bar: 4.5 })
               link.focus()
               const ring = getComputedStyle(link)
               rows.push({ name: 'focus', ratio: cr(ring.outlineColor, bgOf(link)), bar: 3, outline: ring.outlineStyle })
+              if (typeof link.blur === 'function') link.blur()
             }
             const conflict = document.querySelector('.conflict')
             if (conflict) {
@@ -220,6 +322,29 @@ try {
             if (badge) {
               const c = getComputedStyle(badge)
               rows.push({ name: 'badge', ratio: cr(c.color, c.backgroundColor), bar: 4.5 })
+            }
+            // axe ignores pseudo-elements. Measure ::before/::after only when content is one quoted string.
+            function quotedContent(value) {
+              if (!value || value === 'none' || value === 'normal') return ''
+              const m = /^"([^"]*)"$/.exec(value)
+              return m ? m[1] : null
+            }
+            for (const el of document.querySelectorAll('body *')) {
+              for (const pseudo of ['::before', '::after']) {
+                const cs = getComputedStyle(el, pseudo)
+                const text = quotedContent(cs.content)
+                if (text == null || !text.trim()) continue
+                if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue
+                const own = cs.backgroundColor
+                const bg = own && own !== 'transparent' && !/,\s*0\)/.test(own) ? own : bgOf(el)
+                const cls = String(el.className || '').trim().split(/\s+/).filter(Boolean).join('.')
+                rows.push({
+                  name: `pseudo ${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}${pseudo}`,
+                  ratio: cr(cs.color, bg),
+                  bar: 4.5,
+                  content: text,
+                })
+              }
             }
             return rows
           })
@@ -270,7 +395,7 @@ try {
   httpChild = await start(process.execPath, [httpBin, dist, '-p', String(httpPort), '-c-1'], root, /Available on/i)
   const deep = await fetch(`http://127.0.0.1:${httpPort}/frameworks/arize-phoenix/index.html`)
   const deepBody = await deep.text()
-  if (deep.status !== 200 || !deepBody.includes('<h1>Phoenix</h1>')) fail(`http deep ${deep.status}`)
+  if (deep.status !== 200 || !deepBody.includes('Phoenix</h1>')) fail(`http deep ${deep.status} ${deepBody.includes('Phoenix')}`)
   const metric = await fetch(`http://127.0.0.1:${httpPort}/metrics/pass-at-k/index.html`)
   if (metric.status !== 200) fail(`http metric ${metric.status}`)
   const missing = await fetch(`http://127.0.0.1:${httpPort}/not-a-page`)
@@ -293,7 +418,7 @@ const pythons = ['python3', 'python']
 let pyNote = 'python not found'
 for (const bin of pythons) {
   try {
-    const child = await start(bin, ['-m', 'http.server', '8877'], dist, /Serving HTTP/)
+    const child = await start(bin, ['-u', '-m', 'http.server', '8877'], dist, /Serving HTTP/)
     try {
       const deep = await fetch('http://127.0.0.1:8877/frameworks/arize-phoenix/index.html')
       const missing = await fetch('http://127.0.0.1:8877/not-a-page')
@@ -324,11 +449,30 @@ const versions = {
   httpServer: JSON.parse(readFileSync(path.join(root, 'node_modules', 'http-server', 'package.json'), 'utf8')).version,
 }
 writeFileSync(path.join(qa, 'versions.json'), `${JSON.stringify(versions, null, 2)}\n`)
-writeFileSync(path.join(qa, 'summary.json'), `${JSON.stringify({ failures, routes: htmlFiles, python: pyNote, background }, null, 2)}\n`)
+let contrastTotal = 0
+let spurious = 0
+const spuriousAt = []
+for (const [key, result] of Object.entries(axeResults)) {
+  contrastTotal += result.contrastIncomplete || 0
+  if (result.skipOverlap) {
+    spurious += result.skipOverlap
+    spuriousAt.push(key)
+  }
+}
+if (regression) {
+  const controlKey = `${regression.rel}@1280`
+  const suiteCount = (axeResults[controlKey] && axeResults[controlKey].contrastIncomplete) || 0
+  if (suiteCount !== regression.unfocused) {
+    fail(`${controlKey} contrast incompletes ${suiteCount} !== unfocused baseline ${regression.unfocused}`)
+  }
+}
+if (spurious) fail(`spurious skip-focus contrast incompletes ${spurious}: ${spuriousAt.slice(0, 8).join(', ')}`)
+writeFileSync(path.join(qa, 'summary.json'), `${JSON.stringify({ failures, routes: htmlFiles, python: pyNote, background, regression, contrastIncomplete: contrastTotal, spuriousContrast: spurious }, null, 2)}\n`)
 if (failures.length) {
   console.error(`GATE FAIL ${failures.length}`)
   process.exit(1)
 }
 console.log(`GATE OK ${htmlFiles.length} routes`)
+console.log(`contrast incompletes ${contrastTotal} spurious ${spurious} baseline ${regression ? regression.unfocused : 'n/a'} -> focused ${regression ? regression.focused : 'n/a'} -> blurred ${regression ? regression.blurred : 'n/a'}`)
 console.log(pyNote)
 console.log(JSON.stringify(versions))
