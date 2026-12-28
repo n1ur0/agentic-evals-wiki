@@ -217,6 +217,15 @@
       "quote": "Determines whether the correct tool was selected for a given context from the available options."
     },
     {
+      "id": "arize-phoenix-trajectory",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Run experiments via Harbor",
+      "url": "https://arize.com/docs/phoenix/integrations/evaluation-integrations/harbor",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Harbor remains responsible for running agents and verifiers. Phoenix stores and displays the resulting tasks, runs, rewards, errors, and traces."
+    },
+    {
       "id": "deepeval-agents",
       "publisher": "Confident AI — DeepEval docs",
       "title": "Trajectory-Based Evaluation",
@@ -246,8 +255,8 @@
     {
       "id": "deepeval-human-eval",
       "publisher": "Confident AI — DeepEval docs",
-      "title": "Trajectory-Based Evaluation",
-      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
+      "title": "Datasets",
+      "url": "https://deepeval.com/docs/evaluation-datasets",
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "On Confident AI, failing production traces are routed to the right annotators — engineers, QA, domain experts or PMs — and become goldens in the dataset you pull here."
@@ -507,20 +516,20 @@
     {
       "id": "langfuse-docs-latency",
       "publisher": "Langfuse docs",
-      "title": "Overview: Monitor",
-      "url": "https://langfuse.com/docs",
+      "title": "AI Observability & Application Tracing",
+      "url": "https://langfuse.com/docs/observability/overview",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "See quality, cost, and latency metrics in the dashboard to monitor your LLM application."
+      "quote": "The core of this is application tracing — structured logs of every request that capture the exact prompt sent, the model's response, token usage, latency, and any tools or retrieval steps in between."
     },
     {
       "id": "langfuse-human-eval",
       "publisher": "Langfuse docs",
-      "title": "Overview",
-      "url": "https://langfuse.com/docs",
+      "title": "Annotation Queues",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Baseline your evaluation workflow with human annotations via Annotation Queues."
+      "quote": "Annotation Queues are a manual evaluation method which is built for domain experts to add scores and comments to traces, observations or sessions."
     },
     {
       "id": "langfuse-license",
@@ -534,11 +543,11 @@
     {
       "id": "langfuse-llm-as-a-judge",
       "publisher": "Langfuse docs",
-      "title": "Overview: LLM-as-a-Judge",
-      "url": "https://langfuse.com/docs",
+      "title": "LLM-as-a-Judge",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Run fully managed LLM-as-a-judge evaluations on production or development traces."
+      "quote": "The core idea is straightforward: present an LLM with the input, the application's output, and a scoring rubric, then ask it to evaluate the output."
     },
     {
       "id": "langfuse-llm-judge",
@@ -588,11 +597,11 @@
     {
       "id": "lighteval-agents",
       "publisher": "Hugging Face docs",
-      "title": "Lighteval",
-      "url": "https://huggingface.co/docs/lighteval/index",
+      "title": "Quick Tour: Task Specification",
+      "url": "https://huggingface.co/docs/lighteval/quicktour",
       "accessed": "2026-12-28",
       "tier": "official-docs",
-      "quote": "Lighteval is your all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends with ease."
+      "quote": "Tasks have a function applied at the sample level and one at the corpus level."
     },
     {
       "id": "lighteval-license",
@@ -777,8 +786,8 @@
     {
       "id": "passk-chen-paper",
       "publisher": "arXiv — Chen et al. (OpenAI)",
-      "title": "Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2, HTML)",
-      "url": "https://arxiv.org/html/2107.03374v2",
+      "title": "Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2, PDF)",
+      "url": "https://arxiv.org/pdf/2107.03374",
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "which pass unit tests, and calculate the unbiased estimator"
@@ -1132,7 +1141,7 @@
       "url": "https://github.com/harbor-framework/terminal-bench/blob/main/leaderboard/SETUP.md",
       "accessed": "2026-12-28",
       "tier": "official-repo",
-      "quote": "The token / cost / duration figures are aggregates over every trial in the submission (disqualified trials included - they still consumed resources; disqualification only zeroes a trial's reward in accuracy and pass@k)."
+      "quote": "The token / cost / duration figures are aggregates over every trial in the submission (disqualified trials included — they still consumed resources; disqualification only zeroes a trial's reward in accuracy and pass@k)."
     },
     {
       "id": "terminal-bench-license",

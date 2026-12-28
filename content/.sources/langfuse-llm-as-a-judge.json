@@ -1,7 +1,7 @@
 {
-  "url": "https://langfuse.com/docs",
+  "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": "ue:<0.5 to list the thumbs-down feedback the chat widget sent through the API, with the customer's comment such as \"Still charged twice.\" Click a row's trace to open the conversation in a side panel. Run fully managed LLM-as-a-judge evaluations on production or development traces. Can be applied to any step within your application for step-wise evaluations. Evaluators > \"New evaluator\" > template \"Classify Input Topic\" (LLM-as-a-judge). Filter the sample observations to the su"
+  "excerpt": "under \"Map variables to data\", run the judge on one sample to see its score and reasoning, then click \"Create evaluator\" and confirm the rule in the \"Evaluator saved\" dialog. How LLM-as-a-Judge works The core idea is straightforward: present an LLM with the input, the application's output, and a scoring rubric, then ask it to evaluate the output. The judge model produces a score along with reasoning explaining its assessment. A typical LLM-as-a-Judge prompt includes: Evaluation criteria - a rubric defining what \"good\" looks like (e.g., \"Score"
 }

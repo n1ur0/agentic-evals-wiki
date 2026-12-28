@@ -378,7 +378,7 @@
       "limitations": [
         "Sources disagree: the documentation calls Phoenix an open-source platform, but the LICENSE file is Elastic License 2.0 (source-available, not OSI-approved) and the docs point managed deployments to Arize AX; model is recorded as open-core.",
         "The Elastic License bars offering Phoenix to third parties as a hosted or managed service.",
-        "No trajectory-level evaluator was verifiable from fetchable docs: the trace-level evaluation cookbook entry listed in the docs index redirects to the docs home and ATIF trajectory import is for visualisation."
+        "No trajectory-level evaluator was verifiable from fetchable docs: the trace-level evaluation cookbook entry listed in the docs index redirects to the docs home, and the ATIF/Harbor docs attach an agent trajectory as a trace while the verifier's rewards become the evaluations."
       ],
       "source_ids": [
         "arize-phoenix-agents",
@@ -390,13 +390,14 @@
         "arize-phoenix-model",
         "arize-phoenix-prebuilt-task-completion",
         "arize-phoenix-prebuilt-tool",
+        "arize-phoenix-trajectory",
         "arize-phoenix-open-source-claim"
       ],
       "evidence": {
         "license": "arize-phoenix-license",
         "model": "arize-phoenix-license",
         "capabilities.agents": "arize-phoenix-agents",
-        "capabilities.trajectory": "arize-phoenix-prebuilt-tool",
+        "capabilities.trajectory": "arize-phoenix-trajectory",
         "capabilities.llm_judge": "arize-phoenix-llm-judge",
         "capabilities.human_eval": "arize-phoenix-human-eval"
       },

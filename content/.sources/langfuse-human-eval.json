@@ -1,7 +1,7 @@
 {
-  "url": "https://langfuse.com/docs",
+  "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
   "fetchedAt": "2026-12-28",
   "rendering": "html",
   "status": 200,
-  "excerpt": " Select prompt answer-question, version 3, and model gpt-4.1, keep the dataset capital-cities, skip evaluators, name the run and click \"Run Experiment\". A toast confirms the experiment was triggered. Baseline your evaluation workflow with human annotations via Annotation Queues. Human Annotation > \"New queue\": name it \"Error Analysis\", add the \"First Pass\" score config and click \"Create queue\". In Tracing, select three traces, choose \"Add to Annotation Queue\" in the selectio"
+  "excerpt": "rojectGlossaryRoadmapLangfuse docs MCP server SDK & API References Security & Compliance ↗ Support ↗ Annotation Queues Docs Evaluation Evaluation Methods Annotation Queues Copy page Annotation Queues Annotation Queues are a manual evaluation method which is built for domain experts to add scores and comments to traces, observations or sessions. Human Annotation > \"New queue\": name it \"Error Analysis\", add the \"First Pass\" score config and click \"Create queue\". In Tracing, select three traces, choose \"Add to Annotation Queue\" in the selectio"
 }

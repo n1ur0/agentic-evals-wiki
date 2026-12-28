@@ -1,0 +1,7 @@
+{
+  "url": "https://arize.com/docs/phoenix/integrations/evaluation-integrations/harbor",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " environments. Its Phoenix plugin records those jobs as versioned datasets and experiments. You can compare agents, models, and repetitions in Phoenix, then open the trace behind an individual score. Harbor remains responsible for running agents and verifiers. Phoenix stores and displays the resulting tasks, runs, rewards, errors, and traces. The plugin does not rerun tasks or calculate a replacement reward. Recording a job in Phoenix gives you four things: An experiment per agent configuration. A job that runs three agent and model combi"
+}
