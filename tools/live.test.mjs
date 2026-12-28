@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normaliseQuote, pdfToText, stripHtml } from "./normalise.mjs";
-import { excerptBaseText, hiddenOnlyLine, htmlMatchTexts, matchQuote, stripChromeHtml, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
+import { excerptBaseText, githubBlobVariant, githubRawLinesText, hiddenOnlyLine, htmlMatchTexts, matchQuote, stripChromeHtml, stripHiddenHtml, visibleHtmlTexts } from "./sources-core.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FETCH_SOURCES = join(HERE, "fetch-sources.mjs");
@@ -830,6 +830,10 @@ test("verify-sources: hidden-only quote is quote-missing (exit 1), prints `(hidd
 const BLOB_QUOTE = 'Licensed under the Apache License, Version 2.0 (the "License");';
 const BLOB_RENDERED = readFileSync(join(HERE, "fixtures", "github-blob", "rendered.html"), "utf8");
 const BLOB_JSON_ONLY = readFileSync(join(HERE, "fixtures", "github-blob", "json-only.html"), "utf8");
+const BLOB_SPAN_SPLIT = readFileSync(join(HERE, "fixtures", "github-blob", "reactive-span-split.html"), "utf8");
+// The real terminal-bench LICENSE quote: line 2 of the file, wrapped in
+// syntax-highlight <span>s by current GitHub markup.
+const SPAN_SPLIT_QUOTE = "Version 2.0, January 2004";
 
 // Serves `bodies` round-robin: one body per request, alternating on repeat.
 function blobServer(bodies) {
@@ -880,6 +884,9 @@ test("fetch-sources: GitHub blob rendering follows the page bytes, not request o
           } else {
             assert.equal(ex.rendering, "script-payload");
             assert.equal(ex.variant, "blob-json-only");
+            // the window is cut from rawLines (the file's text), never from the payload start
+            assert.ok(ex.excerpt.startsWith("Apache License Version 2.0, January 2004"), ex.excerpt);
+            assert.equal(ex.excerpt.includes("copilotSpacesEnabled"), false, ex.excerpt);
           }
         } finally {
           rmSync(dir, { recursive: true, force: true });
@@ -1007,6 +1014,100 @@ test("fetch-sources: an excerpt that lacks the quote, has a stale variant or no 
         assert.equal("variant" in excerptOf(dir, "s-stale-variant"), false);
         assert.equal(excerptOf(dir, "s-no-date").fetchedAt, TODAY);
         assert.ok(excerptOf(dir, "s-stale-excerpt").excerpt.includes(BLOB_QUOTE));
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+});
+
+// ── B6: blob-json-only means JSON-only; blob-rendered-span-split; rawLines window ──
+
+test("githubBlobVariant: blob-json-only only when the page carries no rendered lines", () => {
+  // Current GitHub markup: rendered react-file-line cells AND the payload -> the
+  // payload winning is a span-split match, not a JSON-only page.
+  assert.equal(githubBlobVariant(BLOB_SPAN_SPLIT), "blob-rendered-span-split");
+  assert.equal(githubBlobVariant(BLOB_RENDERED), "blob-rendered-span-split");
+  // JSON-only shell: payload with no rendered line markup.
+  assert.equal(githubBlobVariant(BLOB_JSON_ONLY), "blob-json-only");
+  // Line markers that appear only INSIDE the payload's file text are not rendered lines.
+  const fakeMarkup = html(
+    '<div id="blob-code-view">Loading…</div><script type="application/json" data-target="react-app.embeddedData">' +
+      '{"payload":{"codeViewBlobLayoutRoute.StyledBlob":{"rawLines":["<td data-line-number=\\"1\\">x</td>","<td class=\\"blob-code-inner\\">y</td>"]}}}' +
+      "</script>",
+  );
+  assert.equal(githubBlobVariant(fakeMarkup), "blob-json-only");
+  // A page without the blob payload carries no blob variant at all.
+  assert.equal(githubBlobVariant(html("<p>hello</p>")), null);
+  // Each of the three rendered-line markers alone counts as rendered lines.
+  for (const markup of [
+    '<td data-line-number="2">x</td>',
+    '<div class="react-file-line html-div">x</div>',
+    '<td class="blob-code blob-code-inner">x</td>',
+  ]) {
+    const page = html(
+      `${markup}<script type="application/json">{"payload":{"codeViewBlobLayoutRoute.StyledBlob":{"rawLines":["x"]}}}</script>`,
+    );
+    assert.equal(githubBlobVariant(page), "blob-rendered-span-split", markup);
+  }
+});
+
+test("reactive span-split fixture: inline spans match block-inline, fail every-tag, so the payload wins", () => {
+  const q = normaliseQuote(SPAN_SPLIT_QUOTE);
+  const texts = htmlMatchTexts(BLOB_SPAN_SPLIT);
+  const byVariant = (v) => texts.find((t) => t.rendering === "html" && t.variant === v).text;
+  assert.ok(byVariant("block-inline").includes(q), "block-inline should render Version 2.0, January 2004");
+  assert.equal(byVariant("every-tag").includes(q), false, "every-tag splits `</span>,` into ` ,`");
+  assert.ok(byVariant("visible-block-inline").includes(q));
+  assert.equal(byVariant("visible-every-tag").includes(q), false);
+  // Therefore the html gate cannot pass and the payload is what matches.
+  assert.equal(matchQuote(texts, SPAN_SPLIT_QUOTE), null);
+});
+
+test("githubRawLinesText: extracts the payload's rawLines as file text, null without rawLines", () => {
+  assert.equal(
+    githubRawLinesText(BLOB_SPAN_SPLIT),
+    "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/",
+  );
+  assert.equal(githubRawLinesText(BLOB_JSON_ONLY), "Apache License Version 2.0, January 2004 Licensed under the Apache License, Version 2.0 (the \"License\");");
+  assert.equal(githubRawLinesText(BLOB_RENDERED), "Apache License Version 2.0, January 2004 Licensed under the Apache License, Version 2.0 (the \"License\");");
+  assert.equal(githubRawLinesText(html("<p>no payload here</p>")), null);
+  assert.equal(githubRawLinesText(html('<script type="application/json">{"rawLines": []}</script>')), null);
+});
+
+test("fetch-sources: span-split GitHub blob page records script-payload / blob-rendered-span-split with a rawLines window", async () => {
+  await withServer(
+    (req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      res.end(BLOB_SPAN_SPLIT);
+    },
+    async (base) => {
+      const url = `${base}/harbor-framework/terminal-bench-1/blob/main/LICENSE`;
+      const dir = makeContentDir([{ id: "s-blob", url, quote: SPAN_SPLIT_QUOTE }]);
+      try {
+        const r = await runScript(FETCH_SOURCES, dir);
+        assert.equal(r.status, 0, r.stdout + r.stderr);
+        assert.match(r.stdout, /fetch-sources: written 1 \/ unchanged 0 \/ kept-old 0/);
+        const ex = excerptOf(dir, "s-blob");
+        assert.equal(ex.rendering, "script-payload");
+        assert.equal(ex.variant, "blob-rendered-span-split");
+        assert.ok(ex.excerpt.includes(SPAN_SPLIT_QUOTE), ex.excerpt);
+        // The ±200 window is cut from rawLines: it opens on the file's text, never on
+        // the embedded config JSON ("copilotSpacesEnabled":false,…).
+        assert.equal(ex.excerpt, "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/");
+        assert.equal(ex.excerpt.includes("copilotSpacesEnabled"), false, ex.excerpt);
+        assert.equal(ex.excerpt.includes("rawLines"), false, ex.excerpt);
+
+        // Idempotence: re-run on the unchanged span-split excerpt -> unchanged, bytes intact.
+        ex.fetchedAt = "2020-01-01";
+        writeFileSync(join(dir, ".sources", "s-blob.json"), JSON.stringify(ex, null, 2) + "\n");
+        const before = hashTree(dir);
+        const again = await runScript(FETCH_SOURCES, dir);
+        assert.equal(again.status, 0, again.stdout + again.stderr);
+        assert.match(again.stdout, /fetch-sources: written 0 \/ unchanged 1 \/ kept-old 0/);
+        assert.equal(hashTree(dir), before, "an unchanged blob-rendered-span-split excerpt must be left byte-identical");
+        assert.equal(excerptOf(dir, "s-blob").variant, "blob-rendered-span-split");
+        assert.equal(excerptOf(dir, "s-blob").fetchedAt, "2020-01-01");
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

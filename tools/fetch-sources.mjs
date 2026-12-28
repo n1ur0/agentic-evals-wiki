@@ -7,8 +7,12 @@
 // status, excerpt, variant? } ONLY when the fetch returned 200 and the
 // normalised quote is contained in the rendered page text.  `variant` is
 // recorded for PDF sources (layout | plain) — the extraction path that matched
-// — and for the GitHub blob JSON-only shape (rendering "script-payload" with
-// variant "blob-json-only"; see sources-core.mjs).
+// — and for GitHub blob payload matches (rendering "script-payload"):
+// "blob-json-only" when the page carries no rendered line markup, else
+// "blob-rendered-span-split" (rendered lines present; the payload won because
+// the every-tag stripper splits syntax-highlight spans).  The excerpt window
+// for such a match is cut from the payload's rawLines (the file's text); see
+// sources-core.mjs.
 // On any failure that source's excerpt is left untouched (never overwritten
 // with a failure) and reported.  A quote that matches only hidden containers
 // (display:none panel, <template>, <head>, ...) is NOT rendered text: it is

@@ -33,10 +33,19 @@
 // of the order texts were produced).  When the html rendering finds the quote,
 // script-payload is never recorded.  GitHub serves a blob page in two shapes:
 // rendered line-numbered HTML, or a JSON-only shell whose file lines live in
-// the embedded `react-app.embeddedData` payload ("rawLines").  When only the
-// payload matches AND the page carries that embedded blob data, the result
-// records rendering "script-payload" with variant "blob-json-only" so an
-// auditor can see why the excerpt is JSON text rather than rendered lines.
+// the embedded `react-app.embeddedData` payload ("rawLines").  When the
+// payload wins AND the page carries that embedded blob data:
+//   - no rendered line markup (data-line-number= / react-file-line /
+//     blob-code-inner) -> variant "blob-json-only" (a JSON-only page);
+//   - rendered lines present -> variant "blob-rendered-span-split": the page
+//     DOES render the file, the payload won only because the strict every-tag
+//     stripper splits syntax-highlight tokens (`</span>,` -> " ,").
+// Either variant is recorded on the excerpt by classifySource so an auditor
+// sees why the excerpt is payload text rather than rendered lines.  The
+// excerpt's ±200 window for a payload match is cut from the payload's
+// `rawLines` segment (the file's own lines), never from the payload start, so
+// the Context <details> opens on the file's text rather than on embedded
+// config JSON ("copilotSpacesEnabled":false,…).
 //
 // Excerpt chrome removal: matching is unchanged, but the ±200 char excerpt
 // window is cut from a chrome-reduced rendering of the content scope
@@ -499,7 +508,8 @@ async function renderingsFor(url, buf, fetchImpl) {
   if (payload) {
     texts.push({
       rendering: "script-payload",
-      variant: hasGithubBlobPayload(html) ? "blob-json-only" : "payload",
+      variant: githubBlobVariant(html) ?? "payload",
+      excerptBase: githubRawLinesText(html),
       text: payload,
     });
   }
@@ -512,6 +522,80 @@ async function renderingsFor(url, buf, fetchImpl) {
 function hasGithubBlobPayload(html) {
   const scripts = [...String(html).matchAll(/<script[^>]*>([\s\S]*?)<\/script\s*>/gi)];
   return scripts.some((m) => /"rawLines"\s*:|codeViewBlobLayoutRoute/.test(m[1]));
+}
+
+// Rendered-line markup of a GitHub blob view: the line-number cells and the
+// code cells (current React markup uses react-file-line + data-line-number;
+// pre-React markup used blob-code-inner).  Script bodies are dropped first so
+// a file whose OWN text contains these strings (e.g. an HTML file quoted in
+// rawLines) is not mistaken for rendered lines.
+const RENDERED_LINE_MARKUP = /data-line-number\s*=|react-file-line|blob-code-inner/i;
+
+export function hasGithubRenderedLines(html) {
+  const markup = String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ");
+  return RENDERED_LINE_MARKUP.test(markup);
+}
+
+// The variant name for a script-payload match on a GitHub blob page, or null
+// when the page does not carry the blob payload.  "blob-json-only" is reserved
+// for a page with NO rendered lines; when the page renders line-numbered
+// cells and the payload still won, the real cause is the every-tag stripper
+// splitting highlight tokens — "blob-rendered-span-split".
+export const BLOB_VARIANTS = ["blob-json-only", "blob-rendered-span-split"];
+
+export function githubBlobVariant(html) {
+  if (!hasGithubBlobPayload(html)) return null;
+  return hasGithubRenderedLines(html) ? "blob-rendered-span-split" : "blob-json-only";
+}
+
+// End index of the JSON array opening at `start` (string-aware), or -1.
+function jsonArrayEnd(s, start) {
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  for (let i = start; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (c === "\\") esc = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"') inStr = true;
+    else if (c === "[") depth++;
+    else if (c === "]") {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+// The file's own lines from a GitHub blob payload's `"rawLines"` JSON array,
+// normalised for windowing — the excerpt base for a payload match.  Null when
+// the page carries no non-empty rawLines array, so the window falls back to
+// the matched payload text.
+export function githubRawLinesText(html) {
+  const scripts = [...String(html).matchAll(/<script[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+  for (const m of scripts) {
+    const body = m[1];
+    const key = body.search(/"rawLines"\s*:/);
+    if (key < 0) continue;
+    const start = body.indexOf("[", key);
+    if (start < 0) continue;
+    const end = jsonArrayEnd(body, start);
+    if (end < 0) continue;
+    let lines;
+    try {
+      lines = JSON.parse(body.slice(start, end + 1));
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(lines)) continue;
+    const text = normaliseQuote(lines.filter((l) => typeof l === "string").join("\n"));
+    if (text.length > 0) return text;
+  }
+  return null;
 }
 
 async function loadPage(url, fetchImpl) {
@@ -550,7 +634,9 @@ export function matchQuote(texts, quote) {
   for (const name of RENDERINGS) {
     if (name === "html") continue;
     for (const t of texts) {
-      if (t.rendering === name && t.text.includes(q)) return { rendering: name, variant: t.variant, text: t.text };
+      if (t.rendering === name && t.text.includes(q)) {
+        return { rendering: name, variant: t.variant, text: t.text, excerptBase: t.excerptBase ?? null };
+      }
     }
   }
   return null;
@@ -579,15 +665,22 @@ function classifySource(source, normUrl, page) {
       error: `quote only inside hidden container (${hit.hiddenOnly})`,
     };
   }
-  const excerptText = hit.rendering === "html" ? excerptBaseText(page.texts, source.quote, hit.text) : hit.text;
-  const excerpt = excerptAround(excerptText, source.quote, 200);
+  // The ±200 window: html cuts from the chrome-reduced content scope; a
+  // payload match cuts from the payload's rawLines segment (the file's text)
+  // when the quote is there, else from the matched payload text.
+  let excerptText = hit.text;
+  if (hit.rendering === "html") excerptText = excerptBaseText(page.texts, source.quote, hit.text);
+  else if (hit.excerptBase) excerptText = hit.excerptBase;
+  const excerpt = excerptAround(excerptText, source.quote, 200) ?? excerptAround(hit.text, source.quote, 200);
   const r = { ...base, status: 200, cls: CLASSES.OK, rendering: hit.rendering, excerpt, error: null };
   // Which variant matched is recorded on the excerpt so an auditor sees the
   // extraction path that produced it: PDF layout | plain, and the GitHub blob
-  // JSON-only shape (script-payload with embedded "rawLines").  A generic
-  // script-payload match carries no variant marker.
+  // payload shapes (script-payload with embedded "rawLines"): "blob-json-only"
+  // (no rendered lines on the page) or "blob-rendered-span-split" (rendered
+  // lines present; the payload won because every-tag splits highlight spans).
+  // A generic script-payload match carries no variant marker.
   if (hit.rendering === "pdf" && hit.variant) r.variant = hit.variant;
-  if (hit.rendering === "script-payload" && hit.variant === "blob-json-only") r.variant = hit.variant;
+  if (hit.rendering === "script-payload" && BLOB_VARIANTS.includes(hit.variant)) r.variant = hit.variant;
   return r;
 }
 
