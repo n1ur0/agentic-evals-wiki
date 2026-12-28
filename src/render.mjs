@@ -64,25 +64,28 @@ function maxFetched(ids, excerpts) {
 }
 
 export function disagreement(fw, byIdMap) {
+  if (fw.model === 'open-source') return []
   const cited = (fw.source_ids || []).map((id) => byIdMap.get(id)).filter(Boolean)
   const official = cited.filter((s) => String(s.tier || '').startsWith('official-'))
-  const openClaims = official.filter((s) => /\bopen[-\s]?source\b/i.test(s.quote || ''))
+  const saysOpen = (s) => /\bopen[-\s]?source\b/i.test(s.quote || '')
+  const openClaims = official.filter(saysOpen)
+  if (openClaims.length === 0) return []
   const phrase = (fw.limitations || []).some((line) => /sources disagree/i.test(line))
-  const modelDisagrees = fw.model !== 'open-source' && openClaims.length > 0
-  if (!modelDisagrees && !phrase) return []
   const picked = new Map()
-  if (modelDisagrees) {
-    for (const s of openClaims) picked.set(s.id, s)
-    const modelSrc = byIdMap.get(fw.evidence && fw.evidence.model)
-    if (modelSrc && String(modelSrc.tier || '').startsWith('official-')) picked.set(modelSrc.id, modelSrc)
+  for (const s of openClaims) picked.set(s.id, s)
+  // The other side is an official model/licence source whose own quote does not
+  // say "open-source". A note with only the open-source quotes would claim a
+  // disagreement those sources do not have with each other. Licence is included
+  // when a limitation records the disagreement (Phoenix: Elastic License vs the
+  // docs' "open-source platform").
+  const keys = phrase ? ['model', 'license'] : ['model']
+  for (const key of keys) {
+    const s = byIdMap.get(fw.evidence && fw.evidence[key])
+    if (s && String(s.tier || '').startsWith('official-') && !saysOpen(s)) picked.set(s.id, s)
   }
-  if (picked.size === 0 && phrase) {
-    for (const key of ['model', 'license']) {
-      const s = byIdMap.get(fw.evidence && fw.evidence[key])
-      if (s) picked.set(s.id, s)
-    }
-  }
-  return [...picked.values()].sort(byId)
+  const rows = [...picked.values()]
+  if (!rows.some((s) => !saysOpen(s))) return []
+  return rows.sort(byId)
 }
 
 function shell({ title, fromFile, cssFile, current, crumbs, main, fetched }) {
