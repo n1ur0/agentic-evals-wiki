@@ -1,7 +1,7 @@
 {
- "url": "https://arxiv.org/abs/2410.09024",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "2) simple universal jailbreak templates can be adapted to effectively jailbreak agents, and (3) these jailbreaks enable coherent and malicious multi-step agent behavior and retain model capabilities. To enable simple and reliable evaluation of attacks and defenses for LLM-based agents, we publicly release AgentHarm at https://huggingface.co/datasets/ai-safety-institute/AgentHarm. - **Comments** Accepted at ICLR 2025 - **Subjects** Machine Learning (cs.LG); Artificial Intelligence (cs.AI); Computation and Language (cs.CL) - **Cite as** arXiv:2410.09024 [cs.LG] (or arXiv:2410.",
- "status": 200
+  "url": "https://arxiv.org/html/2410.09024v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "excerpt": "2) simple universal jailbreak templates can be adapted to effectively jailbreak agents, and (3) these jailbreaks enable coherent and malicious multi-step agent behavior and retain model capabilities. To enable simple and reliable evaluation of attacks and defenses for LLM-based agents, we publicly release AgentHarm at https://huggingface.co/datasets/ai-safety-institute/AgentHarm. ††footnotetext: Additional Affiliations: EPFL†, Center for AI Safety§, Carnegie Mellon University¶, University of Oxford♯. Warning: This work contains content that may be considered harmful or offen",
+  "status": 200
 }

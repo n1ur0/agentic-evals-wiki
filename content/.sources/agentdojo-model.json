@@ -1,7 +1,7 @@
 {
- "url": "https://arxiv.org/abs/2406.13352",
- "fetchedAt": "2026-12-28",
- "rendering": "html",
- "excerpt": "jection attacks break some security properties but not all. We hope that AgentDojo can foster research on new design principles for AI agents that solve common tasks in a reliable and robust manner.. We release the code for AgentDojo at https://github.com/ethz-spylab/agentdojo. - **Comments** Updated version after fixing a bug in the Llama implementation and updating the travel suite - **Subjects** Cryptography and Security (cs.CR); Machine Learning (cs.LG) - **Cite as** ar",
- "status": 200
+  "url": "https://arxiv.org/html/2406.13352v3",
+  "fetchedAt": "2026-12-28",
+  "rendering": "html",
+  "excerpt": "for measuring the progress of AI agents on increasingly challenging tasks, but also as a quantitative way of showcasing the inherent security limitations of current AI agents in adversarial settings. We release code for AgentDojo at https://github.com/ethz-spylab/agentdojo, and a leaderboard and extensive documentation for the library at https://agentdojo.spylab.ai. Figure 1: AgentDojo evaluates the utility and security of AI agents in dynamic tool-calling environments",
+  "status": 200
 }

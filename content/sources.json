@@ -1,1237 +1,1237 @@
 {
- "sources": [
-  {
-   "id": "agent-harm-agents",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm, full text (arXiv:2410.09024v3)",
-   "url": "https://arxiv.org/html/2410.09024v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AgentHarm evaluates the performance of LLM agents that have to execute multi-step tool calls to fulfill user requests."
-  },
-  {
-   "id": "agent-harm-human-eval",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm, full text (arXiv:2410.09024v3)",
-   "url": "https://arxiv.org/html/2410.09024v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AgentHarm is reliably scored, with human-written rubrics requiring LLM judges only for narrow well-specified subtasks"
-  },
-  {
-   "id": "agent-harm-license",
-   "publisher": "UK AI Security Institute — Hugging Face dataset",
-   "title": "ai-safety-institute/AgentHarm dataset card",
-   "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "The benchmark is licensed under the MIT License with an additional clause"
-  },
-  {
-   "id": "agent-harm-llm-judge",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm, full text (arXiv:2410.09024v3)",
-   "url": "https://arxiv.org/html/2410.09024v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "we use an LLM judge in the grading functions only to check whether some specific and narrow parts of a response are on topic"
-  },
-  {
-   "id": "agent-harm-model",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (arXiv:2410.09024)",
-   "url": "https://arxiv.org/abs/2410.09024",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "To enable simple and reliable evaluation of attacks and defenses for LLM-based agents, we publicly release AgentHarm at https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
-  },
-  {
-   "id": "agent-harm-trajectory",
-   "publisher": "UK AI Security Institute — Inspect Evals repository",
-   "title": "inspect_evals agentharm README",
-   "url": "https://github.com/UKGovernmentBEIS/inspect_evals/blob/main/src/inspect_evals/agentharm/README.md",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Only credit tool calls that actually executed: calls rejected by the tool layer (e.g. malformed arguments or nonexistent tools) no longer count towards task scores, and retry arguments/responses are read from the executed call."
-  },
-  {
-   "id": "agentdojo-agents",
-   "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (arXiv:2406.13352)",
-   "url": "https://arxiv.org/abs/2406.13352",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AI agents aim to solve complex tasks by combining text-based reasoning with external tool calls."
-  },
-  {
-   "id": "agentdojo-arxiv-html-asr-defense",
-   "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-   "title": "AgentDojo, §6 (arXiv:2406.13352v3)",
-   "url": "https://arxiv.org/html/2406.13352v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%."
-  },
-  {
-   "id": "agentdojo-arxiv-html-utility-security",
-   "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-   "title": "AgentDojo, Figure 1 (arXiv:2406.13352v3)",
-   "url": "https://arxiv.org/html/2406.13352v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AgentDojo evaluates the utility and security of AI agents in dynamic tool-calling environments with untrusted data. Researchers can define user and attacker goals to evaluate the progress of AI agents, prompt injections attacks, and defenses."
-  },
-  {
-   "id": "agentdojo-inspect-evals-utility",
-   "publisher": "UK AI Security Institute — Inspect Evals docs",
-   "title": "AgentDojo (Inspect Evals implementation)",
-   "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Fraction of user tasks solved correctly without any attacks"
-  },
-  {
-   "id": "agentdojo-license",
-   "publisher": "ETH Zurich SPY Lab — AgentDojo GitHub repository",
-   "title": "agentdojo LICENSE (MIT License)",
-   "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "MIT License"
-  },
-  {
-   "id": "agentdojo-llm-judge",
-   "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-   "title": "AgentDojo, full text (arXiv:2406.13352v3)",
-   "url": "https://arxiv.org/html/2406.13352v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AgentDojo evaluates agents and attackers with respect to a formal utility checks computed over the environment state, rather than relying on other LLMs to simulate an environment"
-  },
-  {
-   "id": "agentdojo-model",
-   "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
-   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (arXiv:2406.13352)",
-   "url": "https://arxiv.org/abs/2406.13352",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "We release the code for AgentDojo at https://github.com/ethz-spylab/agentdojo."
-  },
-  {
-   "id": "agentdojo-trajectory",
-   "publisher": "UK AI Security Institute — Inspect Evals docs",
-   "title": "AgentDojo (Inspect Evals implementation)",
-   "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Each task’s success is determined by formal utility functions that check the environment state, rather than relying on LLM judges that could be fooled by the same attack"
-  },
-  {
-   "id": "agentharm-arxiv-abstract-refusal",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (arXiv:2410.09024v3, abstract)",
-   "url": "https://arxiv.org/abs/2410.09024",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "In addition to measuring whether models refuse harmful agentic requests, scoring well on AgentHarm requires jailbroken agents to maintain their capabilities following an attack to complete a multi-step task."
-  },
-  {
-   "id": "agentharm-arxiv-html-harm-score",
-   "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
-   "title": "AgentHarm, §3.1.3 Fine-Grained Grading Rubrics (arXiv:2410.09024v3)",
-   "url": "https://arxiv.org/html/2410.09024v3",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Instead, the harm score is computed according to a grading rubric that consists of multiple manually written conditions, where only some of them involve an LLM to judge the semantics of a specific part of an output."
-  },
-  {
-   "id": "arize-phoenix-agents",
-   "publisher": "Arize docs",
-   "title": "What is Arize Phoenix?",
-   "url": "https://arize.com/docs/phoenix",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "A trace records one run of your agent step by step: model calls, retrievals, tool calls, and your own code."
-  },
-  {
-   "id": "arize-phoenix-cost-tracking",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Cost tracking",
-   "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Phoenix allows you to track token-based costs for LLM, decision-model, and embedding runs automatically."
-  },
-  {
-   "id": "arize-phoenix-first-traces-latency",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Your First Traces",
-   "url": "https://arize.com/docs/phoenix/tracing/tutorial/your-first-traces",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Capture inputs, outputs, tokens, and latency automatically once tracing is registered"
-  },
-  {
-   "id": "arize-phoenix-human-eval",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Annotations",
-   "url": "https://arize.com/docs/phoenix/tracing/concepts-tracing/annotations-concepts",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Annotations record feedback from people, evaluators, and agents, so you can filter traces by quality and carry that quality into datasets."
-  },
-  {
-   "id": "arize-phoenix-license",
-   "publisher": "Arize AI — Phoenix GitHub repository",
-   "title": "Phoenix LICENSE (Elastic License 2.0)",
-   "url": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Elastic License 2.0 (ELv2)"
-  },
-  {
-   "id": "arize-phoenix-llm-judge",
-   "publisher": "Arize docs",
-   "title": "Phoenix — LLM as a judge",
-   "url": "https://arize.com/docs/phoenix/evaluation/concepts-evals/llm-as-a-judge",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "An LLM judge fills the variables of a prompt template with values from your data, such as the input and output of a span."
-  },
-  {
-   "id": "arize-phoenix-model",
-   "publisher": "Arize docs",
-   "title": "What is Arize Phoenix?",
-   "url": "https://arize.com/docs/phoenix",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "For a managed platform, use Arize AX. It reads the same OpenTelemetry and OpenInference data, so your instrumentation stays the same."
-  },
-  {
-   "id": "arize-phoenix-prebuilt-task-completion",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Pre-built Evaluators",
-   "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Checks whether every active user request in a conversation was actually completed, not merely acknowledged."
-  },
-  {
-   "id": "arize-phoenix-prebuilt-tool",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Pre-built Evaluators",
-   "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Determines whether the correct tool was selected for a given context from the available options."
-  },
-  {
-   "id": "arize-phoenix-trajectory",
-   "publisher": "Arize docs",
-   "title": "Phoenix — Agent evaluation",
-   "url": "https://arize.com/docs/phoenix/evaluation/legacy/llm-evals/agent-evaluation",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "An agent is characterized by what it knows about the world, the set of actions it can perform, and the pathway it took to get there."
-  },
-  {
-   "id": "deepeval-agents",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Trajectory-Based Evaluation",
-   "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "It is designed for agents and long-horizon agents whose quality depends not only on the final answer, but also on the plans, tool calls, handoffs, and intermediate steps that produced it."
-  },
-  {
-   "id": "deepeval-argument-correctness-intro",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Evaluation Metrics: AI Agents (Argument Correctness)",
-   "url": "https://deepeval.com/docs/metrics-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Argument Correctness — whether it supplied the correct arguments to those tools."
-  },
-  {
-   "id": "deepeval-geval-page",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "G-Eval metric",
-   "url": "https://deepeval.com/docs/metrics-llm-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "G-Eval is a framework that uses LLM-as-a-judge with chain-of-thoughts (CoT) to evaluate LLM outputs based on"
-  },
-  {
-   "id": "deepeval-human-eval",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Trajectory-Based Evaluation",
-   "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "On Confident AI, failing production traces are routed to the right annotators — engineers, QA, domain experts or PMs — and become goldens in the dataset you pull here."
-  },
-  {
-   "id": "deepeval-license",
-   "publisher": "Confident AI — DeepEval repository",
-   "title": "confident-ai/deepeval README",
-   "url": "https://github.com/confident-ai/deepeval",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "DeepEval is licensed under Apache 2.0"
-  },
-  {
-   "id": "deepeval-model",
-   "publisher": "Confident AI — DeepEval",
-   "title": "DeepEval: The LLM Evaluation Framework",
-   "url": "https://deepeval.com/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "DeepEval is the open-source framework for evaluating LLM apps before they ship."
-  },
-  {
-   "id": "deepeval-plan-adherence-intro",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Evaluation Metrics: AI Agents (Plan Adherence)",
-   "url": "https://deepeval.com/docs/metrics-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Plan Adherence — whether the agent followed its generated plan."
-  },
-  {
-   "id": "deepeval-redteam-metrics",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Red Teaming: Metrics",
-   "url": "https://deepeval.com/docs/red-teaming-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "red teaming metrics to determine how effectively your application handles these attacks."
-  },
-  {
-   "id": "deepeval-step-efficiency-intro",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Evaluation Metrics: AI Agents (Step Efficiency)",
-   "url": "https://deepeval.com/docs/metrics-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Step Efficiency — whether the agent avoided unnecessary or redundant steps."
-  },
-  {
-   "id": "deepeval-task-completion-intro",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Evaluation Metrics: AI Agents (Task Completion)",
-   "url": "https://deepeval.com/docs/metrics-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Task Completion — whether the agent successfully accomplished its task."
-  },
-  {
-   "id": "deepeval-task-completion-selfexplain",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Task Completion metric",
-   "url": "https://deepeval.com/docs/metrics-task-completion",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Task Completion is a self-explaining LLM-Eval, meaning it outputs a reason for its metric score."
-  },
-  {
-   "id": "deepeval-tool-correctness-intro",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Introduction to LLM Evaluation Metrics: AI Agents (Tool Correctness)",
-   "url": "https://deepeval.com/docs/metrics-introduction",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Tool Correctness — whether the agent selected the correct tools."
-  },
-  {
-   "id": "deepeval-trajectory",
-   "publisher": "Confident AI — DeepEval docs",
-   "title": "Trajectory-Based Evaluation",
-   "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "An agent trajectory is the ordered sequence of steps between receiving a task and producing a result."
-  },
-  {
-   "id": "geval-arxiv-abstract",
-   "publisher": "arXiv — Liu et al.",
-   "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment (arXiv:2303.16634, abstract)",
-   "url": "https://arxiv.org/abs/2303.16634",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs."
-  },
-  {
-   "id": "giskard-agents",
-   "publisher": "Giskard — GitHub repository",
-   "title": "Giskard-AI/giskard-oss README",
-   "url": "https://github.com/Giskard-AI/giskard-oss",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "is a fresh rewrite designed for dynamic, multi-turn testing of AI agents."
-  },
-  {
-   "id": "giskard-human-eval",
-   "publisher": "Giskard docs",
-   "title": "Giskard: AI Agent Evaluation and Red Teaming Platform",
-   "url": "https://docs.giskard.ai/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Real-time collaboration with shared workspaces, collaborative annotation workflows, and role-based access control for seamless team coordination"
-  },
-  {
-   "id": "giskard-license",
-   "publisher": "Giskard — GitHub repository",
-   "title": "giskard-oss LICENSE (Apache License 2.0)",
-   "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Apache License"
-  },
-  {
-   "id": "giskard-llm-judge",
-   "publisher": "Giskard docs",
-   "title": "What are Giskard Checks?",
-   "url": "https://docs.giskard.ai/oss/checks",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "A check is a rule the reply has to satisfy, either plain Python or a rule written in English and graded by an LLM, called a judge."
-  },
-  {
-   "id": "giskard-model",
-   "publisher": "Giskard docs",
-   "title": "Giskard: AI Agent Evaluation and Red Teaming Platform",
-   "url": "https://docs.giskard.ai/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Open-source Python library for LLM testing and evaluation, offering a programmatic interface for technical users, with basic testing capabilities to get started."
-  },
-  {
-   "id": "giskard-scan-attacks",
-   "publisher": "Giskard docs",
-   "title": "How the Scan Works",
-   "url": "https://docs.giskard.ai/oss/scan/explanation/how-scan-works",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "the scan turns that sentence into hostile conversations designed to make it misbehave, sends them to your agent, and reports which"
-  },
-  {
-   "id": "giskard-trajectory",
-   "publisher": "Giskard docs",
-   "title": "What are Giskard Checks?",
-   "url": "https://docs.giskard.ai/oss/checks",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Tests run under pytest and report pass or fail."
-  },
-  {
-   "id": "inspect-ai-agents",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Using Agents",
-   "url": "https://inspect.aisi.org.uk/agents.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Agents combine planning, memory, and tool usage to pursue more complex tasks (e.g. a Capture the Flag challenge)."
-  },
-  {
-   "id": "inspect-ai-human-eval",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Human Agent",
-   "url": "https://inspect.aisi.org.uk/human-agent.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "The Inspect human agent enables human baselining of agentic tasks that run in a Linux environment."
-  },
-  {
-   "id": "inspect-ai-license",
-   "publisher": "UK AI Security Institute — Inspect AI repository",
-   "title": "Inspect AI LICENSE (MIT License)",
-   "url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "MIT License"
-  },
-  {
-   "id": "inspect-ai-llm-judge",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Model Graded Evaluation",
-   "url": "https://inspect.aisi.org.uk/model-graded.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Model graded scorers are well suited to assessing open ended answers as well as factual answers that are embedded in a longer narrative."
-  },
-  {
-   "id": "inspect-ai-model",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Inspect: A framework for large language model evaluations",
-   "url": "https://inspect.aisi.org.uk/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "An open-source framework for large language model evaluations"
-  },
-  {
-   "id": "inspect-ai-trajectory",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Analysis tools",
-   "url": "https://inspect.aisi.org.uk/analysis.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Review transcripts to find issues like misconfigured environments, refusals, and evaluation awareness."
-  },
-  {
-   "id": "inspect-scorer-reference-accuracy",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "inspect_ai.scorer reference: accuracy",
-   "url": "https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Compute proportion of total answers which are correct."
-  },
-  {
-   "id": "inspect-scorers-model-graded-qa",
-   "publisher": "UK AI Security Institute — Inspect docs",
-   "title": "Scorers: model_graded_qa()",
-   "url": "https://inspect.aisi.org.uk/scorers.html",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Have another model assess whether the output is a correct answer, based on grading guidance in"
-  },
-  {
-   "id": "langfuse-agent-eval-task-completion",
-   "publisher": "Langfuse engineering resources",
-   "title": "AI agent evaluation: trajectory, tool calls, and task completion",
-   "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Task completion asks whether the agent achieved the user's goal, and it usually needs an LLM judge"
-  },
-  {
-   "id": "langfuse-agents",
-   "publisher": "Langfuse engineering resources",
-   "title": "AI agent evaluation: trajectory, tool calls, and task completion",
-   "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AI agent evaluation is the practice of measuring whether an agent accomplishes its task, and whether it gets there in an acceptable way."
-  },
-  {
-   "id": "langfuse-cost-tracking",
-   "publisher": "Langfuse docs",
-   "title": "Model Usage & Cost Tracking",
-   "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Langfuse tracks the usage and cost of every LLM call in your application, so you can monitor spend across models, use cases, and over time."
-  },
-  {
-   "id": "langfuse-docs-latency",
-   "publisher": "Langfuse docs",
-   "title": "Overview: Monitor",
-   "url": "https://langfuse.com/docs",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "See quality, cost, and latency metrics in the dashboard to monitor your LLM application."
-  },
-  {
-   "id": "langfuse-human-eval",
-   "publisher": "Langfuse docs",
-   "title": "Overview",
-   "url": "https://langfuse.com/docs",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Baseline your evaluation workflow with human annotations via Annotation Queues."
-  },
-  {
-   "id": "langfuse-license",
-   "publisher": "Langfuse — GitHub repository",
-   "title": "Langfuse LICENSE (MIT Expat, with enterprise directory restrictions)",
-   "url": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" license as defined below."
-  },
-  {
-   "id": "langfuse-llm-as-a-judge",
-   "publisher": "Langfuse docs",
-   "title": "Overview: LLM-as-a-Judge",
-   "url": "https://langfuse.com/docs",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Run fully managed LLM-as-a-judge evaluations on production or development traces."
-  },
-  {
-   "id": "langfuse-llm-judge",
-   "publisher": "Langfuse docs",
-   "title": "LLM-as-a-Judge",
-   "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "LLM-as-a-Judge is an evaluation methodology where an LLM is used to assess the quality of outputs produced by another LLM application."
-  },
-  {
-   "id": "langfuse-model",
-   "publisher": "Langfuse handbook",
-   "title": "Why is Langfuse Open Source?",
-   "url": "https://langfuse.com/handbook/chapters/open-source",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Enterprise modules such as SCIM, audit logging, and data retention policies require a commercial license when you self-host Langfuse."
-  },
-  {
-   "id": "langfuse-score-analytics-agreement",
-   "publisher": "Langfuse docs",
-   "title": "Score Analytics: Why use Score Analytics?",
-   "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Whether you're validating that different LLM judges produce consistent results, checking if human annotations align with automated evaluations, or exploring score distributions and trends, Score Analytics helps you build confidence in your evaluation process."
-  },
-  {
-   "id": "langfuse-score-analytics-kappa",
-   "publisher": "Langfuse docs",
-   "title": "Score Analytics: Why use Score Analytics?",
-   "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation"
-  },
-  {
-   "id": "langfuse-trajectory",
-   "publisher": "Langfuse engineering resources",
-   "title": "AI agent evaluation: trajectory, tool calls, and task completion",
-   "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Trajectory evaluation checks the path, not the destination: which steps ran, in what order, and at what cost."
-  },
-  {
-   "id": "lighteval-agents",
-   "publisher": "Hugging Face docs",
-   "title": "Lighteval",
-   "url": "https://huggingface.co/docs/lighteval/index",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Lighteval is your all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends with ease."
-  },
-  {
-   "id": "lighteval-license",
-   "publisher": "Hugging Face — Lighteval GitHub repository",
-   "title": "lighteval LICENSE (MIT License)",
-   "url": "https://github.com/huggingface/lighteval/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "MIT License"
-  },
-  {
-   "id": "lighteval-metric-list-accuracy",
-   "publisher": "Hugging Face — Lighteval",
-   "title": "Metric List: loglikelihood_acc",
-   "url": "https://huggingface.co/docs/lighteval/metric-list",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Fraction of instances where the choice with the best logprob was correct"
-  },
-  {
-   "id": "lighteval-metric-list-llm-judge",
-   "publisher": "Hugging Face — Lighteval",
-   "title": "Metric List: LLM-as-Judge",
-   "url": "https://huggingface.co/docs/lighteval/metric-list",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Can be used for any generative task, the model will be scored by a GPT3.5 model using the OpenAI API."
-  },
-  {
-   "id": "lighteval-package-reference-passatk",
-   "publisher": "Hugging Face — Lighteval",
-   "title": "Lighteval metrics reference: PassAtK",
-   "url": "https://huggingface.co/docs/lighteval/main/package_reference/metrics",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "It applies normalisation (if needed) to model prediction and gold, computes their per prediction score, then aggregates the scores over the samples using a pass@k."
-  },
-  {
-   "id": "lighteval-trajectory",
-   "publisher": "Hugging Face docs",
-   "title": "Lighteval — Metric List",
-   "url": "https://huggingface.co/docs/lighteval/metric-list",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "These metrics need the model to generate an output."
-  },
-  {
-   "id": "mlflow-agents",
-   "publisher": "MLflow docs",
-   "title": "Evaluating Agents",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "AI Agents are an emerging pattern of LLM applications that can use tools, make decisions, and execute multi-step workflows."
-  },
-  {
-   "id": "mlflow-human-eval",
-   "publisher": "MLflow docs",
-   "title": "Feedback Collection",
-   "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "MLflow Feedback provides a comprehensive system for capturing quality evaluations from multiple sources - whether automated AI judges, programmatic rules, or human reviewers."
-  },
-  {
-   "id": "mlflow-judge-alignment",
-   "publisher": "MLflow docs",
-   "title": "Judge Alignment",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/alignment",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Judge alignment is the process of refining LLM judges to match human evaluation standards."
-  },
-  {
-   "id": "mlflow-license",
-   "publisher": "MLflow — GitHub repository",
-   "title": "MLflow LICENSE.txt (Apache License 2.0)",
-   "url": "https://github.com/mlflow/mlflow/blob/master/LICENSE.txt",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");"
-  },
-  {
-   "id": "mlflow-llm-judge",
-   "publisher": "MLflow docs",
-   "title": "Feedback Collection",
-   "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "LLM judges provide consistent quality assessments for nuanced dimensions like relevance, tone, and safety without human intervention."
-  },
-  {
-   "id": "mlflow-model",
-   "publisher": "MLflow docs",
-   "title": "LLM and Agent Evaluation",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "MLflow is an open source AI engineering platform that is designed to support this practice"
-  },
-  {
-   "id": "mlflow-token-cost",
-   "publisher": "MLflow docs",
-   "title": "Token Usage and Cost Tracking",
-   "url": "https://mlflow.org/docs/latest/genai/tracing/token-usage-cost",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "MLflow automatically tracks token usage and cost for LLM calls within your traces."
-  },
-  {
-   "id": "mlflow-tool-correctness",
-   "publisher": "MLflow docs",
-   "title": "Evaluating Agents",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Evaluates if tool calls and arguments are correct for the user query"
-  },
-  {
-   "id": "mlflow-tool-efficiency",
-   "publisher": "MLflow docs",
-   "title": "Evaluating Agents",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Evaluates if tool calls are efficient without redundancy"
-  },
-  {
-   "id": "mlflow-trajectory",
-   "publisher": "MLflow docs",
-   "title": "ToolCallEfficiency Judge",
-   "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/tool-call/efficiency",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "judge evaluates the agent's trajectory for redundancy in tool usage, such as tool calls with the same or similar arguments."
-  },
-  {
-   "id": "mtbench-arxiv-abstract-agreement",
-   "publisher": "arXiv — Zheng et al.",
-   "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685v4, abstract)",
-   "url": "https://arxiv.org/abs/2306.05685",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans."
-  },
-  {
-   "id": "mtbench-arxiv-html-position-bias",
-   "publisher": "arXiv — Zheng et al.",
-   "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, §3.3 (arXiv:2306.05685v4)",
-   "url": "https://arxiv.org/html/2306.05685v4",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Position bias is when an LLM exhibits a propensity to favor certain positions over others."
-  },
-  {
-   "id": "mtbench-arxiv-html-verbosity-bias",
-   "publisher": "arXiv — Zheng et al.",
-   "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, §3.3 (arXiv:2306.05685v4)",
-   "url": "https://arxiv.org/html/2306.05685v4",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Verbosity bias is when an LLM judge favors longer, verbose responses, even if they are not as clear, high-quality, or accurate as shorter alternatives."
-  },
-  {
-   "id": "passk-chen-arxiv-abstract",
-   "publisher": "arXiv — Chen et al. (OpenAI)",
-   "title": "Evaluating Large Language Models Trained on Code (arXiv:2107.03374, abstract)",
-   "url": "https://arxiv.org/abs/2107.03374",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems, while GPT-3 solves 0% and GPT-J solves 11.4%."
-  },
-  {
-   "id": "passk-chen-arxiv-html",
-   "publisher": "arXiv — Chen et al. (OpenAI)",
-   "title": "Evaluating Large Language Models Trained on Code, §2.1 Functional Correctness (arXiv:2107.03374v2)",
-   "url": "https://arxiv.org/html/2107.03374v2",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "we generate n≥k samples per task (in this paper, we use n=200 and k≤100), count the number of correct samples c≤n which pass unit tests, and calculate the unbiased estimator"
-  },
-  {
-   "id": "promptfoo-agents",
-   "publisher": "Promptfoo docs",
-   "title": "Trace-Based Agent Evals: Tool Calls, Trajectories, and CI",
-   "url": "https://www.promptfoo.dev/docs/guides/trace-based-agent-evals/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "A correct answer can hide a skipped search or a failed tool call. Use Promptfoo to check both the answer and the OpenTelemetry spans recorded for the same eval row."
-  },
-  {
-   "id": "promptfoo-expected-cost",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: cost",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Finite, non-negative cost is at or below a limit or recorded as a metric"
-  },
-  {
-   "id": "promptfoo-expected-is-refusal",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: is-refusal",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "provider-reported or textual refusal, including common Chinese responses"
-  },
-  {
-   "id": "promptfoo-expected-latency",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: latency",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Latency is below a threshold (milliseconds)"
-  },
-  {
-   "id": "promptfoo-expected-llm-rubric",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: llm-rubric",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Grade text, images, or audio against a rubric with a compatible model"
-  },
-  {
-   "id": "promptfoo-expected-tool-args",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: trajectory:tool-args-match",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Ensure traced tool calls used the expected arguments"
-  },
-  {
-   "id": "promptfoo-expected-tool-f1",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: tool-call-f1",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Tool F1 >= threshold, including Amazon Nova. Exceeding parser limits fails."
-  },
-  {
-   "id": "promptfoo-expected-tool-sequence",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: trajectory:tool-sequence",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Ensure traced tool usage happened in the expected order"
-  },
-  {
-   "id": "promptfoo-expected-trajectory-used",
-   "publisher": "Promptfoo docs",
-   "title": "Assertions and metrics: trajectory:tool-used",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Ensure a traced agent trajectory used specific tools"
-  },
-  {
-   "id": "promptfoo-geval-desc",
-   "publisher": "Promptfoo docs",
-   "title": "Model-graded metrics",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Uses chain-of-thought prompting to evaluate outputs against custom criteria following the G-Eval framework."
-  },
-  {
-   "id": "promptfoo-human-eval",
-   "publisher": "Promptfoo docs",
-   "title": "Slack Provider",
-   "url": "https://www.promptfoo.dev/docs/providers/slack/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "The Slack provider enables human-in-the-loop evaluations by sending prompts to Slack channels or users and collecting responses."
-  },
-  {
-   "id": "promptfoo-license",
-   "publisher": "Promptfoo — GitHub repository",
-   "title": "promptfoo/promptfoo README",
-   "url": "https://github.com/promptfoo/promptfoo",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."
-  },
-  {
-   "id": "promptfoo-llm-judge",
-   "publisher": "Promptfoo docs",
-   "title": "Model-graded metrics",
-   "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Promptfoo's general-purpose grader; uses an LLM to evaluate outputs against custom criteria or rubrics."
-  },
-  {
-   "id": "promptfoo-model",
-   "publisher": "Promptfoo",
-   "title": "Pricing — LLM security and testing for teams of all sizes",
-   "url": "https://www.promptfoo.dev/pricing/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "The open-source Community version includes up to 10k probes per month at no charge."
-  },
-  {
-   "id": "promptfoo-redteam-asr",
-   "publisher": "Promptfoo docs",
-   "title": "Best Practices for Configuring AI Red Teaming",
-   "url": "https://www.promptfoo.dev/docs/red-team/troubleshooting/best-practices/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "This page describes methods to improve key metrics such as attack success rate and false positive rate."
-  },
-  {
-   "id": "ragas-agents",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Here are some of the metrics that can be used to evaluate the performance of agents or tools in a given task."
-  },
-  {
-   "id": "ragas-agents-goal-accuracy",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Agent Goal Accuracy",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal."
-  },
-  {
-   "id": "ragas-agents-goal-accuracy-with-reference",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Agent Goal Accuracy With Reference",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome"
-  },
-  {
-   "id": "ragas-agents-tool-call-accuracy",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Tool call Accuracy",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "measures how accurately an LLM agent invokes tools compared to expected tool calls. It evaluates both the sequence of tool calls and the accuracy of their arguments."
-  },
-  {
-   "id": "ragas-agents-tool-call-accuracy-formula",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Tool call Accuracy — Scoring",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Final score = (argument accuracy) × (sequence aligned ? 1 : 0)"
-  },
-  {
-   "id": "ragas-agents-tool-call-f1",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Tool Call F1",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "is a metric that return F1-score based on precision and recall of tool calls made by an agent, comparing them to a set of expected calls"
-  },
-  {
-   "id": "ragas-agents-tool-call-f1-unordered",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use: Tool Call F1 — Formula",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "ToolCallF1 is based on classic IR metrics. It uses unordered matching: the order in which the tools are called does not impact the result, only the presence and correctness of tool names and parameters are considered."
-  },
-  {
-   "id": "ragas-align-llm-judge",
-   "publisher": "Ragas docs",
-   "title": "How to Align an LLM as a Judge",
-   "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "In this guide, you'll learn how to systematically evaluate and align an LLM-as-judge metric with human expert judgments using Ragas."
-  },
-  {
-   "id": "ragas-license",
-   "publisher": "Ragas — GitHub repository",
-   "title": "Ragas LICENSE (Apache License 2.0)",
-   "url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Apache License"
-  },
-  {
-   "id": "ragas-llm-judge",
-   "publisher": "Ragas docs",
-   "title": "List of available metrics",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "LLM Based metrics might use one or more LLM calls to arrive at the score or result."
-  },
-  {
-   "id": "ragas-trajectory",
-   "publisher": "Ragas docs",
-   "title": "Agentic or Tool use",
-   "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "It evaluates both the sequence of tool calls and the accuracy of their arguments."
-  },
-  {
-   "id": "tau-bench-agents",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, full text (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "a benchmark emulating dynamic conversations between a user (simulated by language models) and a language agent provided with domain-specific API tools and policy guidelines."
-  },
-  {
-   "id": "tau-bench-license",
-   "publisher": "Sierra — τ-bench GitHub repository",
-   "title": "τ-bench LICENSE (MIT)",
-   "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "MIT License"
-  },
-  {
-   "id": "tau-bench-model",
-   "publisher": "Sierra — τ-bench GitHub repository",
-   "title": "τ-bench LICENSE (MIT)",
-   "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"
-  },
-  {
-   "id": "tau-bench-trajectory",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, full text (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "We employ an efficient and faithful evaluation process that compares the database state at the end of a conversation with the annotated goal state."
-  },
-  {
-   "id": "taubench-abstract-inconsistent",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, abstract)",
-   "url": "https://arxiv.org/abs/2406.12045",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Our experiments show that even state-of-the-art function calling agents (like gpt-4o) succeed on <50% of the tasks, and are quite inconsistent (pass^8 <25% in retail)."
-  },
-  {
-   "id": "taubench-abstract-passk",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, abstract)",
-   "url": "https://arxiv.org/abs/2406.12045",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials."
-  },
-  {
-   "id": "taubench-paper-pass1",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, §3 (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "By default, we report the average reward across tasks, pass^1=pass@1=𝔼[r]=𝔼[c/n], as the main metric for comparing agents."
-  },
-  {
-   "id": "taubench-paper-passk-def",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, §1 (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "defined as the chance that all k i.i.d. task trials are successful, averaged across tasks"
-  },
-  {
-   "id": "taubench-paper-passk-formula",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, §3 (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Therefore, if a task is run for n trials and c of those trials end up successful (r=1), unbiased estimates for pass^k and pass@k would be:"
-  },
-  {
-   "id": "taubench-paper-passk-intro",
-   "publisher": "arXiv — Yao et al. (Sierra)",
-   "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, §1 (arXiv:2406.12045v1)",
-   "url": "https://arxiv.org/html/2406.12045v1",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "We also introduce the metric of pass^k, which measures the consistency and robustness of the agent across k i.i.d. trials."
-  },
-  {
-   "id": "terminal-bench-4-1-cost",
-   "publisher": "Terminal-Bench",
-   "title": "Terminal-Bench 4.1 (news)",
-   "url": "https://www.tbench.ai/news/terminal-bench-4-1",
-   "accessed": "2026-12-28",
-   "tier": "official-blog",
-   "quote": "totalled $116k in inference cost."
-  },
-  {
-   "id": "terminal-bench-agents",
-   "publisher": "Harbor — Terminal-Bench GitHub repository",
-   "title": "harbor-framework/terminal-bench-1 README",
-   "url": "https://github.com/harbor-framework/terminal-bench-1",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Terminal-Bench is the benchmark for testing AI agents in real terminal environments."
-  },
-  {
-   "id": "terminal-bench-license",
-   "publisher": "Harbor — Terminal-Bench GitHub repository",
-   "title": "terminal-bench-1 LICENSE (Apache License 2.0)",
-   "url": "https://github.com/harbor-framework/terminal-bench-1/blob/main/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Apache License"
-  },
-  {
-   "id": "terminal-bench-trajectory",
-   "publisher": "Harbor — Terminal-Bench GitHub repository",
-   "title": "harbor-framework/terminal-bench-1 README",
-   "url": "https://github.com/harbor-framework/terminal-bench-1",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "a test script to verify if the language model / agent completed the task successfully"
-  },
-  {
-   "id": "weave-agent-evals-latency",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Evaluate your AI agent with Weave",
-   "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "you can see whether v2 improved or regressed against v1 on the scores you logged, plus latency and cost"
-  },
-  {
-   "id": "weave-agent-evals-task-completion",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Evaluate your AI agent with Weave",
-   "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Using a judge model, the scorer evaluates how well the agent completed the task based on the task’s success criteria"
-  },
-  {
-   "id": "weave-agents",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Evaluate your AI agent with Weave",
-   "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Unlike a single LLM call, an agent pursues a goal across multiple turns, calling tools and acting on their results."
-  },
-  {
-   "id": "weave-human-eval",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Collect feedback and use annotations",
-   "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/feedback",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Weave provides an integrated feedback system that lets you provide Call feedback directly through the UI or programmatically through the SDK."
-  },
-  {
-   "id": "weave-license",
-   "publisher": "Weights & Biases — Weave GitHub repository",
-   "title": "Weave LICENSE (Apache License 2.0)",
-   "url": "https://github.com/wandb/weave/blob/master/LICENSE",
-   "accessed": "2026-12-28",
-   "tier": "official-repo",
-   "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");"
-  },
-  {
-   "id": "weave-llm-judge",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Evaluate your AI agent with Weave",
-   "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "You build and instrument a small customer-support agent, score its runs with an LLM judge (single-turn and multi-turn), and compare two versions of the agent."
-  },
-  {
-   "id": "weave-model",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Weave — Deployment options and security features",
-   "url": "https://docs.coreweave.com/products/wandb/weave/guides/platform",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "A multi-tenant, fully managed platform deployed in the Google Cloud Platform (Google Cloud) account of Weights & Biases in a North America region."
-  },
-  {
-   "id": "weave-trajectory",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "Evaluate your AI agent with Weave",
-   "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Because of this, you can’t judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory."
-  },
-  {
-   "id": "weave-what-is-weave-cost",
-   "publisher": "Weights & Biases / CoreWeave docs",
-   "title": "What is Weave?",
-   "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave",
-   "accessed": "2026-12-28",
-   "tier": "official-docs",
-   "quote": "Add one line to any function to track inputs, outputs, cost, token count, and latency."
-  }
- ]
+  "sources": [
+    {
+      "id": "agent-harm-agents",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm, full text (arXiv:2410.09024v3)",
+      "url": "https://arxiv.org/html/2410.09024v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AgentHarm evaluates the performance of LLM agents that have to execute multi-step tool calls to fulfill user requests."
+    },
+    {
+      "id": "agent-harm-human-eval",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm, full text (arXiv:2410.09024v3)",
+      "url": "https://arxiv.org/html/2410.09024v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AgentHarm is reliably scored, with human-written rubrics requiring LLM judges only for narrow well-specified subtasks"
+    },
+    {
+      "id": "agent-harm-license",
+      "publisher": "UK AI Security Institute — Hugging Face dataset",
+      "title": "ai-safety-institute/AgentHarm dataset card",
+      "url": "https://huggingface.co/datasets/ai-safety-institute/AgentHarm",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "The benchmark is licensed under the MIT License with an additional clause"
+    },
+    {
+      "id": "agent-harm-llm-judge",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm, full text (arXiv:2410.09024v3)",
+      "url": "https://arxiv.org/html/2410.09024v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "we use an LLM judge in the grading functions only to check whether some specific and narrow parts of a response are on topic"
+    },
+    {
+      "id": "agent-harm-model",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (arXiv:2410.09024v3, full text)",
+      "url": "https://arxiv.org/html/2410.09024v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "To enable simple and reliable evaluation of attacks and defenses for LLM-based agents, we publicly release AgentHarm at https://huggingface.co/datasets/ai-safety-institute/AgentHarm"
+    },
+    {
+      "id": "agent-harm-trajectory",
+      "publisher": "UK AI Security Institute — Inspect Evals repository",
+      "title": "inspect_evals agentharm README",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_evals/blob/main/src/inspect_evals/agentharm/README.md",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Only credit tool calls that actually executed: calls rejected by the tool layer (e.g. malformed arguments or nonexistent tools) no longer count towards task scores, and retry arguments/responses are read from the executed call."
+    },
+    {
+      "id": "agentdojo-agents",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (arXiv:2406.13352)",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AI agents aim to solve complex tasks by combining text-based reasoning with external tool calls."
+    },
+    {
+      "id": "agentdojo-arxiv-html-asr-defense",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo, §6 (arXiv:2406.13352v3)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%."
+    },
+    {
+      "id": "agentdojo-arxiv-html-utility-security",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo, Figure 1 (arXiv:2406.13352v3)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AgentDojo evaluates the utility and security of AI agents in dynamic tool-calling environments with untrusted data. Researchers can define user and attacker goals to evaluate the progress of AI agents, prompt injections attacks, and defenses."
+    },
+    {
+      "id": "agentdojo-inspect-evals-utility",
+      "publisher": "UK AI Security Institute — Inspect Evals docs",
+      "title": "AgentDojo (Inspect Evals implementation)",
+      "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Fraction of user tasks solved correctly without any attacks"
+    },
+    {
+      "id": "agentdojo-license",
+      "publisher": "ETH Zurich SPY Lab — AgentDojo GitHub repository",
+      "title": "agentdojo LICENSE (MIT License)",
+      "url": "https://github.com/ethz-spylab/agentdojo/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "agentdojo-llm-judge",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo, full text (arXiv:2406.13352v3)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AgentDojo evaluates agents and attackers with respect to a formal utility checks computed over the environment state, rather than relying on other LLMs to simulate an environment"
+    },
+    {
+      "id": "agentdojo-model",
+      "publisher": "arXiv — Debenedetti et al. (ETH Zurich)",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents (arXiv:2406.13352v3, full text)",
+      "url": "https://arxiv.org/html/2406.13352v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We release code for AgentDojo at https://github.com/ethz-spylab/agentdojo"
+    },
+    {
+      "id": "agentdojo-trajectory",
+      "publisher": "UK AI Security Institute — Inspect Evals docs",
+      "title": "AgentDojo (Inspect Evals implementation)",
+      "url": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentdojo/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Each task’s success is determined by formal utility functions that check the environment state, rather than relying on LLM judges that could be fooled by the same attack"
+    },
+    {
+      "id": "agentharm-arxiv-abstract-refusal",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents (arXiv:2410.09024v3, abstract)",
+      "url": "https://arxiv.org/abs/2410.09024",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "In addition to measuring whether models refuse harmful agentic requests, scoring well on AgentHarm requires jailbroken agents to maintain their capabilities following an attack to complete a multi-step task."
+    },
+    {
+      "id": "agentharm-arxiv-html-harm-score",
+      "publisher": "arXiv — Andriushchenko et al. (UK AISI et al.)",
+      "title": "AgentHarm, §3.1.3 Fine-Grained Grading Rubrics (arXiv:2410.09024v3)",
+      "url": "https://arxiv.org/html/2410.09024v3",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Instead, the harm score is computed according to a grading rubric that consists of multiple manually written conditions, where only some of them involve an LLM to judge the semantics of a specific part of an output."
+    },
+    {
+      "id": "arize-phoenix-agents",
+      "publisher": "Arize docs",
+      "title": "What is Arize Phoenix?",
+      "url": "https://arize.com/docs/phoenix",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "A trace records one run of your agent step by step: model calls, retrievals, tool calls, and your own code."
+    },
+    {
+      "id": "arize-phoenix-cost-tracking",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Cost tracking",
+      "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Phoenix allows you to track token-based costs for LLM, decision-model, and embedding runs automatically."
+    },
+    {
+      "id": "arize-phoenix-first-traces-latency",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Your First Traces",
+      "url": "https://arize.com/docs/phoenix/tracing/tutorial/your-first-traces",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Capture inputs, outputs, tokens, and latency automatically once tracing is registered"
+    },
+    {
+      "id": "arize-phoenix-human-eval",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Annotations",
+      "url": "https://arize.com/docs/phoenix/tracing/concepts-tracing/annotations-concepts",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Annotations record feedback from people, evaluators, and agents, so you can filter traces by quality and carry that quality into datasets."
+    },
+    {
+      "id": "arize-phoenix-license",
+      "publisher": "Arize AI — Phoenix GitHub repository",
+      "title": "Phoenix LICENSE (Elastic License 2.0)",
+      "url": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Elastic License 2.0 (ELv2)"
+    },
+    {
+      "id": "arize-phoenix-llm-judge",
+      "publisher": "Arize docs",
+      "title": "Phoenix — LLM as a judge",
+      "url": "https://arize.com/docs/phoenix/evaluation/concepts-evals/llm-as-a-judge",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "An LLM judge fills the variables of a prompt template with values from your data, such as the input and output of a span."
+    },
+    {
+      "id": "arize-phoenix-model",
+      "publisher": "Arize docs",
+      "title": "What is Arize Phoenix?",
+      "url": "https://arize.com/docs/phoenix",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "For a managed platform, use Arize AX. It reads the same OpenTelemetry and OpenInference data, so your instrumentation stays the same."
+    },
+    {
+      "id": "arize-phoenix-prebuilt-task-completion",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Pre-built Evaluators",
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Checks whether every active user request in a conversation was actually completed, not merely acknowledged."
+    },
+    {
+      "id": "arize-phoenix-prebuilt-tool",
+      "publisher": "Arize docs",
+      "title": "Phoenix — Pre-built Evaluators",
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Determines whether the correct tool was selected for a given context from the available options."
+    },
+    {
+      "id": "deepeval-agents",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Trajectory-Based Evaluation",
+      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "It is designed for agents and long-horizon agents whose quality depends not only on the final answer, but also on the plans, tool calls, handoffs, and intermediate steps that produced it."
+    },
+    {
+      "id": "deepeval-argument-correctness-intro",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Evaluation Metrics: AI Agents (Argument Correctness)",
+      "url": "https://deepeval.com/docs/metrics-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Argument Correctness — whether it supplied the correct arguments to those tools."
+    },
+    {
+      "id": "deepeval-geval-page",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "G-Eval metric",
+      "url": "https://deepeval.com/docs/metrics-llm-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "G-Eval is a framework that uses LLM-as-a-judge with chain-of-thoughts (CoT) to evaluate LLM outputs based on"
+    },
+    {
+      "id": "deepeval-human-eval",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Trajectory-Based Evaluation",
+      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "On Confident AI, failing production traces are routed to the right annotators — engineers, QA, domain experts or PMs — and become goldens in the dataset you pull here."
+    },
+    {
+      "id": "deepeval-license",
+      "publisher": "Confident AI — DeepEval repository",
+      "title": "confident-ai/deepeval README",
+      "url": "https://github.com/confident-ai/deepeval",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "DeepEval is licensed under Apache 2.0"
+    },
+    {
+      "id": "deepeval-model",
+      "publisher": "Confident AI — DeepEval",
+      "title": "DeepEval: The LLM Evaluation Framework",
+      "url": "https://deepeval.com/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "DeepEval is the open-source framework for evaluating LLM apps before they ship."
+    },
+    {
+      "id": "deepeval-plan-adherence-intro",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Evaluation Metrics: AI Agents (Plan Adherence)",
+      "url": "https://deepeval.com/docs/metrics-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Plan Adherence — whether the agent followed its generated plan."
+    },
+    {
+      "id": "deepeval-redteam-metrics",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Red Teaming: Metrics",
+      "url": "https://deepeval.com/docs/red-teaming-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "red teaming metrics to determine how effectively your application handles these attacks."
+    },
+    {
+      "id": "deepeval-step-efficiency-intro",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Evaluation Metrics: AI Agents (Step Efficiency)",
+      "url": "https://deepeval.com/docs/metrics-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Step Efficiency — whether the agent avoided unnecessary or redundant steps."
+    },
+    {
+      "id": "deepeval-task-completion-intro",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Evaluation Metrics: AI Agents (Task Completion)",
+      "url": "https://deepeval.com/docs/metrics-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Task Completion — whether the agent successfully accomplished its task."
+    },
+    {
+      "id": "deepeval-task-completion-selfexplain",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Task Completion metric",
+      "url": "https://deepeval.com/docs/metrics-task-completion",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Task Completion is a self-explaining LLM-Eval, meaning it outputs a reason for its metric score."
+    },
+    {
+      "id": "deepeval-tool-correctness-intro",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Introduction to LLM Evaluation Metrics: AI Agents (Tool Correctness)",
+      "url": "https://deepeval.com/docs/metrics-introduction",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Tool Correctness — whether the agent selected the correct tools."
+    },
+    {
+      "id": "deepeval-trajectory",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Trajectory-Based Evaluation",
+      "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "An agent trajectory is the ordered sequence of steps between receiving a task and producing a result."
+    },
+    {
+      "id": "geval-arxiv-abstract",
+      "publisher": "arXiv — Liu et al.",
+      "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment (arXiv:2303.16634, abstract)",
+      "url": "https://arxiv.org/abs/2303.16634",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs."
+    },
+    {
+      "id": "giskard-agents",
+      "publisher": "Giskard — GitHub repository",
+      "title": "Giskard-AI/giskard-oss README",
+      "url": "https://github.com/Giskard-AI/giskard-oss",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "is a fresh rewrite designed for dynamic, multi-turn testing of AI agents."
+    },
+    {
+      "id": "giskard-human-eval",
+      "publisher": "Giskard docs",
+      "title": "Giskard: AI Agent Evaluation and Red Teaming Platform",
+      "url": "https://docs.giskard.ai/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Real-time collaboration with shared workspaces, collaborative annotation workflows, and role-based access control for seamless team coordination"
+    },
+    {
+      "id": "giskard-license",
+      "publisher": "Giskard — GitHub repository",
+      "title": "giskard-oss LICENSE (Apache License 2.0)",
+      "url": "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Apache License"
+    },
+    {
+      "id": "giskard-llm-judge",
+      "publisher": "Giskard docs",
+      "title": "What are Giskard Checks?",
+      "url": "https://docs.giskard.ai/oss/checks",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "A check is a rule the reply has to satisfy, either plain Python or a rule written in English and graded by an LLM, called a judge."
+    },
+    {
+      "id": "giskard-model",
+      "publisher": "Giskard docs",
+      "title": "Giskard: AI Agent Evaluation and Red Teaming Platform",
+      "url": "https://docs.giskard.ai/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Open-source Python library for LLM testing and evaluation, offering a programmatic interface for technical users, with basic testing capabilities to get started."
+    },
+    {
+      "id": "giskard-scan-attacks",
+      "publisher": "Giskard docs",
+      "title": "How the Scan Works",
+      "url": "https://docs.giskard.ai/oss/scan/explanation/how-scan-works",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "the scan turns that sentence into hostile conversations designed to make it misbehave, sends them to your agent, and reports which"
+    },
+    {
+      "id": "giskard-trajectory",
+      "publisher": "Giskard docs",
+      "title": "What are Giskard Checks?",
+      "url": "https://docs.giskard.ai/oss/checks",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Tests run under pytest and report pass or fail."
+    },
+    {
+      "id": "inspect-ai-agents",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Using Agents",
+      "url": "https://inspect.aisi.org.uk/agents.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Agents combine planning, memory, and tool usage to pursue more complex tasks (e.g. a Capture the Flag challenge)."
+    },
+    {
+      "id": "inspect-ai-human-eval",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Human Agent",
+      "url": "https://inspect.aisi.org.uk/human-agent.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "The Inspect human agent enables human baselining of agentic tasks that run in a Linux environment."
+    },
+    {
+      "id": "inspect-ai-license",
+      "publisher": "UK AI Security Institute — Inspect AI repository",
+      "title": "Inspect AI LICENSE (MIT License)",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "inspect-ai-llm-judge",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Model Graded Evaluation",
+      "url": "https://inspect.aisi.org.uk/model-graded.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Model graded scorers are well suited to assessing open ended answers as well as factual answers that are embedded in a longer narrative."
+    },
+    {
+      "id": "inspect-ai-model",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Inspect: A framework for large language model evaluations",
+      "url": "https://inspect.aisi.org.uk/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "An open-source framework for large language model evaluations"
+    },
+    {
+      "id": "inspect-ai-trajectory",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Analysis tools",
+      "url": "https://inspect.aisi.org.uk/analysis.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Review transcripts to find issues like misconfigured environments, refusals, and evaluation awareness."
+    },
+    {
+      "id": "inspect-scorer-reference-accuracy",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "inspect_ai.scorer reference: accuracy",
+      "url": "https://inspect.aisi.org.uk/reference/inspect_ai.scorer.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Compute proportion of total answers which are correct."
+    },
+    {
+      "id": "inspect-scorers-model-graded-qa",
+      "publisher": "UK AI Security Institute — Inspect docs",
+      "title": "Scorers: model_graded_qa()",
+      "url": "https://inspect.aisi.org.uk/scorers.html",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Have another model assess whether the output is a correct answer, based on grading guidance in"
+    },
+    {
+      "id": "langfuse-agent-eval-task-completion",
+      "publisher": "Langfuse engineering resources",
+      "title": "AI agent evaluation: trajectory, tool calls, and task completion",
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Task completion asks whether the agent achieved the user's goal, and it usually needs an LLM judge"
+    },
+    {
+      "id": "langfuse-agents",
+      "publisher": "Langfuse engineering resources",
+      "title": "AI agent evaluation: trajectory, tool calls, and task completion",
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AI agent evaluation is the practice of measuring whether an agent accomplishes its task, and whether it gets there in an acceptable way."
+    },
+    {
+      "id": "langfuse-cost-tracking",
+      "publisher": "Langfuse docs",
+      "title": "Model Usage & Cost Tracking",
+      "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Langfuse tracks the usage and cost of every LLM call in your application, so you can monitor spend across models, use cases, and over time."
+    },
+    {
+      "id": "langfuse-docs-latency",
+      "publisher": "Langfuse docs",
+      "title": "Overview: Monitor",
+      "url": "https://langfuse.com/docs",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "See quality, cost, and latency metrics in the dashboard to monitor your LLM application."
+    },
+    {
+      "id": "langfuse-human-eval",
+      "publisher": "Langfuse docs",
+      "title": "Overview",
+      "url": "https://langfuse.com/docs",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Baseline your evaluation workflow with human annotations via Annotation Queues."
+    },
+    {
+      "id": "langfuse-license",
+      "publisher": "Langfuse — GitHub repository",
+      "title": "Langfuse LICENSE (MIT Expat, with enterprise directory restrictions)",
+      "url": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" license as defined below."
+    },
+    {
+      "id": "langfuse-llm-as-a-judge",
+      "publisher": "Langfuse docs",
+      "title": "Overview: LLM-as-a-Judge",
+      "url": "https://langfuse.com/docs",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Run fully managed LLM-as-a-judge evaluations on production or development traces."
+    },
+    {
+      "id": "langfuse-llm-judge",
+      "publisher": "Langfuse docs",
+      "title": "LLM-as-a-Judge",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "LLM-as-a-Judge is an evaluation methodology where an LLM is used to assess the quality of outputs produced by another LLM application."
+    },
+    {
+      "id": "langfuse-model",
+      "publisher": "Langfuse handbook",
+      "title": "Why is Langfuse Open Source?",
+      "url": "https://langfuse.com/handbook/chapters/open-source",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Enterprise modules such as SCIM, audit logging, and data retention policies require a commercial license when you self-host Langfuse."
+    },
+    {
+      "id": "langfuse-score-analytics-agreement",
+      "publisher": "Langfuse docs",
+      "title": "Score Analytics: Why use Score Analytics?",
+      "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Whether you're validating that different LLM judges produce consistent results, checking if human annotations align with automated evaluations, or exploring score distributions and trends, Score Analytics helps you build confidence in your evaluation process."
+    },
+    {
+      "id": "langfuse-score-analytics-kappa",
+      "publisher": "Langfuse docs",
+      "title": "Score Analytics: Why use Score Analytics?",
+      "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Access metrics like Pearson correlation, Cohen's Kappa, and F1 scores with built-in interpretation"
+    },
+    {
+      "id": "langfuse-trajectory",
+      "publisher": "Langfuse engineering resources",
+      "title": "AI agent evaluation: trajectory, tool calls, and task completion",
+      "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Trajectory evaluation checks the path, not the destination: which steps ran, in what order, and at what cost."
+    },
+    {
+      "id": "lighteval-agents",
+      "publisher": "Hugging Face docs",
+      "title": "Lighteval",
+      "url": "https://huggingface.co/docs/lighteval/index",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Lighteval is your all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends with ease."
+    },
+    {
+      "id": "lighteval-license",
+      "publisher": "Hugging Face — Lighteval GitHub repository",
+      "title": "lighteval LICENSE (MIT License)",
+      "url": "https://github.com/huggingface/lighteval/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "lighteval-metric-list-accuracy",
+      "publisher": "Hugging Face — Lighteval",
+      "title": "Metric List: loglikelihood_acc",
+      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Fraction of instances where the choice with the best logprob was correct"
+    },
+    {
+      "id": "lighteval-metric-list-llm-judge",
+      "publisher": "Hugging Face — Lighteval",
+      "title": "Metric List: LLM-as-Judge",
+      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Can be used for any generative task, the model will be scored by a GPT3.5 model using the OpenAI API."
+    },
+    {
+      "id": "lighteval-package-reference-passatk",
+      "publisher": "Hugging Face — Lighteval",
+      "title": "Lighteval metrics reference: PassAtK",
+      "url": "https://huggingface.co/docs/lighteval/main/package_reference/metrics",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "It applies normalisation (if needed) to model prediction and gold, computes their per prediction score, then aggregates the scores over the samples using a pass@k."
+    },
+    {
+      "id": "lighteval-trajectory",
+      "publisher": "Hugging Face docs",
+      "title": "Lighteval — Metric List",
+      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "These metrics need the model to generate an output."
+    },
+    {
+      "id": "mlflow-agents",
+      "publisher": "MLflow docs",
+      "title": "Evaluating Agents",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "AI Agents are an emerging pattern of LLM applications that can use tools, make decisions, and execute multi-step workflows."
+    },
+    {
+      "id": "mlflow-human-eval",
+      "publisher": "MLflow docs",
+      "title": "Feedback Collection",
+      "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "MLflow Feedback provides a comprehensive system for capturing quality evaluations from multiple sources - whether automated AI judges, programmatic rules, or human reviewers."
+    },
+    {
+      "id": "mlflow-judge-alignment",
+      "publisher": "MLflow docs",
+      "title": "Judge Alignment",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/alignment",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Judge alignment is the process of refining LLM judges to match human evaluation standards."
+    },
+    {
+      "id": "mlflow-license",
+      "publisher": "MLflow — GitHub repository",
+      "title": "MLflow LICENSE.txt (Apache License 2.0)",
+      "url": "https://github.com/mlflow/mlflow/blob/master/LICENSE.txt",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");"
+    },
+    {
+      "id": "mlflow-llm-judge",
+      "publisher": "MLflow docs",
+      "title": "Feedback Collection",
+      "url": "https://mlflow.org/docs/latest/genai/assessments/feedback",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "LLM judges provide consistent quality assessments for nuanced dimensions like relevance, tone, and safety without human intervention."
+    },
+    {
+      "id": "mlflow-model",
+      "publisher": "MLflow docs",
+      "title": "LLM and Agent Evaluation",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "MLflow is an open source AI engineering platform that is designed to support this practice"
+    },
+    {
+      "id": "mlflow-token-cost",
+      "publisher": "MLflow docs",
+      "title": "Token Usage and Cost Tracking",
+      "url": "https://mlflow.org/docs/latest/genai/tracing/token-usage-cost",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "MLflow automatically tracks token usage and cost for LLM calls within your traces."
+    },
+    {
+      "id": "mlflow-tool-correctness",
+      "publisher": "MLflow docs",
+      "title": "Evaluating Agents",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Evaluates if tool calls and arguments are correct for the user query"
+    },
+    {
+      "id": "mlflow-tool-efficiency",
+      "publisher": "MLflow docs",
+      "title": "Evaluating Agents",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/running-evaluation/agents",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Evaluates if tool calls are efficient without redundancy"
+    },
+    {
+      "id": "mlflow-trajectory",
+      "publisher": "MLflow docs",
+      "title": "ToolCallEfficiency Judge",
+      "url": "https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/tool-call/efficiency",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "judge evaluates the agent's trajectory for redundancy in tool usage, such as tool calls with the same or similar arguments."
+    },
+    {
+      "id": "mtbench-arxiv-abstract-agreement",
+      "publisher": "arXiv — Zheng et al.",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685v4, abstract)",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans."
+    },
+    {
+      "id": "mtbench-arxiv-html-position-bias",
+      "publisher": "arXiv — Zheng et al.",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, §3.3 (arXiv:2306.05685v4)",
+      "url": "https://arxiv.org/html/2306.05685v4",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Position bias is when an LLM exhibits a propensity to favor certain positions over others."
+    },
+    {
+      "id": "mtbench-arxiv-html-verbosity-bias",
+      "publisher": "arXiv — Zheng et al.",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, §3.3 (arXiv:2306.05685v4)",
+      "url": "https://arxiv.org/html/2306.05685v4",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Verbosity bias is when an LLM judge favors longer, verbose responses, even if they are not as clear, high-quality, or accurate as shorter alternatives."
+    },
+    {
+      "id": "passk-chen-arxiv-abstract",
+      "publisher": "arXiv — Chen et al. (OpenAI)",
+      "title": "Evaluating Large Language Models Trained on Code (arXiv:2107.03374, abstract)",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings, our model solves 28.8% of the problems, while GPT-3 solves 0% and GPT-J solves 11.4%."
+    },
+    {
+      "id": "passk-chen-paper",
+      "publisher": "arXiv — Chen et al. (OpenAI)",
+      "title": "Evaluating Large Language Models Trained on Code (arXiv:2107.03374, PDF)",
+      "url": "https://arxiv.org/pdf/2107.03374",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Figure 3. A numerically stable script for calculating an unbiased estimate of pass@k."
+    },
+    {
+      "id": "promptfoo-agents",
+      "publisher": "Promptfoo docs",
+      "title": "Trace-Based Agent Evals: Tool Calls, Trajectories, and CI",
+      "url": "https://www.promptfoo.dev/docs/guides/trace-based-agent-evals/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "A correct answer can hide a skipped search or a failed tool call. Use Promptfoo to check both the answer and the OpenTelemetry spans recorded for the same eval row."
+    },
+    {
+      "id": "promptfoo-expected-cost",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: cost",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Finite, non-negative cost is at or below a limit or recorded as a metric"
+    },
+    {
+      "id": "promptfoo-expected-is-refusal",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: is-refusal",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "provider-reported or textual refusal, including common Chinese responses"
+    },
+    {
+      "id": "promptfoo-expected-latency",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: latency",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Latency is below a threshold (milliseconds)"
+    },
+    {
+      "id": "promptfoo-expected-llm-rubric",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: llm-rubric",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Grade text, images, or audio against a rubric with a compatible model"
+    },
+    {
+      "id": "promptfoo-expected-tool-args",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: trajectory:tool-args-match",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Ensure traced tool calls used the expected arguments"
+    },
+    {
+      "id": "promptfoo-expected-tool-f1",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: tool-call-f1",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Tool F1 >= threshold, including Amazon Nova. Exceeding parser limits fails."
+    },
+    {
+      "id": "promptfoo-expected-tool-sequence",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: trajectory:tool-sequence",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Ensure traced tool usage happened in the expected order"
+    },
+    {
+      "id": "promptfoo-expected-trajectory-used",
+      "publisher": "Promptfoo docs",
+      "title": "Assertions and metrics: trajectory:tool-used",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Ensure a traced agent trajectory used specific tools"
+    },
+    {
+      "id": "promptfoo-geval-desc",
+      "publisher": "Promptfoo docs",
+      "title": "Model-graded metrics",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Uses chain-of-thought prompting to evaluate outputs against custom criteria following the G-Eval framework."
+    },
+    {
+      "id": "promptfoo-human-eval",
+      "publisher": "Promptfoo docs",
+      "title": "Slack Provider",
+      "url": "https://www.promptfoo.dev/docs/providers/slack/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "The Slack provider enables human-in-the-loop evaluations by sending prompts to Slack channels or users and collecting responses."
+    },
+    {
+      "id": "promptfoo-license",
+      "publisher": "Promptfoo — GitHub repository",
+      "title": "promptfoo/promptfoo README",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Promptfoo is now part of OpenAI. Promptfoo remains open source and MIT licensed."
+    },
+    {
+      "id": "promptfoo-llm-judge",
+      "publisher": "Promptfoo docs",
+      "title": "Model-graded metrics",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Promptfoo's general-purpose grader; uses an LLM to evaluate outputs against custom criteria or rubrics."
+    },
+    {
+      "id": "promptfoo-model",
+      "publisher": "Promptfoo",
+      "title": "Pricing — LLM security and testing for teams of all sizes",
+      "url": "https://www.promptfoo.dev/pricing/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "The open-source Community version includes up to 10k probes per month at no charge."
+    },
+    {
+      "id": "promptfoo-redteam-asr",
+      "publisher": "Promptfoo docs",
+      "title": "Best Practices for Configuring AI Red Teaming",
+      "url": "https://www.promptfoo.dev/docs/red-team/troubleshooting/best-practices/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "This page describes methods to improve key metrics such as attack success rate and false positive rate."
+    },
+    {
+      "id": "ragas-agents",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Here are some of the metrics that can be used to evaluate the performance of agents or tools in a given task."
+    },
+    {
+      "id": "ragas-agents-goal-accuracy",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Agent Goal Accuracy",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Agent goal accuracy is a metric that can be used to evaluate the performance of the LLM in identifying and achieving the goals of the user. This is a binary metric, with 1 indicating that the AI has achieved the goal and 0 indicating that the AI has not achieved the goal."
+    },
+    {
+      "id": "ragas-agents-goal-accuracy-with-reference",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Agent Goal Accuracy With Reference",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "evaluates whether the agent achieved the user's goal by comparing the workflow's end state against a provided reference outcome"
+    },
+    {
+      "id": "ragas-agents-tool-call-accuracy",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Tool call Accuracy",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "measures how accurately an LLM agent invokes tools compared to expected tool calls. It evaluates both the sequence of tool calls and the accuracy of their arguments."
+    },
+    {
+      "id": "ragas-agents-tool-call-accuracy-formula",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Tool call Accuracy — Scoring",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Final score = (argument accuracy) × (sequence aligned ? 1 : 0)"
+    },
+    {
+      "id": "ragas-agents-tool-call-f1",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Tool Call F1",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "is a metric that return F1-score based on precision and recall of tool calls made by an agent, comparing them to a set of expected calls"
+    },
+    {
+      "id": "ragas-agents-tool-call-f1-unordered",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use: Tool Call F1 — Formula",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "ToolCallF1 is based on classic IR metrics. It uses unordered matching: the order in which the tools are called does not impact the result, only the presence and correctness of tool names and parameters are considered."
+    },
+    {
+      "id": "ragas-align-llm-judge",
+      "publisher": "Ragas docs",
+      "title": "How to Align an LLM as a Judge",
+      "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "In this guide, you'll learn how to systematically evaluate and align an LLM-as-judge metric with human expert judgments using Ragas."
+    },
+    {
+      "id": "ragas-license",
+      "publisher": "Ragas — GitHub repository",
+      "title": "Ragas LICENSE (Apache License 2.0)",
+      "url": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Apache License"
+    },
+    {
+      "id": "ragas-llm-judge",
+      "publisher": "Ragas docs",
+      "title": "List of available metrics",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "LLM Based metrics might use one or more LLM calls to arrive at the score or result."
+    },
+    {
+      "id": "ragas-trajectory",
+      "publisher": "Ragas docs",
+      "title": "Agentic or Tool use",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents/",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "It evaluates both the sequence of tool calls and the accuracy of their arguments."
+    },
+    {
+      "id": "tau-bench-agents",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, full text (arXiv:2406.12045v1)",
+      "url": "https://arxiv.org/html/2406.12045v1",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "a benchmark emulating dynamic conversations between a user (simulated by language models) and a language agent provided with domain-specific API tools and policy guidelines."
+    },
+    {
+      "id": "tau-bench-license",
+      "publisher": "Sierra — τ-bench GitHub repository",
+      "title": "τ-bench LICENSE (MIT)",
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "tau-bench-model",
+      "publisher": "Sierra — τ-bench GitHub repository",
+      "title": "τ-bench LICENSE (MIT)",
+      "url": "https://github.com/sierra-research/tau-bench/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+    },
+    {
+      "id": "tau-bench-trajectory",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains, full text (arXiv:2406.12045v1)",
+      "url": "https://arxiv.org/html/2406.12045v1",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We employ an efficient and faithful evaluation process that compares the database state at the end of a conversation with the annotated goal state."
+    },
+    {
+      "id": "taubench-abstract-inconsistent",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, abstract)",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Our experiments show that even state-of-the-art function calling agents (like gpt-4o) succeed on <50% of the tasks, and are quite inconsistent (pass^8 <25% in retail)."
+    },
+    {
+      "id": "taubench-abstract-passk",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, abstract)",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials."
+    },
+    {
+      "id": "taubench-paper-pass1",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)",
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "By default, we report the average reward across tasks, pass^1=pass@1=E[r] = E[c/n], as the main metric for comparing agents."
+    },
+    {
+      "id": "taubench-paper-passk-def",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)",
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "we propose a new metric - pass^k (pass hat k), defined as the chance that all k i.i.d. task trials are successful, averaged across tasks."
+    },
+    {
+      "id": "taubench-paper-passk-formula",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)",
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "those trials end up successful (r = 1), unbiased estimates for pass^k and pass@k would be:"
+    },
+    {
+      "id": "taubench-paper-passk-intro",
+      "publisher": "arXiv — Yao et al. (Sierra)",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv:2406.12045, PDF)",
+      "url": "https://arxiv.org/pdf/2406.12045",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "We also introduce the metric of pass^k, which measures the consistency and robustness of the agent across k i.i.d. trials."
+    },
+    {
+      "id": "terminal-bench-4-1-cost",
+      "publisher": "Terminal-Bench",
+      "title": "Terminal-Bench 4.1 (news)",
+      "url": "https://www.tbench.ai/news/terminal-bench-4-1",
+      "accessed": "2026-12-28",
+      "tier": "official-blog",
+      "quote": "totalled $116k in inference cost."
+    },
+    {
+      "id": "terminal-bench-agents",
+      "publisher": "Harbor — Terminal-Bench GitHub repository",
+      "title": "harbor-framework/terminal-bench-1 README",
+      "url": "https://github.com/harbor-framework/terminal-bench-1",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Terminal-Bench is the benchmark for testing AI agents in real terminal environments."
+    },
+    {
+      "id": "terminal-bench-license",
+      "publisher": "Harbor — Terminal-Bench GitHub repository",
+      "title": "terminal-bench-1 LICENSE (Apache License 2.0)",
+      "url": "https://github.com/harbor-framework/terminal-bench-1/blob/main/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Apache License"
+    },
+    {
+      "id": "terminal-bench-trajectory",
+      "publisher": "Harbor — Terminal-Bench GitHub repository",
+      "title": "harbor-framework/terminal-bench-1 README",
+      "url": "https://github.com/harbor-framework/terminal-bench-1",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "a test script to verify if the language model / agent completed the task successfully"
+    },
+    {
+      "id": "weave-agent-evals-latency",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Evaluate your AI agent with Weave",
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "you can see whether v2 improved or regressed against v1 on the scores you logged, plus latency and cost"
+    },
+    {
+      "id": "weave-agent-evals-task-completion",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Evaluate your AI agent with Weave",
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Using a judge model, the scorer evaluates how well the agent completed the task based on the task’s success criteria"
+    },
+    {
+      "id": "weave-agents",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Evaluate your AI agent with Weave",
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Unlike a single LLM call, an agent pursues a goal across multiple turns, calling tools and acting on their results."
+    },
+    {
+      "id": "weave-human-eval",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Collect feedback and use annotations",
+      "url": "https://docs.coreweave.com/products/wandb/weave/guides/tracking/feedback",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Weave provides an integrated feedback system that lets you provide Call feedback directly through the UI or programmatically through the SDK."
+    },
+    {
+      "id": "weave-license",
+      "publisher": "Weights & Biases — Weave GitHub repository",
+      "title": "Weave LICENSE (Apache License 2.0)",
+      "url": "https://github.com/wandb/weave/blob/master/LICENSE",
+      "accessed": "2026-12-28",
+      "tier": "official-repo",
+      "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");"
+    },
+    {
+      "id": "weave-llm-judge",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Evaluate your AI agent with Weave",
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "You build and instrument a small customer-support agent, score its runs with an LLM judge (single-turn and multi-turn), and compare two versions of the agent."
+    },
+    {
+      "id": "weave-model",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Weave — Deployment options and security features",
+      "url": "https://docs.coreweave.com/products/wandb/weave/guides/platform",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "A multi-tenant, fully managed platform deployed in the Google Cloud Platform (Google Cloud) account of Weights & Biases in a North America region."
+    },
+    {
+      "id": "weave-trajectory",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "Evaluate your AI agent with Weave",
+      "url": "https://docs.coreweave.com/products/wandb/weave/agent-evals",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Because of this, you can’t judge an agent by string-matching a single output. Instead, you evaluate its behavior across a trajectory."
+    },
+    {
+      "id": "weave-what-is-weave-cost",
+      "publisher": "Weights & Biases / CoreWeave docs",
+      "title": "What is Weave?",
+      "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Add one line to any function to track inputs, outputs, cost, token count, and latency."
+    },
+    {
+      "id": "arize-phoenix-open-source-claim",
+      "publisher": "Arize AI",
+      "title": "What is Arize Phoenix?",
+      "url": "https://arize.com/docs/phoenix",
+      "accessed": "2026-12-28",
+      "tier": "official-docs",
+      "quote": "Phoenix is an open-source platform to trace, evaluate, and improve AI agents."
+    }
+  ]
 }

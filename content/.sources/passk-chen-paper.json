@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/pdf/2107.03374",
+  "fetchedAt": "2026-12-28",
+  "rendering": "pdf",
+  "excerpt": "in pass@$k$ samples c n which pass unit tests, and calculate the \"\"\" unbiased estimator if n - c < k: return 1.0 return 1.0 - np.prod(1.0 - k / n-c np.arange(n - c + 1, n + 1)) pass@k := E 1 - kn (1) Figure 3. A numerically stable script for calculating an unbiased estimate of pass@k. Problems k Calculating this estimator directly results in very large num- Later, we provide evidence that BLEU score may not be bers and numerical instability. In Figure 3, we include a a reliable in",
+  "status": 200
+}
