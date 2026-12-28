@@ -100,10 +100,15 @@ if (jsFiles.length) fail(`vite emitted javascript: ${jsFiles.join(', ')}`)
 if (cssFiles.length !== 1) fail(`expected one stylesheet, found ${cssFiles.length}`)
 const cssFile = path.relative(dist, cssFiles[0]).split(path.sep).join('/')
 
-const pages = renderAll(
-  { frameworks, metrics, sources, excerpts },
-  { cssFile, normaliseUrl },
-)
+let pages
+try {
+  pages = renderAll(
+    { frameworks, metrics, sources, excerpts },
+    { cssFile, normaliseUrl },
+  )
+} catch (err) {
+  fail(err instanceof Error ? err.message : String(err))
+}
 const expectToc = frameworks.length + metrics.length > 0
 for (const page of pages) {
   const details = (page.html.match(/<details\b/g) || []).length

@@ -63,6 +63,54 @@ function maxFetched(ids, excerpts) {
   return max
 }
 
+function stringValues(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return []
+  const out = []
+  for (const value of Object.values(obj)) {
+    if (typeof value === 'string' && value) out.push(value)
+  }
+  return out
+}
+
+// evidence.* and metric_evidence.* values are source ids. The page date is the
+// max over source_ids ∪ those ids. They have to be a subset of source_ids too,
+// or the build fails — the two maxima then coincide by construction.
+export function evidenceSourceIds(record) {
+  return [...stringValues(record && record.evidence), ...stringValues(record && record.metric_evidence)]
+}
+
+export function assertEvidenceInSourceIds(record, kind) {
+  const cited = new Set(Array.isArray(record.source_ids) ? record.source_ids : [])
+  const missing = []
+  const ev = record && record.evidence && typeof record.evidence === 'object' && !Array.isArray(record.evidence) ? record.evidence : {}
+  for (const [key, value] of Object.entries(ev)) {
+    if (typeof value === 'string' && value && !cited.has(value)) missing.push(`evidence.${key}=${value}`)
+  }
+  const me = record && record.metric_evidence && typeof record.metric_evidence === 'object' && !Array.isArray(record.metric_evidence) ? record.metric_evidence : {}
+  for (const [key, value] of Object.entries(me)) {
+    if (typeof value === 'string' && value && !cited.has(value)) missing.push(`metric_evidence.${key}=${value}`)
+  }
+  if (missing.length) {
+    throw new Error(`${kind} ${record.id}: evidence source missing from source_ids: ${missing.join(', ')}`)
+  }
+}
+
+export function fetchedIds(record, kind) {
+  assertEvidenceInSourceIds(record, kind)
+  const cited = Array.isArray(record.source_ids) ? record.source_ids : []
+  return [...cited, ...evidenceSourceIds(record)]
+}
+
+export function pageFetched(record, excerpts, kind) {
+  return maxFetched(fetchedIds(record, kind), excerpts)
+}
+
+function aggregateFetched(records, excerpts, kind) {
+  const ids = []
+  for (const record of records) ids.push(...fetchedIds(record, kind))
+  return maxFetched(ids, excerpts)
+}
+
 export function disagreement(fw, byIdMap) {
   if (fw.model === 'open-source') return []
   const cited = (fw.source_ids || []).map((id) => byIdMap.get(id)).filter(Boolean)
@@ -231,7 +279,7 @@ ${toc}`,
       cssFile,
       current: 'frameworks',
       crumbs: crumbNav(fwIndex, [{ file: 'index.html', label: 'Home' }]),
-      fetched: maxFetched(frameworks.flatMap((fw) => fw.source_ids || []), excerpts),
+      fetched: aggregateFetched(frameworks, excerpts, 'framework'),
       main: `<h1>Frameworks</h1>
 ${kindNav(fwIndex, frameworks)}
 ${frameworks.length ? fwList : emptyBlock(relHref(fwIndex, 'index.html'), 'Home')}`,
@@ -257,7 +305,7 @@ ${frameworks.length ? fwList : emptyBlock(relHref(fwIndex, 'index.html'), 'Home'
           { file: 'index.html', label: 'Home' },
           { file: 'frameworks/index.html', label: 'Frameworks' },
         ]),
-        fetched: maxFetched(rows.flatMap((fw) => fw.source_ids || []), excerpts),
+        fetched: aggregateFetched(rows, excerpts, 'framework'),
         main: `<h1>${esc(label(kind))}</h1>
 ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All frameworks')}`,
       }),
@@ -326,7 +374,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
           { file: 'frameworks/index.html', label: 'Frameworks' },
           { file: `frameworks/kind/${fw.kind}/index.html`, label: label(fw.kind) },
         ]),
-        fetched: maxFetched(fw.source_ids || [], excerpts),
+        fetched: pageFetched(fw, excerpts, 'framework'),
         main: `<h1>${esc(fw.name)}</h1>
 <p class="lede">${esc(fw.summary)}</p>
 <dl class="rows">${facts.join('')}</dl>
@@ -354,7 +402,7 @@ ${conflictHtml}
       cssFile,
       current: 'metrics',
       crumbs: crumbNav(metIndex, [{ file: 'index.html', label: 'Home' }]),
-      fetched: maxFetched(metrics.flatMap((m) => m.source_ids || []), excerpts),
+      fetched: aggregateFetched(metrics, excerpts, 'metric'),
       main: `<h1>Metrics</h1>
 ${categoryNav(metIndex, metrics)}
 ${metrics.length ? metList : emptyBlock(relHref(metIndex, 'index.html'), 'Home')}`,
@@ -380,7 +428,7 @@ ${metrics.length ? metList : emptyBlock(relHref(metIndex, 'index.html'), 'Home')
           { file: 'index.html', label: 'Home' },
           { file: 'metrics/index.html', label: 'Metrics' },
         ]),
-        fetched: maxFetched(rows.flatMap((m) => m.source_ids || []), excerpts),
+        fetched: aggregateFetched(rows, excerpts, 'metric'),
         main: `<h1>${esc(label(category))}</h1>
 ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metrics')}`,
       }),
@@ -417,7 +465,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metr
           { file: 'metrics/index.html', label: 'Metrics' },
           { file: `metrics/category/${metric.category}/index.html`, label: label(metric.category) },
         ]),
-        fetched: maxFetched(metric.source_ids || [], excerpts),
+        fetched: pageFetched(metric, excerpts, 'metric'),
         main: `<h1>${esc(metric.name)}</h1>
 ${alias}
 <p><a href="${esc(relHref(file, `metrics/category/${metric.category}/index.html`))}">${esc(label(metric.category))}</a></p>
