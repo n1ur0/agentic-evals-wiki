@@ -8,4 +8,4 @@ The build reads `WIKI_CONTENT_DIR` (default `content`) and writes one directory 
 
 ## Content schema
 
-The dataset lives in `content/` (`frameworks.json`, `metrics.json`, `sources.json`, with fetched excerpts in `content/.sources/`). The full data model, including the optional `evidence_note` (framework) and `formula_note` (metric or source) fields, is documented in [`docs/content-schema.md`](docs/content-schema.md).
+The dataset lives in `content/` (`frameworks.json`, `metrics.json`, `sources.json`, with fetched excerpts in `content/.sources/`). The full data model, including the optional `evidence_note` (framework) and `formula_note` (metric or source) fields, is documented in [`docs/content-schema.md`](docs/content-schema.md). The "sources disagree" aside is inferred, not authored: it renders only when the licence evidence quotes a non-OSI licence (Elastic License / ELv2) and another official quote says "open-source".

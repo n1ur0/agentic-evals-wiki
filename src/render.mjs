@@ -111,29 +111,33 @@ function aggregateFetched(records, excerpts, kind) {
   return maxFetched(ids, excerpts)
 }
 
+// "open source" in an official quote is not a claim about this framework.
+// Probed on the shipped catalogue: bedrock-agentcore-evaluations has no
+// limitation matching /sources disagree/i. The aside fired because
+// aws-agentcore-third-party-evaluators ("DeepEval and AutoEval are open
+// source evaluators") matched /\bopen[-\s]?source\b/i and evidence.model
+// (the pricing page) did not. A text match cannot tell that subject apart,
+// so the note is gated on the licence evidence only: evidence.license must
+// quote a non-OSI licence (Elastic License / ELv2, the Phoenix shape) and a
+// different official cited quote must say "open-source". An explicit
+// conflicts: [{ field, source_ids, note }] field is not in the schema.
+const NON_OSI_LICENCE = /\b(?:elastic license|elv2)\b/i
+
 export function disagreement(fw, byIdMap) {
   if (fw.model === 'open-source') return []
-  const cited = (fw.source_ids || []).map((id) => byIdMap.get(id)).filter(Boolean)
-  const official = cited.filter((s) => String(s.tier || '').startsWith('official-'))
+  const license = byIdMap.get(fw.evidence && fw.evidence.license)
+  if (!license || !String(license.tier || '').startsWith('official-')) return []
+  if (!NON_OSI_LICENCE.test(license.quote || '')) return []
   const saysOpen = (s) => /\bopen[-\s]?source\b/i.test(s.quote || '')
-  const openClaims = official.filter(saysOpen)
+  if (saysOpen(license)) return []
+  const openClaims = (fw.source_ids || [])
+    .map((id) => byIdMap.get(id))
+    .filter((s) => s && s.id !== license.id && String(s.tier || '').startsWith('official-') && saysOpen(s))
   if (openClaims.length === 0) return []
-  const phrase = (fw.limitations || []).some((line) => /sources disagree/i.test(line))
   const picked = new Map()
   for (const s of openClaims) picked.set(s.id, s)
-  // The other side is an official model/licence source whose own quote does not
-  // say "open-source". A note with only the open-source quotes would claim a
-  // disagreement those sources do not have with each other. Licence is included
-  // when a limitation records the disagreement (Phoenix: Elastic License vs the
-  // docs' "open-source platform").
-  const keys = phrase ? ['model', 'license'] : ['model']
-  for (const key of keys) {
-    const s = byIdMap.get(fw.evidence && fw.evidence[key])
-    if (s && String(s.tier || '').startsWith('official-') && !saysOpen(s)) picked.set(s.id, s)
-  }
-  const rows = [...picked.values()]
-  if (!rows.some((s) => !saysOpen(s))) return []
-  return rows.sort(byId)
+  picked.set(license.id, license)
+  return [...picked.values()].sort(byId)
 }
 
 function shell({ title, fromFile, cssFile, current, crumbs, main, fetched }) {
@@ -512,10 +516,11 @@ ${formula}
     })
     .join('')
   const pdfCount = [...groups.values()].flat().filter((s) => s.rendering === 'pdf').length
-  // QA not_covered: PDF quotes are verified with pdftotext only; a browser has
-  // no Ctrl-F path over PDF text, so say so where the quotes are listed.
+  // QA not_covered: PDF quotes are verified with pdftotext only. The Chrome
+  // PDF viewer has no DOM text (window.find cannot see it) but its own find
+  // bar does answer Ctrl-F. Say that, not "browsers offer no Ctrl-F".
   const pdfNote = pdfCount
-    ? `<p class="note pdf-note">PDF sources (${pdfCount}): excerpts are pdftotext-verified only. The quoted text is matched against pdftotext output, and browsers offer no Ctrl-F over PDF text, so there is no in-browser find path for these quotes — use the PDF viewer's own search or the excerpt shown here.</p>`
+    ? `<p class="note pdf-note">PDF sources (${pdfCount}): excerpts are pdftotext-verified only. The quoted text is matched against pdftotext output. A PDF has no DOM text, so window.find cannot see these quotes; use the PDF viewer's own find bar, or the excerpt shown here.</p>`
     : ''
   add(
     srcFile,

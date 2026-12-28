@@ -126,6 +126,8 @@ Example (source object):
 | `evidence_note` | string, optional | ≤ 600 chars |
 | `last_verified` | `YYYY-MM-DD` | not in the future |
 
+A framework page's "sources disagree" aside is not a content field. `src/render.mjs` renders it only when `evidence.license` quotes a non-OSI licence (Elastic License / ELv2) and a different official cited quote says "open-source" — Phoenix, where the docs say "open-source platform" and the LICENSE file is Elastic License 2.0. A quote or a limitation that says "open source" about some other tool does not render the aside: the match cannot tell the subject apart (AgentCore Evaluations' third-party evaluators page says that about DeepEval and AutoEval). An explicit `conflicts: [{ field, source_ids (≥ 2), note }]` field is not in this schema.
+
 ### Metric
 
 | Field | Type | Notes |

@@ -57,7 +57,6 @@ writeFileSync(path.join(qa, 'links.txt'), linkProblems.length ? linkProblems.joi
 if (linkProblems.length) fail(`link check ${linkProblems.length}`)
 
 const phoenix = readHtml('frameworks/arize-phoenix/index.html')
-const harm = readHtml('frameworks/agent-harm/index.html')
 const judgeKind = readHtml('frameworks/kind/judge-service/index.html')
 const formula = readHtml('metrics/pass-at-k/index.html')
 // Fixture catalogue uses task-success; the shipped catalogue's null-formula metric is task-completion.
@@ -65,16 +64,33 @@ const plainRel = existsSync(path.join(dist, 'metrics', 'task-success', 'index.ht
   ? 'metrics/task-success/index.html'
   : 'metrics/task-completion/index.html'
 const plain = readHtml(plainRel)
-const promptfoo = readHtml('frameworks/promptfoo/index.html')
 if (!phoenix.includes('sources disagree')) fail('phoenix missing sources disagree')
 if (!phoenix.includes('open-source platform')) fail('phoenix missing open-source claim')
 if (!phoenix.includes('Elastic License 2.0')) fail('phoenix missing license claim')
 if (!phoenix.includes('class="fact-license"')) fail('phoenix license row hidden')
+// Whitelist, not a blacklist of known false conflicts. The only honest
+// disagreement on the shipped catalogue is Phoenix (docs vs Elastic License 2.0).
+const conflictPages = htmlFiles.filter((rel) => readHtml(rel).includes('class="conflict"'))
+if (conflictPages.length !== 1 || conflictPages[0] !== 'frameworks/arize-phoenix/index.html') {
+  fail(`conflict pages [${conflictPages.join(', ')}], expected [frameworks/arize-phoenix/index.html]`)
+}
 // Null fields are omitted, not printed. AgentHarm's website is set in the shipped catalogue, so that row may show.
 const nullPages = htmlFiles.filter((rel) => />null<|>undefined</.test(readHtml(rel)))
 if (nullPages.length) fail(`rendered null: ${nullPages.join(', ')}`)
-if (harm.includes('sources disagree')) fail('agent-harm false conflict')
-if (promptfoo.includes('sources disagree')) fail('promptfoo false conflict')
+// license: null must not render an empty licence row. The two judge services also have repo: null.
+for (const rel of [
+  'frameworks/agent-harm/index.html',
+  'frameworks/microsoft-foundry/index.html',
+  'frameworks/bedrock-agentcore-evaluations/index.html',
+]) {
+  if (readHtml(rel).includes('class="fact-license"')) fail(`${rel} renders a licence row for a null licence`)
+}
+for (const rel of [
+  'frameworks/microsoft-foundry/index.html',
+  'frameworks/bedrock-agentcore-evaluations/index.html',
+]) {
+  if (readHtml(rel).includes('class="fact-repo"')) fail(`${rel} renders a repository row for a null repo`)
+}
 // Fixture catalogue: empty judge-service kind, with a way back to the index.
 // Shipped v2 catalogue: two evidenced entries (no "0 entries" claim).
 const judgeEntries = (judgeKind.match(/<article class="entry">/g) || []).length
