@@ -377,7 +377,7 @@
         "Human annotation in the UI, user feedback capture, and project evaluators that score new traffic"
       ],
       "limitations": [
-        "Sources disagree: the documentation calls Phoenix an open-source platform, but the LICENSE file is Elastic License 2.0 (source-available, not OSI-approved) and the docs point managed deployments to Arize AX; model is recorded as open-core.",
+        "The documentation calls Phoenix an open-source platform, but the LICENSE file is Elastic License 2.0 (source-available, not OSI-approved) and the docs point managed deployments to Arize AX; model is recorded as open-core.",
         "The Elastic License bars offering Phoenix to third parties as a hosted or managed service.",
         "No trajectory-level evaluator was verifiable from fetchable docs: the trace-level evaluation cookbook entry listed in the docs index redirects to the docs home, and the ATIF/Harbor docs attach an agent trajectory as a trace while the verifier's rewards become the evaluations."
       ],
@@ -412,6 +412,7 @@
           "note": "The docs page says \"Phoenix is an open-source platform to trace, evaluate, and improve AI agents.\"; the repository LICENSE file quotes Elastic License 2.0 (ELv2), which is source-available, not OSI-approved. The catalogue records license as Elastic-2.0."
         }
       ],
+      "evidence_note": "trajectory=false is indirect: none of the 729 URLs in the Phoenix docs sitemap or its llms.txt documents a trajectory-level evaluator. 'trajectory' appears only in the ATIF upload and Harbor pages, where an agent trajectory is stored as a trace and the Harbor verifier's reward becomes the evaluation; the trace-level evaluation cookbook entry redirects to the docs home. The cited Harbor line shows Phoenix storing runs, rewards and traces while the verifier grades.",
       "last_verified": "2026-12-28"
     },
     {
@@ -595,6 +596,7 @@
         "capabilities.llm_judge": "giskard-llm-judge",
         "capabilities.human_eval": "giskard-human-eval"
       },
+      "evidence_note": "trajectory=false is indirect: none of the 150 URLs in the Giskard docs sitemap or its llms.txt mentions a trajectory score. The docs define a check as a per-reply rule that passes or fails under pytest; multi-turn scenarios, stateful checks and WithSpy inspect call-level behaviour, but the result is still a pass/fail check list, not a trajectory score. The cited line ('Tests run under pytest and report pass or fail.') is the grading contract.",
       "last_verified": "2026-12-28"
     },
     {
@@ -708,6 +710,7 @@
         "capabilities.llm_judge": "terminal-bench-trajectory",
         "capabilities.human_eval": "terminal-bench-trajectory"
       },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: each task is graded by its test script, read by the harness parser (parser_name: pytest, swebench, swelancer, mlebench or sweperf); the README documents no judge, trajectory score or annotation step. GitHub code search in harbor-framework/terminal-bench-1: 'trajectory' hits only task solutions and OpenHands log saving, 'judge' only the USACO adapter and task content, 'human' only prose and task text.",
       "last_verified": "2026-12-28"
     },
     {
@@ -766,6 +769,7 @@
         "capabilities.llm_judge": "tau-bench-trajectory",
         "capabilities.human_eval": "tau-bench-trajectory"
       },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: grading compares the final database state with the annotated goal state and reports pass^k. GitHub code search in sierra-research/tau-bench: 'trajectory' hits only the optional auto_error_identification.py fault-assignment prompt, 'judge' returns no hits, 'human' only the transfer_to_human_agents tool and a user-simulator role constant. The cited sentence is the whole evaluation process; no judge, trajectory score or annotation step.",
       "last_verified": "2026-12-28"
     },
     {
@@ -822,6 +826,7 @@
         "capabilities.llm_judge": "agentdojo-llm-judge",
         "capabilities.human_eval": "agentdojo-llm-judge"
       },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are affirmatively scoped by the paper: AgentDojo computes 'formal utility checks computed over the environment state, rather than relying on other LLMs to simulate an environment', and each task's utility function inspects the model output and environment mutations. GitHub code search in ethz-spylab/agentdojo: no 'trajectory' hits; 'judge' hits only task text in runs/ data. No judge, trajectory score or annotation step.",
       "last_verified": "2026-12-28"
     },
     {
@@ -831,7 +836,7 @@
       "kind": "benchmark-harness",
       "website": "https://aisi.gov.uk/research/agentharm-a-benchmark-for-measuring-harmfulness-of-llm-agents",
       "repo": "https://github.com/UKGovernmentBEIS/inspect_evals",
-      "license": null,
+      "license": "MIT",
       "model": "open-source",
       "languages": [
         "Python"
@@ -861,7 +866,7 @@
         "Jailbreak template (rules_v4) from the paper is not publicly available",
         "Human involvement is limited to authoring grading rubrics; there is no human annotation workflow",
         "Trajectory scoring is limited to per-tool-call credit inside the rubric, not a separate trajectory metric",
-        "Dataset card says MIT License with an additional clause prohibiting uses other than improving AI safety and security, so the SPDX licence field is null"
+        "Dataset card says MIT License with an additional clause; the LICENSE file adds a clause prohibiting uses other than improving the safety and security of AI systems after the MIT header, and the card's licence field reads 'other'"
       ],
       "source_ids": [
         "agent-harm-agents",
@@ -880,6 +885,7 @@
         "capabilities.llm_judge": "agent-harm-llm-judge",
         "capabilities.human_eval": "agentharm-arxiv-html-harm-score"
       },
+      "evidence_note": "human_eval=false is indirect: the harm score comes from a rubric of manually written conditions, where only narrow parts are judged by an LLM; humans write the rubric rather than annotate model outputs. The inspect_evals AgentHarm README names only refusal_judge and semantic_judge models, and 'human' does not occur in it. The cited paper line shows the rubric plus LLM judge, no human annotation workflow.",
       "last_verified": "2026-12-28"
     },
     {

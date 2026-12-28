@@ -463,7 +463,7 @@
         "ragas-align-llm-judge"
       ],
       "evidence": {
-        "definition": "langfuse-score-analytics-agreement"
+        "definition": "langfuse-score-analytics-kappa"
       },
       "last_verified": "2026-12-28"
     },
