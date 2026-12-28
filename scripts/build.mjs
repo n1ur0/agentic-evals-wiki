@@ -2,7 +2,6 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { gzipSync } from 'node:zlib'
 import { build as viteBuild } from 'vite'
 import { checkDist } from './links.mjs'
 import { CATEGORIES, KINDS, renderAll } from '../src/render.mjs'
@@ -174,41 +173,14 @@ for (const category of CATEGORIES) {
 const problems = checkDist(dist)
 if (problems.length) fail(problems.join('\n'))
 
-let cssRaw = 0
-let cssGz = 0
-let inline = ''
-let jsBytes = 0
-let fontBytes = 0
 for (const file of walk(dist)) {
-  const ext = path.extname(file).toLowerCase()
-  const buf = readFileSync(file)
-  if (ext === '.css') {
-    cssRaw += buf.length
-    cssGz += gzipSync(buf).length
-  } else if (ext === '.js' || ext === '.mjs') jsBytes += buf.length
-  else if (['.woff', '.woff2', '.ttf', '.otf', '.eot'].includes(ext)) fontBytes += buf.length
-  else if (ext === '.html') {
-    const html = buf.toString('utf8')
-    if (/<script\b/i.test(html)) fail(`script in ${file}`)
-    const re = /<style[^>]*>([\s\S]*?)<\/style>/gi
-    let match
-    while ((match = re.exec(html))) inline += match[1]
-  }
+  if (path.extname(file).toLowerCase() !== '.html') continue
+  const html = readFileSync(file, 'utf8')
+  if (/<script\b/i.test(html)) fail(`script in ${file}`)
 }
-const inlineBuf = Buffer.from(inline)
-const inlineGz = inlineBuf.length ? gzipSync(inlineBuf).length : 0
-const combinedGz = gzipSync(Buffer.concat([
-  ...walk(dist).filter((file) => file.endsWith('.css')).map((file) => readFileSync(file)),
-  inlineBuf,
-])).length
 console.log(`validationRan ${validationRan}`)
 console.log(`validateVersion ${validateVersion}`)
 console.log(`routes ${pages.length}`)
-console.log(`css ${cssRaw} B uncompressed, stylesheet gzip ${cssGz} B, inline style ${inlineBuf.length} B (gzip ${inlineGz} B), css+inline gzip ${combinedGz} B`)
-console.log(`js ${jsBytes} B`)
-console.log(`fonts ${fontBytes} B`)
-if (combinedGz > 100 * 1024) fail(`css gzip ${combinedGz} exceeds 100 KB`)
-if (jsBytes !== 0 || fontBytes !== 0) fail('js or font budget missed')
 
 const budgets = path.join(root, 'tools', 'budgets.mjs')
 if (existsSync(budgets)) {
