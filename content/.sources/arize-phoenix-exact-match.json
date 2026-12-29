@@ -1,0 +1,7 @@
+{
+  "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " in model outputs or user inputs. Code Evaluators Code evaluators use deterministic logic for evaluation. These are faster, cheaper, and provide consistent results for objective criteria. Exact Match Checks if the output exactly matches an expected value. Supports optional normalization. Matches Regex Validates that output matches a specified regular expression pattern. Precision / Recall / F-Score Computes precision, recall, and F1 scores for comparing predicted vs actual values. Ne"
+}

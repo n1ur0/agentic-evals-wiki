@@ -1,0 +1,7 @@
+{
+  "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " on benchmarks. LLM Evaluators LLM evaluators use a judge model to assess the quality of outputs. These are useful for subjective or nuanced evaluations where simple rules don't suffice. Faithfulness Measures whether a response is faithful to (grounded in) the provided context. Detects hallucinations and unsupported claims. Hallucination Detects claims in a response that are unsupported by, or contradict, the conversation. The conversation-level counterpart to Faithfulness. Completeness Checks whether every active user "
+}
