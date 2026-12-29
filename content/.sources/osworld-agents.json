@@ -1,0 +1,7 @@
+{
+  "url": "https://os-world.github.io/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " in the Benchmark section below. Please compare your OSWorld results with the new benchmark results when running the latest version. Paper Code Doc Data Data Viewer Slides Twitter Discord **OSWorld** is a first-of-its-kind scalable, real computer environment for multimodal agents, supporting task setup, execution-based evaluation, and interactive learning across operating systems. It can serve as a unified environment for evaluating open-ended computer tasks that involve arbitrary apps (e.g., task examples in the above Fig). We also create a benchmark of 369 real-world compute"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2404.07972v2",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " max number of steps (e.g., 15 in our experiments). In this version of OSWorld, we implement an execution-based reward function ℛ:𝒮×𝒜→[0,1]\\mathcal{R}:\\mathcal{S}\\times\\mathcal{A}\\to[0,1] (§2.2.3). The reward function awards a value of 1 or a positive decimal under 1 at the final step if the state transitions meet the expectations of the task objective (i.e., the goal is successfully achieved or partially achieved), or if the agent accurately predicts failure for an infeasible task. In all other scenarios, it returns 0. 2.2 Real Computer Environmen"
+}

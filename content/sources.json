@@ -1836,6 +1836,87 @@
       "accessed": "2026-12-29",
       "tier": "official-repo",
       "quote": "the listed actions are treated as the assumed-unique correct trajectory"
+    },
+    {
+      "id": "swe-bench-license",
+      "publisher": "SWE-bench (Princeton NLP)",
+      "title": "LICENSE (MIT)",
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "MIT License",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "swe-bench-model",
+      "publisher": "SWE-bench (Princeton NLP)",
+      "title": "LICENSE — permission grant",
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "swe-bench-agents",
+      "publisher": "SWE-bench — official site",
+      "title": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+      "url": "https://www.swebench.com/original.html",
+      "tier": "official-docs",
+      "quote": "SWE-bench tests AI systems' ability to solve GitHub issues.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "swe-bench-resolved-metric",
+      "publisher": "arXiv — Jimenez et al. (Princeton)",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, §3 Evaluation (arXiv:2310.06770v3, HTML)",
+      "url": "https://arxiv.org/html/2310.06770v3",
+      "tier": "official-docs",
+      "quote": "The metric for our benchmark is the percentage of task instances that are resolved.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "osworld-license",
+      "publisher": "XLANG Lab (HKU)",
+      "title": "LICENSE (Apache-2.0)",
+      "url": "https://github.com/xlang-ai/OSWorld/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Apache License",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "osworld-model",
+      "publisher": "arXiv — Xie et al. (XLANG Lab)",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments, Abstract (arXiv:2404.07972v2, HTML)",
+      "url": "https://arxiv.org/html/2404.07972v2",
+      "tier": "official-docs",
+      "quote": "Our code, environment, baseline models, and data are publicly available",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "osworld-agents",
+      "publisher": "OSWorld — official site",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "url": "https://os-world.github.io/",
+      "tier": "official-docs",
+      "quote": "is a first-of-its-kind scalable, real computer environment for multimodal agents, supporting task setup, execution-based evaluation, and interactive learning across operating systems.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "osworld-reward",
+      "publisher": "arXiv — Xie et al. (XLANG Lab)",
+      "title": "OSWorld, §2.2.3 Execution-based Reward Function (arXiv:2404.07972v2, HTML)",
+      "url": "https://arxiv.org/html/2404.07972v2",
+      "tier": "official-docs",
+      "quote": "The reward function awards a value of 1 or a positive decimal under 1 at the final step if the state transitions meet the expectations of the task objective",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "swe-bench-leaderboard-cost",
+      "publisher": "SWE-bench — official leaderboard",
+      "title": "SWE-bench Leaderboards — compare charts (Resolved vs average cost)",
+      "url": "https://www.swebench.com/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "Resolved vs average cost"
     }
   ]
 }
