@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/metrics/agentic/action-completion",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Agentic AI Action Completion Understand how to measure whether your agent accomplished a user's goals across a session Overview Action Completion addresses the common pain points of agent performance by measuring whether AI agents are actually helping users achieve their end goal rather than just providing responses. Action Completion is successful when all of the below are true: : The agent provides a complete response that addresses a question The agent provides a confirmation of successful action in the case o"
+}

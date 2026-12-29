@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/llm-as-judge",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "re an LLM-as-a-Judge evaluator: From the Evaluators page As part of a dataset to automatically run evaluations on experiments When running an online evaluation Customize your LLM-as-a-judge evaluator Add specific instructions for your LLM-as-a-judge evaluator prompt and configure which parts of the input/output/reference output should be passed to the evaluator. Step 2. Configure the evaluator Prompt Create a custom prompt inline for your evaluator. Model Select the desired model from the provided options. To use a decision model as the judge, see How to def"
+}

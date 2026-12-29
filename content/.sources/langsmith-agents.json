@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/evaluate-llm-application",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "How to evaluate agents This guide shows you how to run an evaluation on an agent using the LangSmith SDK. Evaluations | Evaluators | Datasets In this guide we'll go over how to evaluate an application using the evaluate() method in the LangSmith SDK. For larger evaluation jobs in Python we recommend usin"
+}
