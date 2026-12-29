@@ -727,6 +727,80 @@
         "definition": "osworld-reward"
       },
       "last_verified": "2026-12-29"
+    },
+    {
+      "id": "groundedness",
+      "name": "Groundedness (faithfulness)",
+      "aliases": [
+        "faithfulness",
+        "hallucination",
+        "groundedness",
+        "unsupported claims"
+      ],
+      "category": "outcome",
+      "definition": "Share of claims in a response that are supported by the supplied context, scored 0-1; low scores flag claims that are unsupported by or contradict the context.",
+      "formula": null,
+      "formula_note": "Both frameworks score a ratio of supported claims to total claims: Ragas renders Faithfulness Score as the number of claims in the response supported by the retrieved context divided by the total number of claims; DeepEval renders Faithfulness as Number of Truthful Claims divided by Total Number of Claims.",
+      "measures": "Whether a response stays grounded in the supplied context instead of inventing or contradicting facts.",
+      "when_to_use": [
+        "RAG pipelines and tool-using agents whose answers must be traceable to retrieved context",
+        "Catching hallucinated or unsupported statements before output reaches users"
+      ],
+      "pitfalls": [
+        "A correct fact absent from the context still counts as unfaithful; the score measures grounding, not truth",
+        "Judge-based claim checks inherit judge bias; calibrate against human labels or a classifier such as HHEM",
+        "Responses produced without retrieved context cannot be scored for faithfulness"
+      ],
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval",
+        "ragas"
+      ],
+      "source_ids": [
+        "arize-phoenix-faithfulness",
+        "deepeval-faithfulness",
+        "ragas-faithfulness",
+        "ragas-faithfulness-hhem"
+      ],
+      "evidence": {
+        "definition": "ragas-faithfulness"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "exact-match",
+      "name": "Exact match",
+      "aliases": [
+        "exact_match",
+        "EM",
+        "string match"
+      ],
+      "category": "outcome",
+      "definition": "Fraction of instances where the model's output matches the gold answer after optional normalization, scored by a deterministic string comparison rather than a model.",
+      "formula": "exact match = instances where the prediction matches the gold / total instances",
+      "measures": "Deterministic correctness on tasks that have a single canonical answer.",
+      "when_to_use": [
+        "Question answering, classification or extraction tasks with short canonical answers",
+        "A cheap deterministic check that needs no judge model or API key"
+      ],
+      "pitfalls": [
+        "Normalization (case, whitespace, articles, LaTeX) changes the score; state which variant was used",
+        "Penalizes semantically correct paraphrases; use an LLM judge or token F1 for open-ended answers",
+        "Saturates on many benchmarks; pair it with harder outcome metrics"
+      ],
+      "framework_ids": [
+        "arize-phoenix",
+        "lighteval"
+      ],
+      "source_ids": [
+        "arize-phoenix-exact-match",
+        "lighteval-exact-match"
+      ],
+      "evidence": {
+        "definition": "lighteval-exact-match",
+        "formula": "lighteval-exact-match"
+      },
+      "last_verified": "2026-12-29"
     }
   ]
 }

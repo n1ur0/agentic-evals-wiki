@@ -159,13 +159,15 @@
         "tool-call-accuracy",
         "tool-call-f1",
         "agent-goal-accuracy",
-        "judge-human-agreement"
+        "judge-human-agreement",
+        "groundedness"
       ],
       "metric_evidence": {
         "tool-call-accuracy": "ragas-agents-tool-call-accuracy",
         "tool-call-f1": "ragas-agents-tool-call-f1",
         "agent-goal-accuracy": "ragas-agents-goal-accuracy",
-        "judge-human-agreement": "ragas-align-llm-judge"
+        "judge-human-agreement": "ragas-align-llm-judge",
+        "groundedness": "ragas-faithfulness"
       },
       "strengths": [
         "RAG metrics such as context precision, context recall, faithfulness and response relevancy",
@@ -185,6 +187,7 @@
         "ragas-agents-tool-call-f1",
         "ragas-align-annotated-dataset",
         "ragas-align-llm-judge",
+        "ragas-faithfulness",
         "ragas-license",
         "ragas-llm-judge",
         "ragas-model",
@@ -228,7 +231,8 @@
         "step-efficiency",
         "plan-adherence",
         "g-eval",
-        "attack-success-rate"
+        "attack-success-rate",
+        "groundedness"
       ],
       "metric_evidence": {
         "task-completion": "deepeval-task-completion-intro",
@@ -237,7 +241,8 @@
         "step-efficiency": "deepeval-step-efficiency-intro",
         "plan-adherence": "deepeval-plan-adherence-intro",
         "g-eval": "deepeval-geval-page",
-        "attack-success-rate": "deepeval-redteam-metrics"
+        "attack-success-rate": "deepeval-redteam-metrics",
+        "groundedness": "deepeval-faithfulness"
       },
       "strengths": [
         "50+ ready-to-use metrics including G-Eval and RAG metrics",
@@ -252,6 +257,7 @@
       "source_ids": [
         "deepeval-agents",
         "deepeval-argument-correctness-intro",
+        "deepeval-faithfulness",
         "deepeval-geval-page",
         "deepeval-human-eval",
         "deepeval-license",
@@ -364,13 +370,17 @@
         "latency",
         "token-cost",
         "tool-call-accuracy",
-        "task-completion"
+        "task-completion",
+        "groundedness",
+        "exact-match"
       ],
       "metric_evidence": {
         "latency": "arize-phoenix-first-traces-latency",
         "token-cost": "arize-phoenix-cost-tracking",
         "tool-call-accuracy": "arize-phoenix-prebuilt-tool",
-        "task-completion": "arize-phoenix-prebuilt-task-completion"
+        "task-completion": "arize-phoenix-prebuilt-task-completion",
+        "groundedness": "arize-phoenix-faithfulness",
+        "exact-match": "arize-phoenix-exact-match"
       },
       "strengths": [
         "OpenInference/OpenTelemetry-based tracing of agent runs, with sessions, cost tracking, and a metrics dashboard",
@@ -385,16 +395,18 @@
       "source_ids": [
         "arize-phoenix-agents",
         "arize-phoenix-cost-tracking",
+        "arize-phoenix-exact-match",
+        "arize-phoenix-faithfulness",
         "arize-phoenix-first-traces-latency",
         "arize-phoenix-human-eval",
         "arize-phoenix-license",
         "arize-phoenix-llm-judge",
+        "arize-phoenix-managed-platform",
         "arize-phoenix-model",
+        "arize-phoenix-open-source-claim",
         "arize-phoenix-prebuilt-task-completion",
         "arize-phoenix-prebuilt-tool",
-        "arize-phoenix-trajectory",
-        "arize-phoenix-open-source-claim",
-        "arize-phoenix-managed-platform"
+        "arize-phoenix-trajectory"
       ],
       "evidence": {
         "license": "arize-phoenix-license",
@@ -623,12 +635,14 @@
       "metric_ids": [
         "pass-at-k",
         "task-success-rate",
-        "rubric-llm-judge"
+        "rubric-llm-judge",
+        "exact-match"
       ],
       "metric_evidence": {
         "pass-at-k": "lighteval-package-reference-passatk",
         "task-success-rate": "lighteval-metric-list-accuracy",
-        "rubric-llm-judge": "lighteval-metric-list-llm-judge"
+        "rubric-llm-judge": "lighteval-metric-list-llm-judge",
+        "exact-match": "lighteval-exact-match"
       },
       "strengths": [
         "Evaluates models across many backends (transformers, vLLM, SGLang, litellm, inference endpoints)",
@@ -643,6 +657,7 @@
       ],
       "source_ids": [
         "lighteval-agents",
+        "lighteval-exact-match",
         "lighteval-license",
         "lighteval-metric-list-accuracy",
         "lighteval-metric-list-llm-judge",

@@ -1593,6 +1593,60 @@
       "accessed": "2026-12-29",
       "tier": "official-docs",
       "quote": "Resolved vs average cost"
+    },
+    {
+      "id": "ragas-faithfulness",
+      "publisher": "Ragas docs",
+      "title": "Faithfulness — available metrics",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+      "tier": "official-docs",
+      "quote": "A response is considered faithful if all its claims can be supported by the retrieved context.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "ragas-faithfulness-hhem",
+      "publisher": "Ragas docs",
+      "title": "Faithfulness — Faithfulness with HHEM-2.1-Open",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+      "tier": "official-docs",
+      "quote": "is a classifier model (T5) that is trained to detect hallucinations from LLM generated text",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-faithfulness",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Faithfulness",
+      "url": "https://deepeval.com/docs/metrics-faithfulness",
+      "tier": "official-docs",
+      "quote": "The faithfulness metric uses LLM-as-a-judge to measure the quality of your RAG pipeline's generator",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "arize-phoenix-faithfulness",
+      "publisher": "Arize — Phoenix docs",
+      "title": "Pre-built Evaluators — Faithfulness",
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+      "tier": "official-docs",
+      "quote": "Measures whether a response is faithful to (grounded in) the provided context. Detects hallucinations and unsupported claims.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "arize-phoenix-exact-match",
+      "publisher": "Arize — Phoenix docs",
+      "title": "Pre-built Evaluators — Exact Match",
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+      "tier": "official-docs",
+      "quote": "Checks if the output exactly matches an expected value. Supports optional normalization.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lighteval-exact-match",
+      "publisher": "Hugging Face — Lighteval docs",
+      "title": "Metric List — exact_match",
+      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "tier": "official-docs",
+      "quote": "Fraction of instances where the prediction matches the gold.",
+      "accessed": "2026-12-29"
     }
   ]
 }
