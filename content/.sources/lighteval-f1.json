@@ -1,0 +1,7 @@
+{
+  "url": "https://huggingface.co/docs/lighteval/metric-list",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " … comparing the full string, or only subsets (prefix, suffix, …) maj_at_k: Model majority vote. Samples k generations from the model and assumes the most frequent is the actual prediction. f1_score: Average F1 score in terms of word overlap between the model output and gold (normalisation optional). f1_score_macro: Corpus level macro F1 score. f1_score_macro: Corpus level micro F1 score. Summarization: rouge: Average ROUGE score (Lin, 2004). rouge1: Average ROUGE score (Lin, 2004) based on 1-gra"
+}

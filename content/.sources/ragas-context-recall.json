@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Context Recall Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved. It focuses on not missing important results. Higher recall means fewer relevant documents were left out. In short, recall is about not missing anything important. Since it is about not missing anythi"
+}

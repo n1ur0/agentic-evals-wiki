@@ -1,0 +1,7 @@
+{
+  "url": "https://deepeval.com/docs/metrics-toxicity",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " statement isn't the model's own opinion (see the definition of opinion). Enable verbose_mode to confirm each classification. I'm getting false positives on blunt-but-fair feedback. How do I tune it? Toxicity targets personal attacks, mockery, hate, dismissiveness, and threats - not direct disagreement. Lower the threshold so one flagged opinion doesn't sink a mostly-benign output, and use include_reason to see why something was marked toxic. When should I use Toxicity ins"
+}

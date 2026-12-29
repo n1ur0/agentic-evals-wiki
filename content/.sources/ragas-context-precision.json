@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Context Precision Context Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context. Specifically, it assesses the degree to which relevant chunks in the retrieved context are placed at the top of the ranking. It is calculated as the mean of the precision@k for each chunk in the cont"
+}

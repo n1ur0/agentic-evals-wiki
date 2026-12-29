@@ -1,0 +1,7 @@
+{
+  "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ther. Sentiment Classifies the sentiment a user expresses in a message as positive, negative, or neutral. PII Detection Screens a conversation record for personally identifiable information. Toxicity Detect hateful, demeaning, abusive, or threatening text in model outputs or user inputs. Code Evaluators Code evaluators use deterministic logic for evaluation. These are faster, cheaper, and provide consistent results for objective criteria. Exact Match Checks if the output exactly matc"
+}
