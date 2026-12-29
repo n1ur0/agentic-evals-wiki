@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "call attempts that ended in an error. evaluation_name (str | None): Custom name in reports. Returns: EvaluationReason with a bool value. The reason names missing and unexpected tools. TrajectoryMatch Compare the actual ordered list of tool names to an expected one, using one of three modes. from pydantic_evals import Case, Dataset from pydantic_evals.evaluators import TrajectoryMatch dataset = Dataset( name='ordered_tools', cases=[Case(inputs='Process and file this request')], evaluator"
+}

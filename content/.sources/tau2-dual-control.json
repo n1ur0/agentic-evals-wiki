@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/abs/2506.07982",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": ")] Title:$τ^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment Authors:Victor Barres, Honghua Dong, Soham Ray, Xujie Si, Karthik Narasimhan View PDF HTML (experimental) Abstract:Existing benchmarks for conversational AI agents simulate single-control environments, where only the AI agent can use tools to interact with the world, while the user remains a passive information provider. This differs from real-world scenarios like technical support, where users need to actively participate in modifying the state of the (shared) world. In order to address this gap, we introduce $\\tau^"
+}

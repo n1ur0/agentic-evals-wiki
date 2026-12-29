@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ayed on a fresh \"gold\" environment to derive a target DB end state, which is then compared (by hash) to the predicted environment's DB end state. The agent is not required to take this specific path; any sequence of tool calls that produces an equivalent DB end state passes the DB check. The agent is required to match actions only when RewardType.ACTION is in reward_basis (used in a small subset of banking_knowledge tasks; not used at all in airline / retail / telecom). When that fla"
+}

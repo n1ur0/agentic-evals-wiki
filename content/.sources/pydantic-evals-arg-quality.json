@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "d the agent call the specific tools it was supposed to? (ToolCorrectness) Tool-call sequence - did it call them in the right order, or at least use the right set? (TrajectoryMatch) Argument quality - did the tool receive the expected inputs? (ArgumentCorrectness) Budget discipline - did the agent finish within a tool-call and/or model-request budget? (MaxToolCalls, MaxModelRequests) They are all deterministic, never call an LLM, and are "
+}

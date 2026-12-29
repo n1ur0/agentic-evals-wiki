@@ -1066,6 +1066,251 @@
       },
       "evidence_note": "license=null and model=commercial cite the official AgentCore pricing page: consumption-based pricing and no open-source licence published for the hosted evaluators. human_eval=false is indirect: built-in evaluators use predefined evaluator models and prompt templates, with no human scoring mode documented.",
       "last_verified": "2026-12-28"
+    },
+    {
+      "id": "tau2-bench",
+      "name": "τ²-bench",
+      "org": "Sierra",
+      "kind": "benchmark-harness",
+      "website": "https://taubench.com/",
+      "repo": "https://github.com/sierra-research/tau2-bench",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Dual-control benchmark extending τ-bench: a tool-equipped user simulator shares control of the environment, with a compositional task generator, verifiable assertions and pass^k scoring.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success-rate",
+        "pass-hat-k"
+      ],
+      "metric_evidence": {
+        "task-success-rate": "tau2-task-success",
+        "pass-hat-k": "tau2-passk"
+      },
+      "strengths": [
+        "Dual-control telecom domain where the agent and a simulated user both act on the shared environment through tools",
+        "Compositional task generator builds verifiable tasks from atomic components",
+        "Ablations separate errors from reasoning from communication and coordination errors"
+      ],
+      "limitations": [
+        "Trajectory matching (RewardType.ACTION) is off by default and unused in airline, retail and telecom",
+        "2.0 English runs are not input-identical to v1.0.1, so scores are not comparable with the 1.x leaderboard",
+        "Relies on an LLM user simulator whose behaviour is constrained by tools and observable state"
+      ],
+      "source_ids": [
+        "tau2-agents",
+        "tau2-dual-control",
+        "tau2-license",
+        "tau2-llm-judge",
+        "tau2-model",
+        "tau2-passk",
+        "tau2-task-success",
+        "tau2-trajectory"
+      ],
+      "evidence": {
+        "license": "tau2-license",
+        "model": "tau2-model",
+        "capabilities.agents": "tau2-dual-control",
+        "capabilities.trajectory": "tau2-trajectory",
+        "capabilities.llm_judge": "tau2-llm-judge",
+        "capabilities.human_eval": "tau2-trajectory"
+      },
+      "evidence_note": "human_eval=false is indirect: the reward is computed automatically from the database end state, a semantic LLM communication check and optional tau2 judges; the README and evaluation docs describe no human annotation or scoring step ('Judges do not change the task reward'). trajectory=true comes from RewardType.ACTION, which compares the agent's tool calls with the task's action list; it is not used in airline, retail or telecom.",
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "bfcl",
+      "name": "Berkeley Function Calling Leaderboard (BFCL)",
+      "org": "UC Berkeley (Gorilla)",
+      "kind": "benchmark-harness",
+      "website": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+      "repo": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Executable function-calling benchmark from UC Berkeley: AST, execution and state-based checks over single-turn, parallel, multi-turn and agentic tool-call tasks, with a live leaderboard.",
+      "capabilities": {
+        "agents": "partial",
+        "trajectory": true,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "ast-accuracy",
+        "executable-accuracy",
+        "trajectory-match"
+      ],
+      "metric_evidence": {
+        "ast-accuracy": "bfcl-ast-def",
+        "executable-accuracy": "bfcl-exec-def",
+        "trajectory-match": "bfcl-trajectory"
+      },
+      "strengths": [
+        "Combines AST matching with execution and state-based checks across many function-calling scenarios",
+        "Multi-turn and multi-step categories test planning and state changes, not just single calls",
+        "Live dataset includes enterprise-contributed and multi-language (Java, JavaScript, REST, SQL) cases"
+      ],
+      "limitations": [
+        "AST matching depends on curated possible answers and strict type rules",
+        "Not all responses are executable, so Java and other categories fall back to AST comparison",
+        "Categories and scoring changed across v1 to v4, so scores are not comparable across versions"
+      ],
+      "source_ids": [
+        "bfcl-agents",
+        "bfcl-ast-def",
+        "bfcl-ast-method",
+        "bfcl-exec-def",
+        "bfcl-intro",
+        "bfcl-license",
+        "bfcl-model",
+        "bfcl-trajectory"
+      ],
+      "evidence": {
+        "license": "bfcl-license",
+        "model": "bfcl-model",
+        "capabilities.agents": "bfcl-agents",
+        "capabilities.trajectory": "bfcl-trajectory",
+        "capabilities.llm_judge": "bfcl-ast-method",
+        "capabilities.human_eval": "bfcl-ast-method"
+      },
+      "evidence_note": "llm_judge=false and human_eval=false are indirect: scoring is deterministic (AST matching, executing the generated call against the expected output, or comparing environment state with ground truth) and the leaderboard docs describe no LLM judge and no human scoring workflow; humans curate the ground truth and live data, which is dataset authoring rather than evaluation.",
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "pydantic-evals",
+      "name": "Pydantic Evals",
+      "org": "Pydantic",
+      "kind": "eval-framework",
+      "website": "https://pydantic.dev/docs/ai/evals/",
+      "repo": "https://github.com/pydantic/pydantic-ai",
+      "license": "MIT",
+      "model": "open-core",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Code-first Python evaluation library: datasets, cases and evaluators grading final outputs and OpenTelemetry-captured agent trajectories, with LLMJudge rubrics and pytest integration.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "tool-call-accuracy",
+        "argument-correctness",
+        "trajectory-match",
+        "rubric-llm-judge"
+      ],
+      "metric_evidence": {
+        "tool-call-accuracy": "pydantic-evals-tool-coverage",
+        "argument-correctness": "pydantic-evals-arg-quality",
+        "trajectory-match": "pydantic-evals-trajectory-match",
+        "rubric-llm-judge": "pydantic-evals-llm-judge"
+      },
+      "strengths": [
+        "Deterministic agentic evaluators (ToolCorrectness, TrajectoryMatch, ArgumentCorrectness, MaxToolCalls) over OpenTelemetry spans",
+        "Code-first datasets and experiments in Python, with a pytest plugin for CI runs",
+        "LLMJudge supports rubric grading, numeric scores and assertion modes"
+      ],
+      "limitations": [
+        "Agentic evaluators need the logfire SDK and an instrumented agent; native provider tools have no local spans",
+        "Visualisation and human review live in the separate Pydantic Logfire platform",
+        "The library is Python-only; the TypeScript SDK is part of Logfire evals"
+      ],
+      "source_ids": [
+        "pydantic-evals-agentic",
+        "pydantic-evals-arg-quality",
+        "pydantic-evals-deterministic",
+        "pydantic-evals-human",
+        "pydantic-evals-license",
+        "pydantic-evals-llm-judge",
+        "pydantic-evals-model",
+        "pydantic-evals-overview",
+        "pydantic-evals-tool-coverage",
+        "pydantic-evals-trajectory-match"
+      ],
+      "evidence": {
+        "license": "pydantic-evals-license",
+        "model": "pydantic-evals-model",
+        "capabilities.agents": "pydantic-evals-overview",
+        "capabilities.trajectory": "pydantic-evals-agentic",
+        "capabilities.llm_judge": "pydantic-evals-llm-judge",
+        "capabilities.human_eval": "pydantic-evals-human"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "opik",
+      "name": "Opik",
+      "org": "Comet",
+      "kind": "observability",
+      "website": "https://www.comet.com/docs/opik/",
+      "repo": "https://github.com/comet-ml/opik",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Apache-2.0 LLM observability and evaluation platform from Comet: agent tracing, datasets and experiments, heuristic and LLM-as-judge metrics, annotation queues and online evaluation.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "task-completion",
+        "tool-call-accuracy",
+        "g-eval",
+        "trajectory-accuracy"
+      ],
+      "metric_evidence": {
+        "task-completion": "opik-task-completion",
+        "tool-call-accuracy": "opik-tool-correctness",
+        "g-eval": "opik-g-eval",
+        "trajectory-accuracy": "opik-trajectory"
+      },
+      "strengths": [
+        "Full platform self-hostable under Apache-2.0, with Python and TypeScript SDKs",
+        "Built-in agent judges: AgentTaskCompletionJudge, AgentToolCorrectnessJudge and TrajectoryAccuracy",
+        "Annotation queues feed human labels into judge alignment and test suites"
+      ],
+      "limitations": [
+        "LLM-judge metrics default to an OpenAI model and need a model provider configured",
+        "Newer models may not expose log probabilities, so G-Eval scores can vary when switching models",
+        "Heuristic metrics cover classical text similarity, not agent outcomes"
+      ],
+      "source_ids": [
+        "opik-agents",
+        "opik-g-eval",
+        "opik-human",
+        "opik-license",
+        "opik-llm-judge",
+        "opik-model",
+        "opik-overview",
+        "opik-task-completion",
+        "opik-tool-correctness",
+        "opik-trajectory"
+      ],
+      "evidence": {
+        "license": "opik-license",
+        "model": "opik-model",
+        "capabilities.agents": "opik-agents",
+        "capabilities.trajectory": "opik-trajectory",
+        "capabilities.llm_judge": "opik-llm-judge",
+        "capabilities.human_eval": "opik-human"
+      },
+      "last_verified": "2026-12-29"
     }
   ]
 }

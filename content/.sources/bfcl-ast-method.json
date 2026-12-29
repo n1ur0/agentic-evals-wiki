@@ -1,0 +1,7 @@
+{
+  "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "el Multiple Simple Function Multiple Functions Parallel Functions Parallel Multiple Py: 400 Java: 100 JS: 50 Py: 200 Py: 200 Py: 200 Py: 100 REST: 70 Py: 50 Py: 50 Py: 40 Py: 240 Evaluation Metrics📈 We use two popular methods to evaluate the accuracy of the model-generated answers: AST evaluation and Executable evaluation. Ideally one should use execution evaluation, but when we evaluate the answers, not all the results are easily executable (e.g., Java functions). So we use the AST as a complement to the execution eva"
+}
