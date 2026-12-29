@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/advanced/evaluate_agent_trajectory",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "equires more than checking the final output. You need to assess The trajectory - the steps your agent takes to reach an answer, including tool selection, reasoning chains, and intermediate decisions. Agent trajectory evaluation helps you catch tool selection errors, identify inefficient reasoning paths, and optimize agent behavior before it reaches production. Prerequisites Before evaluating agent trajectories, you need: Opik SDK installed and configured - See Quickstart for setup Agent with observability enabled - Your agent must be instrumented with Opik"
+}

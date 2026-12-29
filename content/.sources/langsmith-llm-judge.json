@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/llm-as-judge",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "rate conversational text with no single correct answer. This guide shows you how to define an LLM-as-a-judge evaluator for offline evaluation using the LangSmith UI. This guide uses the LangSmith UI. You can also create an LLM-as-a-judge evaluator programmatically with the SDK, and it appears in the LangSmith UI the same as one created by following this guide. Refer to Manage evaluators with the SDK.To run evaluations in real-time on your production traces, refer to setting up online evaluations. If your dataset examples were built with assertions written "
+}

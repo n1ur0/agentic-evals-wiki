@@ -1192,6 +1192,207 @@
       },
       "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: each task's evaluation script checks the final state and the reward is 1 or a positive decimal under 1; no judge model, trajectory score or annotation step is documented. GitHub code search in xlang-ai/OSWorld: 'judge' hits only evaluator utilities and agent prompts (e.g. mm_agents), 'human' only controllers and task text, not an annotation workflow; the human performance study is a baseline, not an evaluation mode.",
       "last_verified": "2026-12-29"
+    },
+    {
+      "id": "langsmith",
+      "name": "LangSmith",
+      "org": "LangChain",
+      "kind": "observability",
+      "website": "https://www.langchain.com/langsmith",
+      "repo": "https://github.com/langchain-ai/langsmith-python",
+      "license": "MIT",
+      "model": "commercial",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "LangChain's commercial observability and evaluation platform for LLM and agent applications: tracing, datasets and experiments, LLM-as-a-judge and code evaluators, trajectory evaluation, and human annotation queues.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "trajectory-match",
+        "rubric-llm-judge",
+        "judge-human-agreement",
+        "token-cost"
+      ],
+      "metric_evidence": {
+        "trajectory-match": "langsmith-metric-trajectory-match",
+        "rubric-llm-judge": "langsmith-metric-rubric-llm-judge",
+        "judge-human-agreement": "langsmith-metric-judge-human-agreement",
+        "token-cost": "langsmith-metric-token-cost"
+      },
+      "strengths": [
+        "Agent-native tracing and monitoring of runs, threads and trajectories, with latency, token and cost dashboards",
+        "LLM-as-a-judge and code evaluators, prebuilt evaluator templates, and datasets plus experiments for offline and online evaluation",
+        "Human annotation queues with rubrics and an Align Evaluator workflow that scores judge agreement with human labels"
+      ],
+      "limitations": [
+        "The MIT license covers the Python and TypeScript SDKs; the LangSmith platform is a commercial product and self-hosting is an Enterprise add-on",
+        "Trajectory match and LLM-judge trajectory evaluators live in the separate open-source agentevals package and integrate with LangSmith",
+        "Evaluation is trace- and dataset-based; no bundled harness for standard agent benchmarks",
+        "LLM-as-judge results depend on the judge prompt and model, and the docs recommend aligning evaluators against human-labeled examples"
+      ],
+      "evidence": {
+        "license": "langsmith-license",
+        "model": "langsmith-model",
+        "capabilities.agents": "langsmith-agents",
+        "capabilities.trajectory": "langsmith-trajectory",
+        "capabilities.llm_judge": "langsmith-llm-judge",
+        "capabilities.human_eval": "langsmith-human-eval"
+      },
+      "last_verified": "2026-12-29",
+      "source_ids": [
+        "langsmith-agents",
+        "langsmith-human-eval",
+        "langsmith-license",
+        "langsmith-llm-judge",
+        "langsmith-metric-judge-human-agreement",
+        "langsmith-metric-rubric-llm-judge",
+        "langsmith-metric-token-cost",
+        "langsmith-metric-trajectory-match",
+        "langsmith-model",
+        "langsmith-trajectory",
+        "opik-evaluation-concepts",
+        "opik-tracing"
+      ]
+    },
+    {
+      "id": "opik",
+      "name": "Opik",
+      "org": "Comet",
+      "kind": "observability",
+      "website": "https://www.comet.com/docs/opik/",
+      "repo": "https://github.com/comet-ml/opik",
+      "license": "Apache-2.0",
+      "model": "open-core",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Open-source LLM observability and evaluation platform from Comet: traces agent steps, scores runs with LLM-as-judge and heuristic metrics, and runs dataset experiments, test suites and annotation queues.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "task-completion",
+        "tool-call-accuracy",
+        "g-eval",
+        "judge-human-agreement"
+      ],
+      "metric_evidence": {
+        "task-completion": "opik-agent-task-completion",
+        "tool-call-accuracy": "opik-agent-tool-correctness",
+        "g-eval": "opik-g-eval",
+        "judge-human-agreement": "opik-judge-human-agreement"
+      },
+      "strengths": [
+        "Built-in LLM-as-judge metrics for agents: Agent Task Completion, Agent Tool Correctness, Trajectory Accuracy, G-Eval and Judge Human Agreement",
+        "Apache-2.0 platform covering tracing, datasets, experiments, test suites, online evaluation and human annotation queues, self-hostable",
+        "Python and TypeScript SDKs plus integrations for 50+ model providers and agent frameworks"
+      ],
+      "limitations": [
+        "Agent scoring is LLM-judged: task completion, tool correctness and trajectory accuracy are LLM-as-a-judge metrics, not deterministic checks",
+        "No built-in pass@k or pass^k estimator; repeat-run reliability is reported by a flakiness experiment scorer instead",
+        "Self-hosted open-source edition omits user management, which the Comet-hosted Cloud version provides"
+      ],
+      "evidence_note": "All four capability flags are supported by explicit official pages: the agent-evaluation guide, the agent trajectory evaluation guide, the metrics overview LLM-as-a-judge section, and the annotation queues page. pass@k/pass^k absence was checked with gh search code: pass@k matches only optimizer example scripts (sdks/opik_optimizer/scripts/arc_agi), pass^k none.",
+      "evidence": {
+        "license": "opik-license",
+        "model": "opik-model",
+        "capabilities.agents": "opik-agents",
+        "capabilities.trajectory": "opik-trajectory",
+        "capabilities.llm_judge": "opik-llm-judge",
+        "capabilities.human_eval": "opik-human-eval"
+      },
+      "last_verified": "2026-12-29",
+      "source_ids": [
+        "opik-agent-task-completion",
+        "opik-agent-tool-correctness",
+        "opik-agents",
+        "opik-evaluation-concepts",
+        "opik-g-eval",
+        "opik-human-eval",
+        "opik-judge-human-agreement",
+        "opik-license",
+        "opik-llm-judge",
+        "opik-model",
+        "opik-tracing",
+        "opik-trajectory"
+      ]
+    },
+    {
+      "id": "galileo",
+      "name": "Galileo",
+      "org": "Galileo (formerly Galileo AI / rungalileo)",
+      "kind": "observability",
+      "website": "https://galileo.ai/",
+      "repo": "https://github.com/rungalileo/galileo-python",
+      "license": "Apache-2.0",
+      "model": "commercial",
+      "languages": [
+        "Python",
+        "TypeScript/JavaScript"
+      ],
+      "summary": "Commercial observability and evaluation platform for GenAI and agentic applications, with traces and sessions, built-in agentic metrics, custom LLM-as-a-judge metrics, Luna SLM judges, experiments and human annotation queues.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "task-completion",
+        "tool-call-accuracy",
+        "step-efficiency",
+        "trajectory-match"
+      ],
+      "metric_evidence": {
+        "task-completion": "galileo-action-completion",
+        "tool-call-accuracy": "galileo-tool-selection-quality",
+        "step-efficiency": "galileo-agent-efficiency",
+        "trajectory-match": "galileo-agent-flow"
+      },
+      "strengths": [
+        "Built-in agentic metric suite covering goal completion, action advancement, tool selection, agent efficiency and trajectory conditions",
+        "Out-of-the-box and custom LLM-as-a-judge metrics, plus fine-tuned Luna-2 small language models for low-latency, lower-cost scoring",
+        "Human annotation queues in the console alongside Python and TypeScript SDKs for logging and experiments"
+      ],
+      "limitations": [
+        "Hosted commercial platform with paid plans; Luna-2 and Luna Studio require the Enterprise tier",
+        "The Apache-2.0 galileo-python repository is the client SDK only; no open-source evaluation engine is published",
+        "Several agentic metrics require multiple LLM calls, which the docs note may impact usage and billing",
+        "LLM-as-a-judge scores depend on the prompt and judge model; the docs warn about judge bias, consistency and prompt sensitivity"
+      ],
+      "evidence_note": "license=Apache-2.0 cites the galileo-python LICENSE; the repo README calls it the Python client library for the Galileo AI platform, so the licence covers the SDK client only, not the hosted evaluation platform. model=commercial cites the paid-plans sentence on the Access Control page and the Luna-2 Enterprise-tier note. Capability flags are direct: agents from the Agentic Metrics overview, trajectory from Agent Flow, llm_judge from How LLM-as-a-judge is Calculated, human_eval from the Annotations Overview.",
+      "evidence": {
+        "license": "galileo-license",
+        "model": "galileo-model-paid",
+        "capabilities.agents": "galileo-agents",
+        "capabilities.trajectory": "galileo-agent-flow",
+        "capabilities.llm_judge": "galileo-llm-judge",
+        "capabilities.human_eval": "galileo-human-eval"
+      },
+      "last_verified": "2026-12-29",
+      "source_ids": [
+        "galileo-action-completion",
+        "galileo-agent-efficiency",
+        "galileo-agent-flow",
+        "galileo-agents",
+        "galileo-human-eval",
+        "galileo-license",
+        "galileo-llm-judge",
+        "galileo-model-paid",
+        "galileo-tool-selection-quality",
+        "opik-evaluation-concepts",
+        "opik-tracing"
+      ]
     }
   ]
 }

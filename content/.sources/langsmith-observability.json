@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/observability-concepts",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Observability concepts How LangSmith structures observability data as runs, traces, threads, and trajectories, and how to send traces. LangSmith Observability lets you record, inspect, and analyze every step your AI agent takes. This page explains how that data is structured and visualized in LangSmith as well as how to start sending traces. How LangSmith structures and visualizes data In LangSmith, every unit of work an age"
+}

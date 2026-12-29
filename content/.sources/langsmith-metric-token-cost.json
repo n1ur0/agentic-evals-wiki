@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/cost-tracking",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Cost tracking Building agents at scale introduces non-trivial, usage-based costs that can be difficult to track. LangSmith automatically records LLM token usage and costs for major providers, and also allows you to submit custom cost data for any additional components. This gives you a single, unified view of costs across your entire agent, which makes it easy to monitor, understand, and debug your spend. To cap LLM cost on evaluator runs, refer to Track and limit "
+}

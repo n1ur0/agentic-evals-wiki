@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/g_eval",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation Metrics G-Eval View as Markdown G-Eval is a task-agnostic LLM-as-a-judge metric that allows you to specify a task description and evaluation criteria. The model first drafts step-by-step evaluation instructions and then produces a score between 0 and 1. You can learn more about G-Eval in the original paper . To use G-Eval, supply two pieces of info"
+}

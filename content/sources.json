@@ -1647,6 +1647,321 @@
       "tier": "official-docs",
       "quote": "Fraction of instances where the prediction matches the gold.",
       "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-license",
+      "publisher": "LangChain (langchain-ai/langsmith-python)",
+      "title": "LICENSE (MIT), langsmith-python",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langsmith-python/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-model",
+      "publisher": "LangChain Docs",
+      "title": "Self-hosted LangSmith",
+      "url": "https://docs.langchain.com/langsmith/self-hosted",
+      "tier": "official-docs",
+      "quote": "Self-hosted LangSmith is an add-on to the Enterprise plan designed for LangChain’s largest, most security-conscious customers.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-agents",
+      "publisher": "LangChain Docs",
+      "title": "How to evaluate agents",
+      "url": "https://docs.langchain.com/langsmith/evaluate-llm-application",
+      "tier": "official-docs",
+      "quote": "This guide shows you how to run an evaluation on an agent using the LangSmith SDK.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-trajectory",
+      "publisher": "LangChain Docs",
+      "title": "How to evaluate your agent with trajectory evaluations",
+      "url": "https://docs.langchain.com/langsmith/trajectory-evals",
+      "tier": "official-docs",
+      "quote": "AgentEvals allows you to evaluate the trajectory of your agent (the exact sequence of messages, including tool calls)",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-llm-judge",
+      "publisher": "LangChain Docs",
+      "title": "How to define an LLM-as-a-judge evaluator",
+      "url": "https://docs.langchain.com/langsmith/llm-as-judge",
+      "tier": "official-docs",
+      "quote": "You can also create an LLM-as-a-judge evaluator programmatically with the SDK, and it appears in the LangSmith UI the same as one created by following this guide.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-human-eval",
+      "publisher": "LangChain Docs",
+      "title": "Use annotation queues",
+      "url": "https://docs.langchain.com/langsmith/annotation-queues",
+      "tier": "official-docs",
+      "quote": "Pairwise annotation queues (PAQs) present two runs side-by-side so reviewers can quickly decide which output is better (or if they are equivalent) against the rubric items you define.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-observability",
+      "publisher": "LangChain Docs",
+      "title": "Observability concepts",
+      "url": "https://docs.langchain.com/langsmith/observability-concepts",
+      "tier": "official-docs",
+      "quote": "LangSmith Observability lets you record, inspect, and analyze every step your AI agent takes.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-evaluation",
+      "publisher": "LangChain Docs",
+      "title": "Evaluation concepts",
+      "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+      "tier": "official-docs",
+      "quote": "LangSmith Evaluation provides a framework for measuring quality throughout the application lifecycle, from pre-deployment testing to production monitoring.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-metric-trajectory-match",
+      "publisher": "LangChain Docs",
+      "title": "How to evaluate your agent with trajectory evaluations",
+      "url": "https://docs.langchain.com/langsmith/trajectory-evals",
+      "tier": "official-docs",
+      "quote": "Hard-code a reference trajectory for a given input and validate the run via a step-by-step comparison.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-metric-rubric-llm-judge",
+      "publisher": "LangChain Docs",
+      "title": "How to define an LLM-as-a-judge evaluator",
+      "url": "https://docs.langchain.com/langsmith/llm-as-judge",
+      "tier": "official-docs",
+      "quote": "Add specific instructions for your LLM-as-a-judge evaluator prompt and configure which parts of the input/output/reference output should be passed to the evaluator.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-metric-judge-human-agreement",
+      "publisher": "LangChain Docs",
+      "title": "Improve LLM-as-judge evaluators using human feedback",
+      "url": "https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback",
+      "tier": "official-docs",
+      "quote": "The alignment score is the percentage of examples where the evaluator’s judgment matches that of the human expert.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "langsmith-metric-token-cost",
+      "publisher": "LangChain Docs",
+      "title": "Cost tracking",
+      "url": "https://docs.langchain.com/langsmith/cost-tracking",
+      "tier": "official-docs",
+      "quote": "LangSmith automatically records LLM token usage and costs for major providers, and also allows you to submit custom cost data for any additional components.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-license",
+      "publisher": "Comet — GitHub repository",
+      "title": "Opik LICENSE (Apache License 2.0)",
+      "url": "https://github.com/comet-ml/opik/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Licensed under the Apache License, Version 2.0 (the \"License\")",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-model",
+      "publisher": "Comet — Opik documentation",
+      "title": "Self-hosting Opik — Overview",
+      "url": "https://www.comet.com/docs/opik/self-host/overview",
+      "tier": "official-docs",
+      "quote": "When choosing to self-host Opik, you get access to all Opik features including tracing, evaluation, etc but without user management features.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-agents",
+      "publisher": "Comet — Opik documentation",
+      "title": "Best practices for evaluating agents",
+      "url": "https://www.comet.com/docs/opik/evaluation/evaluate_agents",
+      "tier": "official-docs",
+      "quote": "Step-by-step guide on how to evaluate and optimize AI agents throughout their lifecycle",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-trajectory",
+      "publisher": "Comet — Opik documentation",
+      "title": "Evaluate agent trajectories",
+      "url": "https://www.comet.com/docs/opik/evaluation/advanced/evaluate_agent_trajectory",
+      "tier": "official-docs",
+      "quote": "Agent trajectory evaluation helps you catch tool selection errors, identify inefficient reasoning paths, and optimize agent behavior before it reaches production.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-llm-judge",
+      "publisher": "Comet — Opik documentation",
+      "title": "Evaluation metrics — Overview",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/overview",
+      "tier": "official-docs",
+      "quote": "LLM as a Judge metrics are useful when you want richer qualitative feedback (hallucination detection, helpfulness, summarisation quality, regulatory risk, etc.).",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-human-eval",
+      "publisher": "Comet — Opik documentation",
+      "title": "Annotation Queues",
+      "url": "https://www.comet.com/docs/opik/evaluation/annotation_queues",
+      "tier": "official-docs",
+      "quote": "An annotation queue gives them a list of traces or threads to label, in a view that shows each item the way they judge it.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-agent-task-completion",
+      "publisher": "Comet — Opik documentation",
+      "title": "Agent task completion",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_task_completion",
+      "tier": "official-docs",
+      "quote": "reviews an agent run (often a natural-language summary of what happened) and decides whether the high-level objective was met.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-agent-tool-correctness",
+      "publisher": "Comet — Opik documentation",
+      "title": "Agent tool correctness",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_tool_correctness",
+      "tier": "official-docs",
+      "quote": "checks if an agent called the right tools with valid arguments and interpreted the outputs accurately.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-g-eval",
+      "publisher": "Comet — Opik documentation",
+      "title": "G-Eval",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/g_eval",
+      "tier": "official-docs",
+      "quote": "G-Eval is a task-agnostic LLM-as-a-judge metric that allows you to specify a task description and evaluation criteria.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-judge-human-agreement",
+      "publisher": "Comet — Opik documentation",
+      "title": "Heuristic metrics — Judge Human Agreement",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/heuristic_metrics",
+      "tier": "official-docs",
+      "quote": "Compares a judge’s labels with the agreement human raters reach among themselves.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-tracing",
+      "publisher": "Comet — Opik documentation",
+      "title": "Opik — Open-Source LLM Observability & Agent Optimization",
+      "url": "https://www.comet.com/docs/opik/",
+      "tier": "official-docs",
+      "quote": "Opik records every LLM call, tool invocation, and agent step so you can inspect the full chain of events that led to any output.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "opik-evaluation-concepts",
+      "publisher": "Comet — Opik documentation",
+      "title": "Evaluation Concepts",
+      "url": "https://www.comet.com/docs/opik/evaluation/concepts",
+      "tier": "official-docs",
+      "quote": "An LLM judge checks each assertion against your agent’s output and reports pass/fail results.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-license",
+      "publisher": "Galileo — rungalileo/galileo-python GitHub repository",
+      "title": "galileo-python LICENSE (Apache License 2.0)",
+      "url": "https://github.com/rungalileo/galileo-python/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-model-paid",
+      "publisher": "Galileo docs",
+      "title": "Access Control",
+      "url": "https://docs.galileo.ai/concepts/access-control",
+      "tier": "official-docs",
+      "quote": "Some features are only available to customers on paid Galileo plans.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-python-readme",
+      "publisher": "Galileo — rungalileo/galileo-python GitHub repository",
+      "title": "Galileo Python SDK README",
+      "url": "https://github.com/rungalileo/galileo-python",
+      "tier": "official-repo",
+      "quote": "The Python client library for the Galileo AI platform.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-agents",
+      "publisher": "Galileo docs",
+      "title": "Agentic Metrics",
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agentic-overview",
+      "tier": "official-docs",
+      "quote": "Agentic metrics help you measure how well your AI agents perform complex, multi-step tasks—especially when those agents need to use tools, make decisions, or interact with external systems.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-agent-flow",
+      "publisher": "Galileo docs",
+      "title": "Agent Flow",
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agent-flow",
+      "tier": "official-docs",
+      "quote": "Agent Flow is a binary evaluation metric that measures the correctness and coherence of an agentic trajectory by validating it against user-specified tests.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-llm-judge",
+      "publisher": "Galileo docs",
+      "title": "How LLM-as-a-judge is Calculated",
+      "url": "https://docs.galileo.ai/concepts/metrics/how-llm-as-judge-metrics-are-calculated",
+      "tier": "official-docs",
+      "quote": "LLM-as-judge metrics use large language models as judges to assess AI system performance.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-human-eval",
+      "publisher": "Galileo docs",
+      "title": "Annotations Overview",
+      "url": "https://docs.galileo.ai/concepts/annotations/overview",
+      "tier": "official-docs",
+      "quote": "Galileo’s Annotation Queues enable teams to organize and scale human feedback by grouping project logs (sessions, traces, and spans) for structured review by subject matter experts.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-action-completion",
+      "publisher": "Galileo docs",
+      "title": "Action Completion",
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/action-completion",
+      "tier": "official-docs",
+      "quote": "Action Completion addresses the common pain points of agent performance by measuring whether AI agents are actually helping users achieve their end goal rather than just providing responses.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-tool-selection-quality",
+      "publisher": "Galileo docs",
+      "title": "Tool Selection Quality",
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/tool-selection-quality",
+      "tier": "official-docs",
+      "quote": "When tools should be used, the turn is considered successful if the agent selected the correct tool and provided all required arguments with correct values.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-agent-efficiency",
+      "publisher": "Galileo docs",
+      "title": "Agent Efficiency",
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agent-efficiency",
+      "tier": "official-docs",
+      "quote": "Efficiency here means the agent does not make redundant tool calls, ask redundant questions/clarifications to the user, is precise and concise in its communication, and reaches its goal in minimal steps needed.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "galileo-luna",
+      "publisher": "Galileo docs",
+      "title": "Luna-2 Overview",
+      "url": "https://docs.galileo.ai/concepts/luna/luna",
+      "tier": "official-docs",
+      "quote": "Luna-2 is the latest generation of our Luna small language models (SLMs), purpose built for scaling AI evaluations.",
+      "accessed": "2026-12-29"
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/metrics/agentic/agent-flow",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Agentic AI Agent Flow Learn how to measure the correctness and coherence of an agentic trajectory by validating it against user-specified natural language tests Agent Flow is a binary evaluation metric that measures the correctness and coherence of an agentic trajectory by validating it against user-specified tests. A trajectory passes the Agent Flow metric if and only if all the user-defined conditions are successfully satisfied by the agent's realized behavior or output. To use this metric, you will need to cr"
+}

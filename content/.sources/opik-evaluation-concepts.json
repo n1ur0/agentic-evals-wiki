@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/concepts",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "n. Understanding when to use each will help you build a robust evaluation strategy. Test Suites - assertion-based testing Test Suites let you define expected behaviors as natural-language assertions. An LLM judge checks each assertion against your agent's output and reports pass/fail results. Best for: Testing specific behaviors (e.g., \"the response does not hallucinate\") Pass/fail validation of agent outputs Iterating on prompts and comparing versions Catching regressions after changes A"
+}

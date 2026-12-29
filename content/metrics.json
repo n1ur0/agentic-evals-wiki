@@ -143,16 +143,20 @@
       "framework_ids": [
         "arize-phoenix",
         "deepeval",
+        "galileo",
         "langfuse",
         "microsoft-foundry",
+        "opik",
         "weave"
       ],
       "source_ids": [
         "arize-phoenix-prebuilt-task-completion",
         "deepeval-task-completion-intro",
         "deepeval-task-completion-selfexplain",
+        "galileo-action-completion",
         "langfuse-agent-eval-task-completion",
         "ms-foundry-agent-evaluators-task-completion",
+        "opik-agent-task-completion",
         "weave-agent-evals-task-completion"
       ],
       "evidence": {
@@ -218,16 +222,20 @@
         "arize-phoenix",
         "bedrock-agentcore-evaluations",
         "deepeval",
+        "galileo",
         "microsoft-foundry",
         "mlflow",
+        "opik",
         "ragas"
       ],
       "source_ids": [
         "arize-phoenix-prebuilt-tool",
         "aws-agentcore-blog-tool-use",
         "deepeval-tool-correctness-intro",
+        "galileo-tool-selection-quality",
         "mlflow-tool-correctness",
         "ms-foundry-agent-evaluators-tool-call-accuracy",
+        "opik-agent-tool-correctness",
         "ragas-agents-tool-call-accuracy",
         "ragas-agents-tool-call-accuracy-formula"
       ],
@@ -326,10 +334,12 @@
       ],
       "framework_ids": [
         "deepeval",
+        "galileo",
         "mlflow"
       ],
       "source_ids": [
         "deepeval-step-efficiency-intro",
+        "galileo-agent-efficiency",
         "mlflow-tool-efficiency"
       ],
       "evidence": {
@@ -388,10 +398,14 @@
       ],
       "framework_ids": [
         "bedrock-agentcore-evaluations",
+        "galileo",
+        "langsmith",
         "promptfoo"
       ],
       "source_ids": [
         "aws-agentcore-blog-trajectory",
+        "galileo-agent-flow",
+        "langsmith-metric-trajectory-match",
         "promptfoo-expected-tool-args",
         "promptfoo-expected-tool-sequence",
         "promptfoo-expected-trajectory-used"
@@ -421,6 +435,7 @@
       ],
       "framework_ids": [
         "deepeval",
+        "opik",
         "promptfoo"
       ],
       "source_ids": [
@@ -428,6 +443,7 @@
         "geval-arxiv-abstract",
         "mtbench-arxiv-html-position-bias",
         "mtbench-arxiv-html-verbosity-bias",
+        "opik-g-eval",
         "promptfoo-geval-desc"
       ],
       "evidence": {
@@ -456,16 +472,20 @@
       ],
       "framework_ids": [
         "langfuse",
+        "langsmith",
         "mlflow",
         "openai-evals",
+        "opik",
         "ragas"
       ],
       "source_ids": [
         "langfuse-score-analytics-agreement",
         "langfuse-score-analytics-kappa",
+        "langsmith-metric-judge-human-agreement",
         "mlflow-judge-alignment",
         "mtbench-arxiv-abstract-agreement",
         "openai-evals-build-eval-metascore",
+        "opik-judge-human-agreement",
         "ragas-align-llm-judge"
       ],
       "evidence": {
@@ -498,6 +518,7 @@
         "giskard",
         "inspect-ai",
         "langfuse",
+        "langsmith",
         "lighteval",
         "openai-evals",
         "promptfoo"
@@ -506,6 +527,7 @@
         "giskard-llm-judge",
         "inspect-scorers-model-graded-qa",
         "langfuse-llm-as-a-judge",
+        "langsmith-metric-rubric-llm-judge",
         "lighteval-metric-list-llm-judge",
         "openai-evals-build-eval-rubric",
         "promptfoo-expected-llm-rubric"
@@ -576,6 +598,7 @@
       "framework_ids": [
         "arize-phoenix",
         "langfuse",
+        "langsmith",
         "mlflow",
         "promptfoo",
         "swe-bench",
@@ -585,6 +608,7 @@
       "source_ids": [
         "arize-phoenix-cost-tracking",
         "langfuse-cost-tracking",
+        "langsmith-metric-token-cost",
         "mlflow-token-cost",
         "promptfoo-expected-cost",
         "swe-bench-leaderboard-cost",

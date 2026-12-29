@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_task_completion",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation Metrics Agent task completion View as Markdown Agent Task Completion Judge AgentTaskCompletionJudge reviews an agent run (often a natural-language summary of what happened) and decides whether the high-level objective was met. It is particularly helpful for multi-step agents where success cannot be inferred from the final response alone. Did the agent finish the job? from opik.evaluation.metrics import AgentTaskCompletionJ"
+}

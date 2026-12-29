@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/self-host/overview",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Overview High-level overview on how to self-host Opik View as Markdown You can use Opik through Comet's Managed Cloud offering or you can self-host Opik on your own infrastructure. When choosing to self-host Opik, you get access to all Opik features including tracing, evaluation, etc but without user management features. If you choose to self-host Opik, you can choose between two deployment options: Local installation: Perfect to get started but not production-ready. Kubernetes installation: Production ready Opik pla"
+}

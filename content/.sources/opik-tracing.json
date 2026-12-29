@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ode? Install the Opik MCP server and drive your entire workspace from chat - read traces, score outputs, save prompts, and run experiments without opening the UI. 1 See what your application is doing Opik records every LLM call, tool invocation, and agent step so you can inspect the full chain of events that led to any output. Add a few lines of code and you'll have a complete log of every request and response. Start logging traces → 2 Build test suites from your traces When you spot a trace that looks wrong, turn it into "
+}

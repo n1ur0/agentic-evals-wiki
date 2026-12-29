@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/annotation_queues",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Your support leads, lawyers or doctors know when your agent is wrong. An annotation queue gives them a list of traces or threads to label, in a view that shows each item the way they judge it. Their labels land on the traces as feedback scores, ready to align your LLM judges and to build test suites. Create a queue Open your project, go to Annotation queues and click Create queue. Give it "
+}

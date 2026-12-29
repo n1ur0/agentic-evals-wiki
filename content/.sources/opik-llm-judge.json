@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/overview",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "task-specific, or conversation-level quality signals. Heuristic metrics are ideal when you need reproducible checks such as exact matching, regex validation, or similarity scores against a reference. LLM as a Judge metrics are useful when you want richer qualitative feedback (hallucination detection, helpfulness, summarisation quality, regulatory risk, etc.). Built-in metrics Heuristic metrics Metric Description Documentation BERTScore Contextual embedding similarity score BERTScore ChrF Character n-gram F-score (chrF / chrF++) ChrF Contains Checks whethe"
+}

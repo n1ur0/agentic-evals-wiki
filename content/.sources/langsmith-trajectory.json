@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/trajectory-evals",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ators specifically designed for testing agent trajectories with live models. This guide covers the open source LangChain agentevals package, which integrates with LangSmith for trajectory evaluation. AgentEvals allows you to evaluate the trajectory of your agent (the exact sequence of messages, including tool calls) by performing a trajectory match or by using an LLM judge: Trajectory match Hard-code a reference trajectory for a given input and validate the run via a step-by-step comparison.Ideal for testing wel"
+}

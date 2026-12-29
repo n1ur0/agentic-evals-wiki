@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/self-hosted",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Self-hosted LangSmith Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet. Self-hosted LangSmith is an add-on to the Enterprise plan designed for LangChain's largest, most security-conscious customers. For more details, refer to Pricing. Contact our sales team if you want a license key to trial LangSmith in your environment. Self-hosted LangSmith runs the LangSmith platform in your own infrastructu"
+}

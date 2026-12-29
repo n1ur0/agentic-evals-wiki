@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/rungalileo/galileo-python",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "l openapi.yaml poetry.lock poetry.lock pydoc-markdown-handlers.yml pydoc-markdown-handlers.yml pydoc-markdown.yml pydoc-markdown.yml pyproject.toml pyproject.toml tasks.py tasks.py Galileo Python SDK The Python client library for the Galileo AI platform. Getting Started Installation pip install galileo Setup Set the following environment variables: GALILEO_API_KEY: Your Galileo API key GALILEO_PROJECT: (Optional) Project name GALILEO_LOG_STREAM: (Opt"
+}

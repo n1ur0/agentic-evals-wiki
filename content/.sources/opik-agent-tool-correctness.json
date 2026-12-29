@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_tool_correctness",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation Metrics Agent tool correctness View as Markdown Agent Tool Correctness Judge AgentToolCorrectnessJudge checks if an agent called the right tools with valid arguments and interpreted the outputs accurately. It's invaluable for diagnosing production agents that orchestrate APIs, databases, or internal services. Inspect tool usage from opik.evaluation.metrics import AgentToolCorrectnessJudge payload = \"\"\""
+}
