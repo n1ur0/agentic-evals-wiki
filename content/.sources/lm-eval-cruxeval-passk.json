@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/utils.py",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " Functions # ============================================================================ def pass_at_k( references: list[str], predictions: list[list[str]], k: list[int] | None = None ) -> dict: \"\"\" Calculate pass@k for a batch of predictions using direct code execution. :param references: list of reference strings (not used directly, kept for API compatibility) :param predictions: list of lists of code strings to execute :param k: list of k values to compute pass@k "
+}

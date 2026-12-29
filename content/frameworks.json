@@ -1602,6 +1602,265 @@
         "galileo-python-readme",
         "galileo-tool-selection-quality"
       ]
+    },
+    {
+      "id": "webarena",
+      "name": "WebArena",
+      "org": "Carnegie Mellon University (web-arena-x)",
+      "kind": "benchmark-harness",
+      "website": "https://webarena.dev/",
+      "repo": "https://github.com/web-arena-x/webarena",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Self-hostable web environment and benchmark of 812 long-horizon tasks across e-commerce, forum, GitLab and CMS sites, scored by per-task programmatic checks and answer matchers.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success-rate",
+        "exact-match"
+      ],
+      "metric_evidence": {
+        "task-success-rate": "webarena-success-rate",
+        "exact-match": "webarena-exact-match"
+      },
+      "strengths": [
+        "812 long-horizon tasks over self-hosted e-commerce, Reddit, GitLab and CMS sites with reproducible Docker setup",
+        "Per-task evaluators check database and page state, and answer matching supports exact_match, must_include and LLM fuzzy_match",
+        "Ships baseline prompt agents and a gym-style browser environment with accessibility-tree, HTML and screenshot observations"
+      ],
+      "limitations": [
+        "LLM fuzzy matching calls a fixed GPT-4 model (gpt-4-0613 in the paper, gpt-4-1106-preview in the code)",
+        "Each task's evaluator is a hand-written locator or script; the environment must be reset between evaluation runs",
+        "No trajectory or step-level metric: evaluators read the last action's answer and the final page or database state, allowing alternative valid paths",
+        "README recommends AgentLab and BrowserGym for parallel experiments instead of this reproducibility-focused repo"
+      ],
+      "evidence_note": "trajectory=false and human_eval=false are indirect: each task's metric evaluates the functional correctness of the final answer, page or database state; evaluators read the last action's answer and the final page, with no action-sequence or path score. GitHub code search in web-arena-x/webarena: 'judge' 3 hits (minimal_example.py, evaluators.py, helper_functions.py), 'human' 2 hits (README.md, resources/README.md), 'trajectory' 11 hits (trajectory data structures and logging). Human involvement is reference annotation and a 78.24% baseline, not a scoring mode.",
+      "evidence": {
+        "license": "webarena-license",
+        "model": "webarena-model",
+        "capabilities.agents": "webarena-agents",
+        "capabilities.trajectory": "webarena-functional-correctness",
+        "capabilities.llm_judge": "webarena-llm-judge",
+        "capabilities.human_eval": "webarena-human-trajectories"
+      },
+      "source_ids": [
+        "webarena-license",
+        "webarena-model",
+        "webarena-agents",
+        "webarena-success-rate",
+        "webarena-functional-correctness",
+        "webarena-fuzzy-match",
+        "webarena-llm-judge",
+        "webarena-exact-match",
+        "webarena-human-trajectories",
+        "webarena-annotation",
+        "webarena-evaluation-approaches"
+      ],
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "androidworld",
+      "name": "AndroidWorld",
+      "org": "Google DeepMind (Google)",
+      "kind": "benchmark-harness",
+      "website": "https://google-research.github.io/android_world/",
+      "repo": "https://github.com/google-research/android_world",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Android emulator environment and benchmark of 116 parameterized tasks across 20 real apps; rewards come from device state via adb, composite tasks award partial credit, and built-in agents (M3A, T3A, SeeAct) are included.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success-rate",
+        "partial-credit-score"
+      ],
+      "metric_evidence": {
+        "task-success-rate": "androidworld-success-rate",
+        "partial-credit-score": "androidworld-partial-reward"
+      },
+      "strengths": [
+        "116 parameterized tasks across 20 real Android apps, dynamically instantiated with random parameters to create millions of variations",
+        "Durable reward signals computed from device state through adb, including composite tasks that award partial credit",
+        "Apache-2.0 harness ships agents (M3A, T3A, SeeAct), supports MiniWoB++ tasks and an extensible task API"
+      ],
+      "limitations": [
+        "Rewards are state-based only: no LLM judge, trajectory score or human annotation workflow is documented",
+        "Requires an Android emulator (Pixel 6, API level 33) and app setup; Docker support is marked experimental",
+        "Task suite covers open-source apps with at least 1 million downloads plus built-in Android system apps",
+        "The 80.0% human success rate is reported as a baseline, not an evaluation mode"
+      ],
+      "evidence": {
+        "license": "androidworld-license",
+        "model": "androidworld-model",
+        "capabilities.agents": "androidworld-agents",
+        "capabilities.trajectory": "androidworld-reward-state",
+        "capabilities.llm_judge": "androidworld-reward-state",
+        "capabilities.human_eval": "androidworld-human-baseline"
+      },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: README, docs/tasks_guide.md, website and paper describe task validation against app data and device state, not a judge or trajectory score. GitHub code search in google-research/android_world on 2026-12-29: 'judge' 0 hits, 'llm judge' 0, 'trajectory' 1 (constants.py episode-data docstring), 'human' 6 (HumanAgent baseline, SeeAct prompt, MiniWoB notes, README step budget, one note title). The 80.0% human success rate is a baseline.",
+      "source_ids": [
+        "androidworld-license",
+        "androidworld-model",
+        "androidworld-agents",
+        "androidworld-reward-state",
+        "androidworld-success-rate",
+        "androidworld-partial-reward",
+        "androidworld-human-baseline",
+        "androidworld-readme-tasks",
+        "androidworld-website-tasks",
+        "androidworld-repo-overview"
+      ],
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "trulens",
+      "name": "TruLens",
+      "org": "TruEra (Snowflake)",
+      "kind": "observability",
+      "website": "https://www.trulens.org/",
+      "repo": "https://github.com/truera/trulens",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Open-source, OpenTelemetry-native library for tracing agent and RAG runs, scoring every step with LLM judges and agentic Agent GPA evaluators, and reviewing results in a built-in Streamlit dashboard.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": true,
+        "llm_judge": true,
+        "human_eval": true
+      },
+      "metric_ids": [
+        "groundedness",
+        "answer-relevancy",
+        "plan-adherence",
+        "step-efficiency",
+        "latency",
+        "token-cost",
+        "judge-human-agreement",
+        "rubric-llm-judge"
+      ],
+      "metric_evidence": {
+        "groundedness": "trulens-rag-triad",
+        "answer-relevancy": "trulens-rag-triad",
+        "plan-adherence": "trulens-plan-adherence",
+        "step-efficiency": "trulens-step-efficiency",
+        "latency": "trulens-cost-tokens",
+        "token-cost": "trulens-cost-tokens",
+        "judge-human-agreement": "trulens-judge-alignment",
+        "rubric-llm-judge": "trulens-rubric"
+      },
+      "strengths": [
+        "Seven purpose-built agentic evaluators (plan adherence, execution efficiency, logical consistency, tool selection, tool calling, plan quality, tool quality) that operate on the agent's full trace",
+        "RAG Triad (context relevance, groundedness, answer relevance) plus custom rubric-based LLM judges and a documented judge-alignment workflow",
+        "OpenTelemetry-native tracing of every span with per-step latency, token and cost capture, and both inline and batch evaluation",
+        "Human feedback can be logged alongside automated feedback and folded into the same leaderboard"
+      ],
+      "limitations": [
+        "LLM-based feedback functions require a provider model and the docs warn these evaluations can be quite expensive at scale",
+        "Judge quality is not automatic: the docs require validating judges against human-labelled golden sets and re-validating after rubric, model or threshold changes",
+        "Self-hosted: the dashboard is a local Streamlit app backed by your own database, with no hosted service in the open-source package"
+      ],
+      "evidence": {
+        "license": "trulens-license",
+        "model": "trulens-model",
+        "capabilities.agents": "trulens-agentic-evals",
+        "capabilities.trajectory": "trulens-trajectory",
+        "capabilities.llm_judge": "trulens-feedback-functions",
+        "capabilities.human_eval": "trulens-human-feedback"
+      },
+      "source_ids": [
+        "trulens-license",
+        "trulens-model",
+        "trulens-agentic-evals",
+        "trulens-trajectory",
+        "trulens-plan-adherence",
+        "trulens-step-efficiency",
+        "trulens-rag-triad",
+        "trulens-feedback-functions",
+        "trulens-human-feedback",
+        "trulens-judge-alignment",
+        "trulens-rubric",
+        "trulens-cost-tokens"
+      ],
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "lm-evaluation-harness",
+      "name": "Language Model Evaluation Harness",
+      "org": "EleutherAI",
+      "kind": "eval-framework",
+      "website": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "repo": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "EleutherAI's unified Python harness for few-shot evaluation of language models, bundling 60+ academic benchmarks, many model backends and YAML-defined tasks with configurable metrics.",
+      "capabilities": {
+        "agents": "none",
+        "trajectory": false,
+        "llm_judge": true,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "exact-match",
+        "pass-at-k"
+      ],
+      "metric_evidence": {
+        "exact-match": "lm-eval-metrics-exact-match",
+        "pass-at-k": "lm-eval-cruxeval-passk"
+      },
+      "strengths": [
+        "Over 60 standard academic benchmarks for LLMs, with hundreds of subtasks and variants implemented",
+        "Many model backends, including HuggingFace transformers, vLLM, GPT-NeoX, Megatron-DeepSpeed and commercial APIs, behind a tokenization-agnostic interface",
+        "Versioned YAML task configs with filters, Jinja2 prompts and custom metrics; backend for Hugging Face's Open LLM Leaderboard"
+      ],
+      "limitations": [
+        "Evaluates single-turn language-model outputs rather than multi-step agents: no agent loop, tool-use environment or trajectory scoring",
+        "No built-in human-annotation or human-evaluation workflow; LLM-as-judge scoring is task-specific (e.g. PISA-Bench) and requires an OpenAI API key",
+        "Pass@k is not a general core metric: it is implemented in specific code tasks such as CRUXEval, and some tasks note pass@k is unsupported",
+        "Model backends are optional extras installed separately, so the base package does not include transformers or torch"
+      ],
+      "evidence": {
+        "license": "lm-eval-license",
+        "model": "lm-eval-license",
+        "capabilities.agents": "lm-eval-readme-scope",
+        "capabilities.trajectory": "lm-eval-readme-scope",
+        "capabilities.llm_judge": "lm-eval-pisa-llm-judge",
+        "capabilities.human_eval": "lm-eval-task-guide-scoring"
+      },
+      "evidence_note": "agents=none, trajectory=false and human_eval=false are indirect: docs/interface.md, docs/task_guide.md, docs/new_task_guide.md, docs/plugins.md and the README describe single-turn LM tasks scored per document, with no agent loop or annotation step. Code search (2026-12-29) returns 37 hits for 'agent', 0 for 'trajectory' and 1 for 'human_eval' (the HumanEval code benchmark); none of the docs mentions agents, trajectories or human annotation.",
+      "source_ids": [
+        "lm-eval-license",
+        "lm-eval-readme-scope",
+        "lm-eval-readme-benchmarks",
+        "lm-eval-new-task-guide",
+        "lm-eval-task-guide-scoring",
+        "lm-eval-interface",
+        "lm-eval-metrics-exact-match",
+        "lm-eval-cruxeval-passk",
+        "lm-eval-cruxeval-tasks",
+        "lm-eval-pisa-llm-judge",
+        "lm-eval-pisa-judge"
+      ],
+      "last_verified": "2026-12-29"
     }
   ]
 }

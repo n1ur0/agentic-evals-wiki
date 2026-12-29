@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/pisa/utils.py",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "arsed_pred in all_choices else None is_correct = gold_i == pred_i if pred_i is not None else False return { \"acc\": float(is_correct), } def pisa_process_results_llm_judged(doc, results, **kwargs): \"\"\"Evaluation of answers based on LLM as a judge.\"\"\" assert os.getenv(\"OPENAI_API_KEY\") is not None, ( \"OPENAI_API_KEY environment variable is not set.\" ) try: from openai import OpenAI except ImportError: raise ImportError(\"Please install openai pa"
+}

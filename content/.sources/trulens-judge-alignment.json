@@ -1,0 +1,7 @@
+{
+  "url": "https://www.trulens.org/component_guides/evaluation/llm_judge_alignment/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "LLM Judge Alignment&para; An LLM judge is only useful when its scores reflect the decisions people would make for the same task. Model quality alone does not guarantee that alignment. The rubric, additional instructions, examples, score scale, and decision threshold can all change the result. LLM judges can approach human agre"
+}

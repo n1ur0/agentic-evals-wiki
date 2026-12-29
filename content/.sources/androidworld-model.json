@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2405.14573v1",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ating that variations in task parameters can significantly alter the complexity of a task and therefore an agent's performance, highlighting the importance of testing agents under diverse conditions. AndroidWorld and the experiments in this paper are available at https://github.com/google-research/android_world. 1 Introduction Autonomous agents that interpret human natural language instructions and operate computing devices can provide enormous value by automating repetitive tasks, augmenting human intellig"
+}

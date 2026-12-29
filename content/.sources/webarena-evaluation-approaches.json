@@ -1,0 +1,7 @@
+{
+  "url": "https://webarena.dev/og/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "M tree (middle) and accessibility tree (right). Evaluating Functional Correctness We introduce two evaluation approaches. The top row measures the correctness of performing information seeking tasks. It compares the predicted answer with the annotated reference with three implementations. The bottom row programmatically checks whether the intermediate states during the executions possess the anticipated properties specified by the intent. Related Work The comparison between our benchm"
+}

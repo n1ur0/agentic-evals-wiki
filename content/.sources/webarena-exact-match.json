@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/web-arena-x/webarena/blob/main/evaluation_harness/evaluators.py",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ment of trajectory should be a state, add a fake stop action if needed\" ) return last_state # type: ignore[return-value] class StringEvaluator(Evaluator): \"\"\"Check whether the answer is correct with: exact match: the answer is exactly the same as the reference answer must include: each phrase in the reference answer must be included in the answer fuzzy match: the answer is similar to the reference answer, using LLM judge \"\"\" @staticmethod @beartype def clean_answ"
+}

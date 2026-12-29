@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/web-arena-x/webarena",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": ".cfg setup.cfg setup.py setup.py setup_env.sh setup_env.sh webarena-map-backend-boot-init.yaml webarena-map-backend-boot-init.yaml WebArena: A Realistic Web Environment for Building Autonomous Agents WebArena is a standalone, self-hostable web environment for building autonomous agents Website • Paper • Leaderboard • TheAgentCompany Update on 12/5/2024 Important This repository hosts the canonical implementation of WebArena to reproduce the results reported in the paper. The web na"
+}

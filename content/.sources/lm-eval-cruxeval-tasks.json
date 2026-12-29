@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/README.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "- `cruxeval_input`: Input prediction - given a function and its output, predict a valid input. pass@1 at temperature 0.2. Matches the published evaluation setup from the paper. - `cruxeval_input_08`: Input prediction at temperature 0.8 for pass@5 evaluation. Matches the published pass@5 setup from the paper. - `cruxeval_input_cot`: Input prediction with chain-of-thought reasoning prompting. - `cruxeval_output`: Output prediction - given a function and its input, predict the output. pass@1 at temperature "
+}

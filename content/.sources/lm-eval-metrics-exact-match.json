@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/api/metrics.py",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "permissions and # limitations under the License. def exact_match_hf_evaluate( predictions, references, regexes_to_ignore=None, ignore_case=False, ignore_punctuation=False, ignore_numbers=False, ): \"\"\"Exact match between predictions and references. For numeric answers, leave ``ignore_punctuation`` disabled: removing decimal or thousands separators can make distinct answers compare equal. \"\"\" if regexes_to_ignore is not None: for s in regexes_to"
+}

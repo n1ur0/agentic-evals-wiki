@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/truera/trulens",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ftest.py mkdocs.yml mkdocs.yml package-lock.json package-lock.json poetry.lock poetry.lock pyproject.toml pyproject.toml update_meta_yaml.py update_meta_yaml.py zip_wheels.sh zip_wheels.sh 🦑 TruLens TruLens finds where your agent fails and where you can cut cost without losing quality. Open source, OpenTelemetry-native. Instrument any app with a decorator, score every step with LLM judges that explain themselves, then compare versions and ship the one that earns it. Tracing is OpenTelemetry-native, so a trace is por"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ically designed for evaluating agentic systems. These functions assess different aspects of an agent's plan and execution, giving you fine-grained insight into where your agent succeeds or struggles. All agentic evaluators are available via any TruLens feedback provider (e.g., OpenAI, Bedrock, LiteLLM, Huggingface) and operate on the agent's trace - the full record of thinking, planning, and actions taken. Installation&para; pip install trulens trulens-providers-openai Quick start&para; from trulens.core import TruSession, Metric, Selector from trulens.apps.langchain import TruChain from trulens.provid"
+}

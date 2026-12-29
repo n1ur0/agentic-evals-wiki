@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2405.14573v1",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ns and their effects. We experiment with Gemini 1.5 Pro and GPT-4 Turbo as the underlying base models. For MobileMiniWoB++, similarly to recent work, we evaluate on a subset of 62 tasks [72, 22, 15]. Table 3 presents the success rates (SR) for the agents and human performance on both task suites. Although the agents have far from human performance, they demonstrate out-of-the-box capabilities in operating mobile UIs, exhibiting basic understanding and control capabilities of UIs. They can per"
+}
