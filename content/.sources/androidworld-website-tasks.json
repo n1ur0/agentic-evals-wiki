@@ -1,0 +1,7 @@
+{
+  "url": "https://google-research.github.io/android_world/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "hat execute human tasks by controlling computers can enhance human productivity and application accessibility. However, progress in this field will be driven by realistic and reproducible benchmarks. We present AndroidWorld, a fully functional Android environment that provides reward signals for 116 programmatic tasks across 20 real-world Android apps. Unlike existing interactive environments, which provide a static test set, AndroidWorld dynamically constructs tasks that are parameterized and expressed in natural language in unlimited ways, thus e"
+}

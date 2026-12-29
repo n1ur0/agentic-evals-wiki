@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/interface.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "provides details on what flags are available to users. ## Command-line Interface The `lm-eval` CLI is organized into subcommands: | Command | Description | |---------|-------------| | `lm-eval run` | Run evaluations on language models | | `lm-eval ls` | List available tasks, groups, subtasks, or tags | | `lm-eval validate` | Validate task configurations | Run the library via the `lm-eval` entrypoint or `python -m lm_eval`. Use `-h"
+}

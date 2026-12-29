@@ -22,10 +22,12 @@
       ],
       "framework_ids": [
         "lighteval",
+        "lm-evaluation-harness",
         "tau-bench"
       ],
       "source_ids": [
         "lighteval-package-reference-passatk",
+        "lm-eval-cruxeval-passk",
         "passk-chen-arxiv-abstract",
         "passk-chen-html-solved",
         "passk-chen-paper",
@@ -100,16 +102,19 @@
       ],
       "framework_ids": [
         "agentdojo",
+        "androidworld",
         "inspect-ai",
         "lighteval",
         "osworld",
         "swe-bench",
         "tau-bench",
         "tau2-bench",
-        "terminal-bench"
+        "terminal-bench",
+        "webarena"
       ],
       "source_ids": [
         "agentdojo-arxiv-html-benign-utility",
+        "androidworld-success-rate",
         "inspect-scorer-reference-accuracy",
         "lighteval-metric-list-accuracy",
         "osworld-agents",
@@ -118,7 +123,8 @@
         "swe-bench-resolved-metric",
         "tau2-task-success",
         "taubench-paper-pass1",
-        "terminal-bench-trajectory"
+        "terminal-bench-trajectory",
+        "webarena-success-rate"
       ],
       "evidence": {
         "definition": "taubench-paper-pass1",
@@ -343,12 +349,14 @@
       "framework_ids": [
         "deepeval",
         "galileo",
-        "mlflow"
+        "mlflow",
+        "trulens"
       ],
       "source_ids": [
         "deepeval-step-efficiency-intro",
         "galileo-agent-efficiency",
-        "mlflow-tool-efficiency"
+        "mlflow-tool-efficiency",
+        "trulens-step-efficiency"
       ],
       "evidence": {
         "definition": "deepeval-step-efficiency-intro"
@@ -374,10 +382,12 @@
         "Requires the plan to be present in the trace"
       ],
       "framework_ids": [
-        "deepeval"
+        "deepeval",
+        "trulens"
       ],
       "source_ids": [
-        "deepeval-plan-adherence-intro"
+        "deepeval-plan-adherence-intro",
+        "trulens-plan-adherence"
       ],
       "evidence": {
         "definition": "deepeval-plan-adherence-intro"
@@ -488,7 +498,8 @@
         "mlflow",
         "openai-evals",
         "opik",
-        "ragas"
+        "ragas",
+        "trulens"
       ],
       "source_ids": [
         "langfuse-score-analytics-agreement",
@@ -498,7 +509,8 @@
         "mtbench-arxiv-abstract-agreement",
         "openai-evals-build-eval-metascore",
         "opik-judge-human-agreement",
-        "ragas-align-llm-judge"
+        "ragas-align-llm-judge",
+        "trulens-judge-alignment"
       ],
       "evidence": {
         "definition": "langfuse-score-analytics-kappa"
@@ -534,7 +546,8 @@
         "lighteval",
         "openai-evals",
         "promptfoo",
-        "pydantic-evals"
+        "pydantic-evals",
+        "trulens"
       ],
       "source_ids": [
         "giskard-llm-judge",
@@ -544,7 +557,8 @@
         "lighteval-metric-list-llm-judge",
         "openai-evals-build-eval-rubric",
         "promptfoo-expected-llm-rubric",
-        "pydantic-evals-llm-judge"
+        "pydantic-evals-llm-judge",
+        "trulens-rubric"
       ],
       "evidence": {
         "definition": "inspect-scorers-model-graded-qa"
@@ -575,12 +589,14 @@
         "arize-phoenix",
         "langfuse",
         "promptfoo",
+        "trulens",
         "weave"
       ],
       "source_ids": [
         "arize-phoenix-first-traces-latency",
         "langfuse-docs-latency",
         "promptfoo-expected-latency",
+        "trulens-cost-tokens",
         "weave-agent-evals-latency"
       ],
       "evidence": {
@@ -617,6 +633,7 @@
         "promptfoo",
         "swe-bench",
         "terminal-bench",
+        "trulens",
         "weave"
       ],
       "source_ids": [
@@ -627,6 +644,7 @@
         "promptfoo-expected-cost",
         "swe-bench-leaderboard-cost",
         "terminal-bench-leaderboard-setup-cost",
+        "trulens-cost-tokens",
         "weave-what-is-weave-cost"
       ],
       "evidence": {
@@ -849,9 +867,11 @@
         "A positive decimal can hide an incomplete outcome unless the full-credit condition is inspected"
       ],
       "framework_ids": [
+        "androidworld",
         "osworld"
       ],
       "source_ids": [
+        "androidworld-partial-reward",
         "osworld-reward"
       ],
       "evidence": {
@@ -885,13 +905,15 @@
       "framework_ids": [
         "arize-phoenix",
         "deepeval",
-        "ragas"
+        "ragas",
+        "trulens"
       ],
       "source_ids": [
         "arize-phoenix-faithfulness",
         "deepeval-faithfulness",
         "ragas-faithfulness",
-        "ragas-faithfulness-hhem"
+        "ragas-faithfulness-hhem",
+        "trulens-rag-triad"
       ],
       "evidence": {
         "definition": "ragas-faithfulness"
@@ -921,11 +943,15 @@
       ],
       "framework_ids": [
         "arize-phoenix",
-        "lighteval"
+        "lighteval",
+        "lm-evaluation-harness",
+        "webarena"
       ],
       "source_ids": [
         "arize-phoenix-exact-match",
-        "lighteval-exact-match"
+        "lighteval-exact-match",
+        "lm-eval-metrics-exact-match",
+        "webarena-exact-match"
       ],
       "evidence": {
         "definition": "lighteval-exact-match",
@@ -1061,12 +1087,14 @@
       ],
       "framework_ids": [
         "deepeval",
-        "ragas"
+        "ragas",
+        "trulens"
       ],
       "source_ids": [
         "deepeval-answer-relevancy",
         "ragas-answer-relevancy",
-        "ragas-answer-relevancy-def"
+        "ragas-answer-relevancy-def",
+        "trulens-rag-triad"
       ],
       "evidence": {
         "definition": "ragas-answer-relevancy-def"

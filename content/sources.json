@@ -2295,6 +2295,402 @@
       "tier": "official-docs",
       "quote": "evaluate toxicness in your LLM outputs.",
       "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-license",
+      "publisher": "WebArena team (Carnegie Mellon University) — GitHub repository",
+      "title": "web-arena-x/webarena LICENSE (Apache License 2.0)",
+      "url": "https://github.com/web-arena-x/webarena/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Apache License",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-model",
+      "publisher": "WebArena team (Carnegie Mellon University) — GitHub repository",
+      "title": "web-arena-x/webarena README",
+      "url": "https://github.com/web-arena-x/webarena",
+      "tier": "official-repo",
+      "quote": "WebArena is a standalone, self-hostable web environment for building autonomous agents",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-agents",
+      "publisher": "arXiv — Zhou et al. (Carnegie Mellon University)",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents (arXiv:2307.13854v4, abstract)",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "tier": "official-docs",
+      "quote": "We experiment with several baseline agents, integrating recent techniques such as reasoning before acting.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-success-rate",
+      "publisher": "arXiv — Zhou et al. (Carnegie Mellon University)",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents (arXiv:2307.13854v4, abstract)",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "tier": "official-docs",
+      "quote": "our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-functional-correctness",
+      "publisher": "arXiv — Zhou et al. (Carnegie Mellon University)",
+      "title": "WebArena, §3 Benchmark Suite of Web-based Tasks (arXiv:2307.13854v4, HTML)",
+      "url": "https://arxiv.org/html/2307.13854v4",
+      "tier": "official-docs",
+      "quote": "Each example has a metric to evaluate the functional correctness of the task execution.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-fuzzy-match",
+      "publisher": "arXiv — Zhou et al. (Carnegie Mellon University)",
+      "title": "WebArena, §3.2 Evaluation Annotation (arXiv:2307.13854v4, HTML)",
+      "url": "https://arxiv.org/html/2307.13854v4",
+      "tier": "official-docs",
+      "quote": "Specifically, in this work, we use gpt-4-0613 to perform this evaluation.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-llm-judge",
+      "publisher": "WebArena team (Carnegie Mellon University) — GitHub repository",
+      "title": "web-arena-x/webarena evaluation_harness/evaluators.py — StringEvaluator",
+      "url": "https://github.com/web-arena-x/webarena/blob/main/evaluation_harness/evaluators.py",
+      "tier": "official-repo",
+      "quote": "fuzzy match: the answer is similar to the reference answer, using LLM judge",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-exact-match",
+      "publisher": "WebArena team (Carnegie Mellon University) — GitHub repository",
+      "title": "web-arena-x/webarena evaluation_harness/evaluators.py — StringEvaluator",
+      "url": "https://github.com/web-arena-x/webarena/blob/main/evaluation_harness/evaluators.py",
+      "tier": "official-repo",
+      "quote": "exact match: the answer is exactly the same as the reference answer",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-human-trajectories",
+      "publisher": "WebArena team (Carnegie Mellon University) — GitHub repository",
+      "title": "web-arena-x/webarena resources/README.md — Human Trajectories",
+      "url": "https://github.com/web-arena-x/webarena/blob/main/resources/README.md",
+      "tier": "official-repo",
+      "quote": "Human task success rate: 78.24%",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-annotation",
+      "publisher": "arXiv — Zhou et al. (Carnegie Mellon University)",
+      "title": "WebArena, §3.2 Evaluation Annotation (arXiv:2307.13854v4, HTML)",
+      "url": "https://arxiv.org/html/2307.13854v4",
+      "tier": "official-docs",
+      "quote": "The reference answers to the information-seeking tasks were curated by the authors and an external annotator.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "webarena-evaluation-approaches",
+      "publisher": "WebArena project page",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents — Evaluating Functional Correctness",
+      "url": "https://webarena.dev/og/",
+      "tier": "official-docs",
+      "quote": "It compares the predicted answer with the annotated reference with three implementations.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-license",
+      "publisher": "Google Research — android_world GitHub repository",
+      "title": "LICENSE (Apache License 2.0)",
+      "url": "https://github.com/google-research/android_world/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "Licensed under the Apache License, Version 2.0 (the \"License\");",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-model",
+      "publisher": "arXiv — Rawles et al. (Google DeepMind, Google)",
+      "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents, §1 Introduction (arXiv:2405.14573v1, HTML)",
+      "url": "https://arxiv.org/html/2405.14573v1",
+      "tier": "official-docs",
+      "quote": "AndroidWorld and the experiments in this paper are available at https://github.com/google-research/android_world",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-agents",
+      "publisher": "Google Research — android_world GitHub repository",
+      "title": "android_world/agents/README.md",
+      "url": "https://github.com/google-research/android_world/blob/main/android_world/agents/README.md",
+      "tier": "official-repo",
+      "quote": "The agents in this folder are designed to interact with Android devices by perceiving the device state and taking appropriate actions to accomplish user goals.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-reward-state",
+      "publisher": "arXiv — Rawles et al. (Google DeepMind, Google)",
+      "title": "AndroidWorld, §3.4 Durable rewards from system state (arXiv:2405.14573v1, HTML)",
+      "url": "https://arxiv.org/html/2405.14573v1",
+      "tier": "official-docs",
+      "quote": "Using the underlying system state is much more durable than matching superficial UI changes.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-success-rate",
+      "publisher": "arXiv — Rawles et al. (Google DeepMind, Google)",
+      "title": "AndroidWorld, §4.2 Experiment results (arXiv:2405.14573v1, HTML)",
+      "url": "https://arxiv.org/html/2405.14573v1",
+      "tier": "official-docs",
+      "quote": "Table 3 presents the success rates (SR) for the agents and human performance on both task suites.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-partial-reward",
+      "publisher": "arXiv — Rawles et al. (Google DeepMind, Google)",
+      "title": "AndroidWorld, §3.5 Task composability (arXiv:2405.14573v1, HTML)",
+      "url": "https://arxiv.org/html/2405.14573v1",
+      "tier": "official-docs",
+      "quote": "Composite tasks tend to be more challenging because of their complexity, although they provide partial rewards based on completion of sub tasks, to help facilitate hill climbing.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-human-baseline",
+      "publisher": "arXiv — Rawles et al. (Google DeepMind, Google)",
+      "title": "AndroidWorld, §1 Introduction (arXiv:2405.14573v1, HTML)",
+      "url": "https://arxiv.org/html/2405.14573v1",
+      "tier": "official-docs",
+      "quote": "This performance surpasses that of a web agent adapted for Android but remains significantly lower than the human success rate of 80.0%.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-readme-tasks",
+      "publisher": "Google Research — android_world GitHub repository",
+      "title": "google-research/android_world README",
+      "url": "https://github.com/google-research/android_world",
+      "tier": "official-repo",
+      "quote": "It runs on a live Android emulator and contains a highly reproducible benchmark of 116 hand-crafted tasks across 20 apps, which are dynamically instantiated with randomly-generated parameters to create millions of unique task variations.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-website-tasks",
+      "publisher": "Google Research — AndroidWorld official site",
+      "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+      "url": "https://google-research.github.io/android_world/",
+      "tier": "official-docs",
+      "quote": "We present AndroidWorld, a fully functional Android environment that provides reward signals for 116 programmatic tasks across 20 real-world Android apps.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "androidworld-repo-overview",
+      "publisher": "Google Research — android_world GitHub repository",
+      "title": "google-research/android_world README",
+      "url": "https://github.com/google-research/android_world",
+      "tier": "official-repo",
+      "quote": "AndroidWorld is an environment for building and benchmarking autonomous computer control agents.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-license",
+      "publisher": "TruEra (Snowflake) — TruLens GitHub repository",
+      "title": "TruLens LICENSE (MIT)",
+      "url": "https://github.com/truera/trulens/blob/main/LICENSE",
+      "tier": "official-repo",
+      "quote": "MIT License",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-model",
+      "publisher": "TruEra (Snowflake) — TruLens GitHub repository",
+      "title": "TruLens README",
+      "url": "https://github.com/truera/trulens",
+      "tier": "official-repo",
+      "quote": "TruLens finds where your agent fails and where you can cut cost without losing quality. Open source, OpenTelemetry-native.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-agentic-evals",
+      "publisher": "TruLens documentation",
+      "title": "Agentic Evaluations",
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations/",
+      "tier": "official-docs",
+      "quote": "TruLens provides seven feedback functions specifically designed for evaluating agentic systems.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-trajectory",
+      "publisher": "TruLens documentation",
+      "title": "Agentic Evaluations (trace-level feedback functions)",
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations/",
+      "tier": "official-docs",
+      "quote": "All agentic evaluators are available via any TruLens feedback provider (e.g., OpenAI, Bedrock, LiteLLM, Huggingface) and operate on the agent's trace — the full record of thinking, planning, and actions taken.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-plan-adherence",
+      "publisher": "TruLens documentation",
+      "title": "Agentic Evaluations — Plan Adherence",
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations/",
+      "tier": "official-docs",
+      "quote": "Whether the agent's execution followed its plan step-by-step. Penalizes skipped steps, unauthorized reordering, and undocumented deviations.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-step-efficiency",
+      "publisher": "TruLens documentation",
+      "title": "Agentic Evaluations — Execution Efficiency",
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations/",
+      "tier": "official-docs",
+      "quote": "Whether the agent executed its plan without unnecessary repetition, backtracking, or wasted computation. Penalizes redundant tool calls, preventable retries, and poorly ordered steps.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-rag-triad",
+      "publisher": "TruLens documentation",
+      "title": "The RAG Triad",
+      "url": "https://www.trulens.org/getting_started/core_concepts/rag_triad/",
+      "tier": "official-docs",
+      "quote": "The RAG triad is made up of 3 evaluations: context relevance, groundedness and answer relevance.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-feedback-functions",
+      "publisher": "TruLens documentation",
+      "title": "Feedback Functions",
+      "url": "https://www.trulens.org/getting_started/core_concepts/feedback_functions/",
+      "tier": "official-docs",
+      "quote": "Large Language Models can also provide meaningful and flexible feedback on LLM app performance.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-human-feedback",
+      "publisher": "TruLens documentation",
+      "title": "Logging Human Feedback",
+      "url": "https://www.trulens.org/getting_started/quickstarts/adding_human_feedback/",
+      "tier": "official-docs",
+      "quote": "In many situations, it can be useful to log human feedback from your users about your LLM app's performance.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-judge-alignment",
+      "publisher": "TruLens documentation",
+      "title": "LLM Judge Alignment",
+      "url": "https://www.trulens.org/component_guides/evaluation/llm_judge_alignment/",
+      "tier": "official-docs",
+      "quote": "An LLM judge is only useful when its scores reflect the decisions people would make for the same task.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-rubric",
+      "publisher": "TruLens website",
+      "title": "TruLens — Evaluate and trace AI agents (custom rubrics)",
+      "url": "https://www.trulens.org/",
+      "tier": "official-docs",
+      "quote": "Add a rubric, examples, adjust the score range with the plumbing done for you.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "trulens-cost-tokens",
+      "publisher": "TruLens website",
+      "title": "TruLens — Evaluate and trace AI agents (per-step cost)",
+      "url": "https://www.trulens.org/",
+      "tier": "official-docs",
+      "quote": "Latency, inputs, outputs, tokens and cost, recorded per step, so a bad answer has a traceable cause.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-license",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm-evaluation-harness LICENSE.md (MIT License)",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/LICENSE.md",
+      "tier": "official-repo",
+      "quote": "MIT License",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-readme-scope",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm-evaluation-harness README — Overview",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md",
+      "tier": "official-repo",
+      "quote": "This project provides a unified framework to test generative language models on a large number of different evaluation tasks.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-readme-benchmarks",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm-evaluation-harness README — Overview features",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md",
+      "tier": "official-repo",
+      "quote": "Over 60 standard academic benchmarks for LLMs, with hundreds of subtasks and variants implemented.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-new-task-guide",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "New Task Guide — Checking performance + equivalence",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/new_task_guide.md",
+      "tier": "official-repo",
+      "quote": "In the evaluation harness, we intend to support a wide range of evaluation tasks and setups, but prioritize the inclusion of already-proven benchmarks following the precise evaluation setups in the literature where possible.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-task-guide-scoring",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "Task Configuration — Filters",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/task_guide.md",
+      "tier": "official-repo",
+      "quote": "we then need to feed these responses into a metric or scoring function to return scores to a user.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-interface",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "User Guide — Command-line Interface",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/interface.md",
+      "tier": "official-repo",
+      "quote": "Run evaluations on language models",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-metrics-exact-match",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm_eval/api/metrics.py — exact_match_hf_evaluate",
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/api/metrics.py",
+      "tier": "official-repo",
+      "quote": "Exact match between predictions and references.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-cruxeval-passk",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm_eval/tasks/cruxeval/utils.py — pass_at_k",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/utils.py",
+      "tier": "official-repo",
+      "quote": "Calculate pass@k for a batch of predictions using direct code execution.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-cruxeval-tasks",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "CRUXEval task README — Tasks",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/README.md",
+      "tier": "official-repo",
+      "quote": "Input prediction at temperature 0.8 for pass@5 evaluation. Matches the published pass@5 setup from the paper.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-pisa-llm-judge",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "PisaBench task README — Groups, Tags, and Tasks",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/pisa/README.md",
+      "tier": "official-repo",
+      "quote": "Evaluates over all language splits with LLM-based answer evaluation (requires OpenAI api key).",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lm-eval-pisa-judge",
+      "publisher": "EleutherAI — lm-evaluation-harness repository",
+      "title": "lm_eval/tasks/pisa/utils.py — pisa_process_results_llm_judged",
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/pisa/utils.py",
+      "tier": "official-repo",
+      "quote": "Evaluation of answers based on LLM as a judge.",
+      "accessed": "2026-12-29"
     }
   ]
 }

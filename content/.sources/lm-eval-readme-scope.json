@@ -1,0 +1,7 @@
+{
+  "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "n what features are desired and how to improve the library further, or ask questions, either in issues or PRs on GitHub, or in the [EleutherAI discord](https://discord.gg/eleutherai)! --- ## Overview This project provides a unified framework to test generative language models on a large number of different evaluation tasks. **Features:** - Over 60 standard academic benchmarks for LLMs, with hundreds of subtasks and variants implemented. - Support for models loaded via [transformers](https://github.com/huggingface/transf"
+}

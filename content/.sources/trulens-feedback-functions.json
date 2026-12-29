@@ -1,0 +1,7 @@
+{
+  "url": "https://www.trulens.org/getting_started/core_concepts/feedback_functions/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "rovides a number of feedback functions out of the box that rely on this style of model such as groundedness NLI, sentiment, language match, moderation and more. Large Language Model Evaluations&para; Large Language Models can also provide meaningful and flexible feedback on LLM app performance. Often through simple prompting, LLM-based evaluations can provide meaningful evaluations that agree with humans at a very high rate. Additionally, they can be easily augmented with LLM-provided reaso"
+}

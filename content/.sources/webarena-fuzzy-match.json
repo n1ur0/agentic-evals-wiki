@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2307.13854v4",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": ", irrespective of the precise wording used to convey the answer. Finally, we introduce fuzzy_match where we utilize a language model to assess whether a^\\hat{a} is semantically equivalent to a∗a^{*}. Specifically, in this work, we use gpt-4-0613 to perform this evaluation. The corresponding prompt details are provided in Appendix A.7. The fuzzy_match function applies to situations where the format of the answer is diverse. For instance, in responding to \"Compare the ti"
+}

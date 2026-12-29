@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/google-research/android_world/blob/main/android_world/agents/README.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "AndroidWorld Agents Overview The agents in this folder are designed to interact with Android devices by perceiving the device state and taking appropriate actions to accomplish user goals. The framework uses a hierarchical structure with a base agent class that specialized agents extend. Agents M3A (Multimodal Autonomous Agent for Android) Featured in the AndroidWorld paper (ICLR 2025)"
+}

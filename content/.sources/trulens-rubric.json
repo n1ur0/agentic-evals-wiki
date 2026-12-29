@@ -1,0 +1,7 @@
+{
+  "url": "https://www.trulens.org/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "andB Weave, the next highest scoring tool. AIMultiple, 23 March 2026 ↗ Customize Then tune them to your domain. Start with state of the art judges, align judges to your domain with your private data. Add a rubric, examples, adjust the score range with the plumbing done for you. from trulens.core import Metric, Selector f_relevance = Metric( implementation=provider.relevance_with_cot_reasons, name=\"Answer Relevance\", selectors={ \"prompt\": Selector.select_record_input(), \"res"
+}

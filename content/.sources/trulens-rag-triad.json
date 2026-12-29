@@ -1,0 +1,7 @@
+{
+  "url": "https://www.trulens.org/getting_started/core_concepts/rag_triad/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " even retrieves irrelevant context that is then weaved into the LLM's response. TruEra has innovated the RAG triad to evaluate for hallucinations along each edge of the RAG architecture, shown below: The RAG triad is made up of 3 evaluations: context relevance, groundedness and answer relevance. Satisfactory evaluations on each provides us confidence that our LLM app is free from hallucination. Context Relevance&para; The first step of any RAG application is retrieval; to verify the quality "
+}

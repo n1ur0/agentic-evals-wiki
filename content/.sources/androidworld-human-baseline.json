@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2405.14573v1",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "alyze M3A's performance using both multimodal and text-only input, and we show that multimodal perception significantly improves agent performance. On AndroidWorld, M3A achieves a 30.6% success rate. This performance surpasses that of a web agent adapted for Android but remains significantly lower than the human success rate of 80.0%. In pursuit of building robust computer control agents, our study extends to a series of real-world condition tests, where we show performance varies significantly across variations in intent paramete"
+}

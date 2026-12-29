@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2307.13854v4",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ils can be found in Appendix A.3. 3 Benchmark Suite of Web-based Tasks We provide a benchmark with 812 test examples on grounding high-level natural language instructions to interactions in WebArena. Each example has a metric to evaluate the functional correctness of the task execution. In this section, we first formally define the task of controlling an autonomous agent through natural language. Then we introduce the annotation process of our benchmark. 3.1 Intent Collection We foc"
+}

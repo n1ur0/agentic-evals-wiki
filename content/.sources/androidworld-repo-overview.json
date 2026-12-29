@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/google-research/android_world",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "DME.md minimal_task_runner.py minimal_task_runner.py pyproject.toml pyproject.toml requirements.txt requirements.txt run.py run.py setup.py setup.py AndroidWorld Website • Paper • Tasks • Leaderboard AndroidWorld is an environment for building and benchmarking autonomous computer control agents. It runs on a live Android emulator and contains a highly reproducible benchmark of 116 hand-crafted tasks across 20 apps, which are dynamically instantiated with randomly-generated parameters to crea"
+}
