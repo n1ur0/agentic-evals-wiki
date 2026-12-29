@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/metrics/how-llm-as-judge-metrics-are-calculated",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation Metrics How LLM-as-a-judge is Calculated Understand how Galileo uses LLM judges to calculate metrics for AI system performance assessment LLM-as-judge metrics use large language models as judges to assess AI system performance. This approach leverages the reasoning capabilities of advanced LLMs to provide nuanced, context-aware evaluations that go beyond simple rule-based scoring. This page includes: How LLM-as-judge evalua"
+}

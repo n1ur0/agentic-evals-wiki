@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/metrics/agentic/tool-selection-quality",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ded: The assistant is not expected to call tools if there are no unanswered user requests, if no tools can help, or if all the information needed is contained in the interaction history. Tool Needed: When tools should be used, the turn is considered successful if the agent selected the correct tool and provided all required arguments with correct values. Unsuccessful Selection: If the agent calls tools when it shouldn't, or selects the wrong tool/arguments when it should call tools, the turn is considered unsuccessful. Optimizing your AI system Addre"
+}

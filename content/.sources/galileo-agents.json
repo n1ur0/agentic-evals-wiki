@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/metrics/agentic/agentic-overview",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Agentic AI Agentic Metrics Understand and evaluate the performance of AI agents using Galileo's agentic metrics Agentic metrics help you measure how well your AI agents perform complex, multi-step tasks-especially when those agents need to use tools, make decisions, or interact with external systems. These metrics and helpful for those for anyone building advanced AI assistants, workflow automation, or any system where the AI acts on behalf of a user. Use agentic metrics when you want to: Track w"
+}

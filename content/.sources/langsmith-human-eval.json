@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/annotation-queues",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "bmit any rubric feedback you configure. For run items that LangSmith Engine proposed as offline examples, single-run queues also show assertions to review before you save them for offline evaluation. Pairwise annotation queues (PAQs) present two runs side-by-side so reviewers can quickly decide which output is better (or if they are equivalent) against the rubric items you define. For a demonstration of using annotation queues, watch the Getting started with annotation queues video guide. Single-run annotation queues Single-run queues present one item at a time and let reviewe"
+}

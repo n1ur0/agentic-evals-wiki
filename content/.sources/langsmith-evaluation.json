@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation concepts LLM outputs are non-deterministic, which makes response quality hard to assess. Evaluations (evals) are a way to breakdown what \"good\" looks like and measure it. LangSmith Evaluation provides a framework for measuring quality throughout the application lifecycle, from pre-deployment testing to production monitoring. What to evaluate Before building evaluations, identify what matters for your application. Break down your system into its critical components-LLM calls, retrieval steps, tool invocations, output form"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/heuristic_metrics",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ms to a JSON Schema, without an LLM call. JSDivergence Jensen-Shannon similarity between token distributions. JSDistance Raw Jensen-Shannon divergence between token distributions. JudgeHumanAgreement Compares a judge's labels with the agreement human raters reach among themselves. KLDivergence Kullback-Leibler divergence between token distributions. LanguageAdherenceMetric Checks whether text adheres to an expected language code. LevenshteinRatio Computes the normalised Levens"
+}

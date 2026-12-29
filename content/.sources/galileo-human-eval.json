@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/annotations/overview",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ct owners, or project editors. The minimum permissions for creating annotations are: organization users, and project annotators. Read-only or viewer roles cannot submit annotations. Annotation Queues Galileo's Annotation Queues enable teams to organize and scale human feedback by grouping project logs (sessions, traces, and spans) for structured review by subject matter experts. Was this page helpful? Suggest edits Raise issue"
+}

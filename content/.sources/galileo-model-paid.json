@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.galileo.ai/concepts/access-control",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "cess control (RBAC), Galileo supports fine-grained control over granting users different levels of access within the organization, as well as organizing users into groups for easily sharing projects. Some features are only available to customers on paid Galileo plans. Org-level Roles There are four roles that a user can be assigned: Admin - Full access to the organization, including viewing all projects. Manager (enterprise only) - Can add and remove users. User -"
+}
