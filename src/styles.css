@@ -271,6 +271,30 @@ details.context > summary {
   font-size: 1.25rem;
 }
 
+.search-form {
+  margin: 0.75rem 0;
+}
+
+.search-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.search-form input {
+  font: inherit;
+  width: min(100%, 28rem);
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--rule);
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.search-item[hidden],
+.search-group[hidden] {
+  display: none;
+}
+
 summary {
   cursor: pointer;
   padding: 0.15rem 0;

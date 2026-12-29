@@ -155,7 +155,7 @@ export function conflictEntries(fw) {
   return entries.filter((entry) => entry && typeof entry === 'object' && !CONFLICT_META_FIELDS.has(entry.field))
 }
 
-function shell({ title, fromFile, cssFile, current, crumbs, main, fetched, hasPerspectives = false }) {
+function shell({ title, fromFile, cssFile, current, crumbs, main, fetched, hasPerspectives = false, script = null }) {
   const home = relHref(fromFile, 'index.html')
   const sections = [
     ['frameworks', 'Frameworks', relHref(fromFile, 'frameworks/index.html')],
@@ -163,6 +163,7 @@ function shell({ title, fromFile, cssFile, current, crumbs, main, fetched, hasPe
     ['sources', 'Sources', relHref(fromFile, 'sources/index.html')],
   ]
   if (hasPerspectives) sections.push(['perspectives', 'Perspectives', relHref(fromFile, 'perspectives/index.html')])
+  sections.push(['search', 'Search', relHref(fromFile, 'search/index.html')])
   const nav = sections
     .map(([key, text, href]) => `<a href="${esc(href)}"${current === key ? ' aria-current="page"' : ''}>${text}</a>`)
     .join('')
@@ -175,7 +176,7 @@ function shell({ title, fromFile, cssFile, current, crumbs, main, fetched, hasPe
 <title>${esc(title)}</title>
 <link rel="icon" href="${ICON}">
 <link rel="stylesheet" href="${esc(relHref(fromFile, cssFile))}">
-</head>
+${script ? `<script src="${esc(relHref(fromFile, script))}" defer></script>\n` : ''}</head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
@@ -596,6 +597,40 @@ ${formula}
       fetched: maxFetched(sources.map((s) => s.id), excerpts),
       main: `<h1>Sources</h1>
 ${sources.length ? `<p class="lede">${groups.size} ${groups.size === 1 ? 'page' : 'pages'}, ${sources.length} quotes.</p>${pdfNote}${groupHtml}` : emptyBlock(relHref(srcFile, 'index.html'), 'Home')}`,
+    }),
+  )
+
+  const searchFile = 'search/index.html'
+  const searchLink = (href, name) => `<li class="search-item"><a href="${esc(href)}">${esc(name)}</a></li>`
+  const searchGroup = (group, heading, items) =>
+    `<section class="search-group" data-group="${esc(group)}"><h2>${esc(heading)} <span class="count">${items.length}</span></h2><ul class="search-list">${items.join('')}</ul></section>`
+  const fwSearch = frameworks.map((fw) => searchLink(relHref(searchFile, `frameworks/${fw.id}/index.html`), fw.name))
+  const metricSearch = metrics.map((m) => searchLink(relHref(searchFile, `metrics/${m.id}/index.html`), m.name))
+  const sourceSearch = sources.map((s) =>
+    searchLink(`${relHref(searchFile, 'sources/index.html')}#src-${s.id}`, s.title),
+  )
+  add(
+    searchFile,
+    shellFor({
+      title: 'Search | Agentic Evals Wiki',
+      fromFile: searchFile,
+      cssFile,
+      current: 'search',
+      script: opts.searchScript || 'assets/search.js',
+      crumbs: crumbNav(searchFile, [{ file: 'index.html', label: 'Home' }]),
+      fetched: maxFetched(sources.map((s) => s.id), excerpts),
+      main: `<h1>Search</h1>
+<p class="lede">Filter every framework, metric, and source by name. Every entry below is a link.</p>
+<form class="search-form" role="search" method="get" action="">
+<label for="search-q">Search by name</label>
+<input id="search-q" name="q" type="search" autocomplete="off" spellcheck="false">
+</form>
+<noscript><p class="muted">Scripting is off. Every entry is still listed below; use the Frameworks, Metrics, and Sources indexes, or your browser's find.</p></noscript>
+<p id="search-status" class="muted" aria-live="polite"></p>
+<p id="search-empty" class="empty" hidden>No entries match that name.</p>
+${searchGroup('frameworks', 'Frameworks', fwSearch)}
+${searchGroup('metrics', 'Metrics', metricSearch)}
+${searchGroup('sources', 'Sources', sourceSearch)}`,
     }),
   )
 

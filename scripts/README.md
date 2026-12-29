@@ -39,6 +39,19 @@ Not measured, on purpose:
 
 Rows are stored in `qa/f1/contrast.json` under names starting with `pseudo `.
 
+## Search page
+
+`search/index.html` carries the one budgeted script (`assets/search.js`); every
+other route carries none. The gate allows exactly one `script` request on the
+search page (resolved to `dist/assets/search.js`) and zero elsewhere, rejects
+any non-`file:` request, and still runs axe with focus blurred. Before the
+passes it types a framework name into `#search-q` and asserts every visible
+label is that exact name, non-matching entries are hidden, and clearing the
+field restores every entry; with `javaScriptEnabled: false` it asserts every
+framework, metric, and source is still a relative link. Results are written to
+`qa/f1/search.json`. `http-server` and `python -m http.server` must also serve
+`search/index.html` with 200 and ignore `?q=` (the full list still ships).
+
 ## Conflict pages
 
 The expected set is derived at gate time from `frameworks.json` in `WIKI_CONTENT_DIR` (default `content/`), the same directory the build reads. A framework is a conflict page when `conflictEntries` in `src/render.mjs` returns at least one entry: `conflicts` is a non-empty array, and entries whose `field` is `id`, `source_ids`, or `conflicts` are ignored and do not count. The gate expects `class="conflict"` on exactly `frameworks/<id>/index.html` for those ids, one `<aside>` per remaining entry, and no other page. An empty set (no framework carries a renderable entry) and a one-page set both pass. The line `conflict pages [...]` is printed before the axe run.

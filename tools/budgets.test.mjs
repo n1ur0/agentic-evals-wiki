@@ -1,5 +1,6 @@
 // Budget measurement tests: zlib.gzipSync default level, per class, over-budget
-// exits non-zero (JS > 0 B, fonts > 0 B, CSS gzip > 100 KB).  CSS includes
+// exits non-zero (one script over 8 KB gzip, a second script, fonts > 0 B,
+// CSS gzip > 100 KB).  CSS includes
 // inline <style>…</style> blocks from HTML files, each block gzipped on its
 // own; style="" attributes are not counted.
 import test from "node:test";
@@ -34,7 +35,7 @@ test("clean dist (html + small css) passes", () => {
     writeFileSync(join(dir, "assets", "site.css"), "body{margin:0;color:#111;background:#fff}");
     const r = run(dir);
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /budgets: OK — js 0 B \(0 files\), fonts 0 B \(0 files\)/);
+    assert.match(r.stdout, /budgets: OK — js 0 B gz \(0 files, 0 inline\), fonts 0 B \(0 files\)/);
     const totals = measureDir(dir);
     assert.equal(totals.html.files, 1);
     assert.equal(totals.css.files, 1);
@@ -44,17 +45,75 @@ test("clean dist (html + small css) passes", () => {
   }
 });
 
-test("any JS file exceeds the 0 B budget", () => {
+test("one small external script passes the one-script 8 KB budget", () => {
   const dir = tempDist();
   try {
-    writeFileSync(join(dir, "index.html"), "<html></html>");
+    writeFileSync(join(dir, "index.html"), '<html><body><p>hi</p><script src="assets/app.js" defer></script></body></html>');
     writeFileSync(join(dir, "assets", "app.js"), "console.log('x')");
     const totals = measureDir(dir);
     assert.equal(totals.js.files, 1);
+    assert.equal(totals.js.inlineBlocks, 1);
+    assert.equal(totals.js_inline_raw, 0);
+    assert.deepEqual(budgetViolations(totals), []);
+    const r = run(dir);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /budgets: OK — js \d+ B gz \(1 files, 1 inline\)/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a second JS file fails the one-script budget", () => {
+  const dir = tempDist();
+  try {
+    writeFileSync(join(dir, "index.html"), '<html><body><script src="assets/app.js"></script></body></html>');
+    writeFileSync(join(dir, "assets", "app.js"), "console.log('x')");
+    writeFileSync(join(dir, "assets", "extra.js"), "console.log('y')");
+    const totals = measureDir(dir);
+    assert.equal(totals.js.files, 2);
     assert.equal(budgetViolations(totals).length, 1);
     const r = run(dir);
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /budgets: FAIL: js:/);
+    assert.match(r.stderr, /budgets: FAIL: js: 2 script\(s\)/);
+    assert.match(r.stderr, /budget is 1 script, 8192 B gzipped/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a second <script> tag fails the one-script budget", () => {
+  const dir = tempDist();
+  try {
+    writeFileSync(
+      join(dir, "index.html"),
+      '<html><body><script src="assets/app.js"></script><script src="assets/app.js"></script></body></html>',
+    );
+    writeFileSync(join(dir, "assets", "app.js"), "console.log('x')");
+    const totals = measureDir(dir);
+    assert.equal(totals.js.files, 1);
+    assert.equal(totals.js.inlineBlocks, 2);
+    assert.equal(budgetViolations(totals).length, 1);
+    const r = run(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /budgets: FAIL: js: 2 script\(s\)/);
+    assert.match(r.stderr, /2 inline <script> block\(s\)/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a script over 8 KB gzip fails the JS budget", () => {
+  const dir = tempDist();
+  try {
+    writeFileSync(join(dir, "index.html"), '<html><body><script src="assets/app.js"></script></body></html>');
+    writeFileSync(join(dir, "assets", "app.js"), `var big = "${randomBytes(24 * 1024).toString("base64")}";`);
+    const totals = measureDir(dir);
+    assert.ok(totals.js_total_gz > 8192, `expected js_total_gz > 8192, got ${totals.js_total_gz}`);
+    assert.equal(budgetViolations(totals).length, 1);
+    const r = run(dir);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /budgets: FAIL: js: \d+ B gzipped/);
+    assert.match(r.stderr, /budget is 8192 B gzipped/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -151,7 +210,7 @@ test("style=\"\" attributes are not counted as CSS", () => {
   }
 });
 
-test("an inline <script> block fails the JS 0 B budget and names the file", () => {
+test("one inline <script> block passes as the one script and is measured", () => {
   const dir = tempDist();
   try {
     const js = "console.log('inline script');";
@@ -165,11 +224,9 @@ test("an inline <script> block fails the JS 0 B budget and names the file", () =
     assert.equal(totals.js_total_raw, Buffer.byteLength(js));
     assert.equal(totals.js_total_gz, totals.js_inline_gz);
     assert.deepEqual(totals.js.inlineFiles.map((f) => f.file), ["index.html"]);
-    assert.equal(budgetViolations(totals).length, 1);
+    assert.deepEqual(budgetViolations(totals), []);
     const r = run(dir);
-    assert.equal(r.status, 1);
-    assert.match(r.stderr, /budgets: FAIL: js:/);
-    assert.match(r.stderr, /1 inline <script> block\(s\), \d+ B raw in: index\.html/);
+    assert.equal(r.status, 0, r.stderr);
     assert.match(r.stdout, new RegExp(`js_inline_raw ${Buffer.byteLength(js)} B  js_inline_gz ${totals.js_inline_gz} B`));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -194,7 +251,7 @@ test("inline <script> blocks are gzipped separately, summed, and added to .js fi
     assert.equal(totals.js_total_gz, totals.js_files_gz + totals.js_inline_gz);
     const r = run(dir);
     assert.equal(r.status, 1);
-    assert.match(r.stderr, /budgets: FAIL: js:/);
+    assert.match(r.stderr, /budgets: FAIL: js: 3 script\(s\)/);
     assert.match(r.stderr, /1 file\(s\), \d+ B raw \(files: assets\/app\.js\)/);
     assert.match(r.stderr, /2 inline <script> block\(s\)/);
     assert.match(r.stderr, /in: index\.html/);

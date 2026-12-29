@@ -43,11 +43,28 @@ function hasFilename(urlPath) {
 
 function inspect(html, fromFile, distDir) {
   const issues = []
-  if (/<script\b/i.test(html)) issues.push({ kind: 'script', value: '<script' })
+  const tags = parseTags(html)
+  const scriptTags = tags.filter((t) => t.tag === 'script')
+  // The search page carries exactly one same-origin external script. Every
+  // other page carries none. An inline body on any page is rejected.
+  if (fromFile === 'search/index.html') {
+    if (scriptTags.length !== 1) issues.push({ kind: 'script', value: `${scriptTags.length} <script> tags, expected 1` })
+    for (const tag of scriptTags) {
+      if (!tag.attrs.src) issues.push({ kind: 'script', value: '<script> without src' })
+    }
+  } else if (scriptTags.length) {
+    issues.push({ kind: 'script', value: '<script' })
+  }
+  if (scriptTags.length) {
+    const bodies = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
+      .map((m) => m[1])
+      .filter((body) => body.trim())
+    if (bodies.length) issues.push({ kind: 'inline-script', value: '<script> body' })
+  }
   if (/\son[a-z]+\s*=/i.test(html)) issues.push({ kind: 'inline-handler', value: 'on*' })
   if (fromFile !== '404.html' && /<style[\s>]/i.test(html)) issues.push({ kind: 'inline-style', value: '<style' })
 
-  for (const { tag, attrs } of parseTags(html)) {
+  for (const { tag, attrs } of tags) {
     const rel = (attrs.rel || '').toLowerCase()
     if (rel.split(/\s+/).some((part) => HINTS.has(part))) {
       issues.push({ kind: 'prefetch-hint', value: rel })

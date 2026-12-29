@@ -39,6 +39,7 @@ function routeType(rel) {
   if (rel === 'metrics/pass-at-k/index.html') return 'metric-formula'
   if (rel === 'metrics/task-success/index.html' || rel === 'metrics/task-completion/index.html') return 'metric-plain'
   if (rel === 'sources/index.html') return 'sources'
+  if (rel === 'search/index.html') return 'search'
   if (rel === '404.html') return 'not-found'
   return null
 }
@@ -362,6 +363,70 @@ async function focusSkipRegression(context) {
   }
 }
 
+// Search page acceptance: with scripting on, typing an exact entry name shows
+// that name and no others; with scripting off, every framework, metric, and
+// source stays a real link (no hidden attribute, relative href).
+async function searchChecks(context, browser) {
+  const rel = 'search/index.html'
+  const url = pathToFileURL(path.join(dist, ...rel.split('/'))).href
+  const expected = catalogueFrameworks.length + catalogueMetrics.length + catalogueSources.length
+  const names = catalogueFrameworks.map((fw) => fw.name)
+  const query =
+    names.find((name) => !catalogueSources.some((s) => s.title.toLowerCase() === name.toLowerCase())) || names[0]
+
+  const page = await context.newPage()
+  const errors = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+  page.on('pageerror', (err) => errors.push(String(err)))
+  await page.goto(url, { waitUntil: 'load' })
+  const total = await page.evaluate(() => document.querySelectorAll('.search-item a').length)
+  const statusBefore = await page.textContent('#search-status')
+  await page.fill('#search-q', query)
+  const visible = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('.search-item'))
+      .filter((el) => !el.hidden)
+      .map((el) => el.textContent.trim()),
+  )
+  const hiddenCount = await page.evaluate(
+    () => Array.from(document.querySelectorAll('.search-item')).filter((el) => el.hidden).length,
+  )
+  const statusAfter = await page.textContent('#search-status')
+  await page.fill('#search-q', '')
+  const restored = await page.evaluate(
+    () => Array.from(document.querySelectorAll('.search-item')).filter((el) => !el.hidden).length,
+  )
+  await page.close()
+
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } })
+  const noJsPage = await noJsContext.newPage()
+  await noJsPage.goto(url, { waitUntil: 'load' })
+  const noJsHrefs = await noJsPage.evaluate(() =>
+    Array.from(document.querySelectorAll('.search-item a')).map((a) => a.getAttribute('href')),
+  )
+  const noJsVisible = await noJsPage.evaluate(
+    () => Array.from(document.querySelectorAll('.search-item')).filter((el) => !el.hidden && el.offsetParent !== null).length,
+  )
+  await noJsContext.close()
+
+  return {
+    rel,
+    expected,
+    total,
+    query,
+    visible,
+    hiddenCount,
+    statusBefore,
+    statusAfter,
+    restored,
+    errors,
+    noJsLinks: noJsHrefs.length,
+    noJsVisible,
+    noJsHrefs,
+  }
+}
+
 let regression = null
 const browser = await chromium.launch({ headless: true, args: ['--hide-scrollbars'] })
 const browserVersion = browser.version()
@@ -378,6 +443,25 @@ try {
   }
   if (regression.focused !== regression.unfocused + 1) {
     fail(`focus regression focused ${regression.focused} !== unfocused baseline + 1 (${regression.unfocused + 1})`)
+  }
+  const search = await searchChecks(context, browser)
+  writeFileSync(path.join(qa, 'search.json'), `${JSON.stringify(search, null, 2)}\n`)
+  if (search.total !== search.expected) fail(`search page lists ${search.total} entries, expected ${search.expected}`)
+  if (!search.visible.length) fail(`search exact name ${JSON.stringify(search.query)} showed nothing`)
+  const wantName = search.query.trim().toLowerCase().replace(/\s+/g, ' ')
+  for (const label of search.visible) {
+    const gotName = label.trim().toLowerCase().replace(/\s+/g, ' ')
+    if (gotName !== wantName) fail(`search exact name ${JSON.stringify(search.query)} also showed ${JSON.stringify(label)}`)
+  }
+  if (search.hiddenCount === 0) fail('search did not hide non-matching entries')
+  if (search.restored !== search.expected) fail(`search clear restored ${search.restored}, expected ${search.expected}`)
+  if (!/^\d+ of \d+ entries$/.test(search.statusAfter.trim())) fail(`search status ${JSON.stringify(search.statusAfter)}`)
+  if (search.errors.length) fail(`search console ${search.errors.join(' | ')}`)
+  if (search.noJsLinks !== search.expected || search.noJsVisible !== search.expected) {
+    fail(`search no-js links ${search.noJsLinks}/${search.noJsVisible}, expected ${search.expected}`)
+  }
+  for (const href of search.noJsHrefs) {
+    if (!href || /^(?:https?:|\/\/|\/)/i.test(href)) fail(`search no-js href ${JSON.stringify(href)}`)
   }
   for (const pass of passes) {
     for (const rel of htmlFiles) {
@@ -406,10 +490,20 @@ try {
       if (box.scrollWidth > box.innerWidth) fail(`${rel} @${pass.width}: scrollWidth ${box.scrollWidth} > ${box.innerWidth}`)
       reflow[`${rel}@${pass.width}`] = box
       if (errors.length) fail(`${rel} @${pass.width}: console ${errors.join(' | ')}`)
+      // Contract: exactly one script request on search/index.html, none elsewhere,
+      // and that request is the same-origin assets/search.js.
+      const scripts = reqs.filter((req) => req.type === 'script')
+      const scriptBudget = rel === 'search/index.html' ? 1 : 0
+      if (scripts.length !== scriptBudget) fail(`${rel} @${pass.width}: script requests ${scripts.length}, expected ${scriptBudget}`)
+      if (rel === 'search/index.html' && scripts.length === 1) {
+        const want = pathToFileURL(path.join(dist, 'assets', 'search.js')).href
+        if (scripts[0].url !== want) fail(`${rel} @${pass.width}: script ${scripts[0].url}, expected ${want}`)
+      }
       const bad = reqs.filter((req) => {
         if (req.url.startsWith('data:')) return false
         if (rel === '404.html') return !req.url.startsWith('file:')
-        return req.type === 'script' || req.type === 'font' || req.type === 'image' || !req.url.startsWith('file:')
+        if (req.type === 'script') return !req.url.startsWith('file:')
+        return req.type === 'font' || req.type === 'image' || !req.url.startsWith('file:')
       })
       const sheets = reqs.filter((req) => req.type === 'stylesheet')
       if (bad.length) fail(`${rel} @${pass.width}: requests ${bad.map((req) => req.url).join(' ')}`)
@@ -592,6 +686,8 @@ try {
   const deep = await fetch(`http://127.0.0.1:${httpPort}/frameworks/arize-phoenix/index.html`)
   const deepBody = await deep.text()
   if (deep.status !== 200 || !deepBody.includes('Phoenix</h1>')) fail(`http deep ${deep.status} ${deepBody.includes('Phoenix')}`)
+  const searchHttp = await fetch(`http://127.0.0.1:${httpPort}/search/index.html`)
+  if (searchHttp.status !== 200) fail(`http search ${searchHttp.status}`)
   const metric = await fetch(`http://127.0.0.1:${httpPort}/metrics/pass-at-k/index.html`)
   if (metric.status !== 200) fail(`http metric ${metric.status}`)
   const missing = await fetch(`http://127.0.0.1:${httpPort}/not-a-page`)
@@ -620,8 +716,14 @@ for (const bin of pythons) {
       const missing = await fetch('http://127.0.0.1:8877/not-a-page')
       const body = await missing.text()
       writeFileSync(path.join(qa, 'python-404-body.html'), body)
-      pyNote = `${bin} deep ${deep.status}; unknown ${missing.status}; own body (not 404.html): ${!body.includes('That path is not in this wiki.')}`
+      const searchDeep = await fetch('http://127.0.0.1:8877/search/index.html')
+      const searchQuery = await fetch('http://127.0.0.1:8877/search/index.html?q=DeepEval')
+      const searchQueryBody = await searchQuery.text()
+      pyNote = `${bin} deep ${deep.status}; search ${searchDeep.status}; unknown ${missing.status}; own body (not 404.html): ${!body.includes('That path is not in this wiki.')}`
       if (deep.status !== 200) fail(`python deep ${deep.status}`)
+      if (searchDeep.status !== 200) fail(`python search ${searchDeep.status}`)
+      // Static host: ?q= is ignored and the full list still ships (no query endpoint).
+      if (searchQuery.status !== 200 || !searchQueryBody.includes('Pydantic Evals')) fail(`python search query ${searchQuery.status}`)
     } finally {
       child.kill()
     }

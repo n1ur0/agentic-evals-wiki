@@ -6,7 +6,8 @@
 // Per class (css / js / fonts / html) it prints uncompressed bytes and gzipped
 // bytes measured with Node's zlib.gzipSync at its default level (gzip -9
 // numbers are NOT evidence).  Exits 1 when over budget:
-//   JS > 0 B (files OR inline <script>) · fonts > 0 B · CSS gzip > 100 KB (102400 B)
+//   JS: more than ONE script, or js_total_gz > 8 KB (8192 B) · fonts > 0 B ·
+//   CSS gzip > 100 KB (102400 B)
 //
 // CSS is the whole style payload, not only .css files:
 //   css_files_gz  = .css files under the dist dir
@@ -22,10 +23,11 @@
 //   js_inline_raw / js_inline_gz = every <script>…</script> block inside every
 //                                  .html/.htm file, each block gzipped on its
 //                                  own and summed (same rule as inline <style>)
-//   js_total_raw / js_total_gz   = files + inline  ← budget is 0 B for both
-//   Any <script> block — even an empty one — fails the 0 B budget and names
-//   the file.  <script src="…"> counts as a block (empty) and the external
-//   file also fails as a .js file.
+//   js_total_raw / js_total_gz   = files + inline  ← js_total_gz budget is 8 KB
+//   One script is allowed (search page: one .js file + its <script src> tag,
+//   or one inline block).  A second script — a second .js file, a second
+//   <script> element, or a .js file plus an inline block — fails and names
+//   the files.  <script src="…"> counts as a block with empty body.
 //
 // The same inline bytes still count in the html class as part of the document;
 // the css / js classes are where their size is budgeted.  style="" attributes
@@ -39,7 +41,8 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 export const CSS_GZIP_BUDGET = 100 * 1024;
-export const JS_BUDGET = 0;
+export const JS_GZIP_BUDGET = 8 * 1024;
+export const JS_SCRIPT_BUDGET = 1;
 export const FONTS_BUDGET = 0;
 
 const CLASS_BY_EXT = {
@@ -144,14 +147,21 @@ export function budgetViolations(totals) {
   const v = [];
   const jsInlineRaw = totals.js.inlineRaw ?? 0;
   const jsInlineBlocks = totals.js.inlineBlocks ?? 0;
-  if (totals.js.raw > JS_BUDGET || totals.js.files > 0 || jsInlineRaw > JS_BUDGET || jsInlineBlocks > 0) {
+  // An empty inline block is a <script src> tag; a non-empty one is an inline
+  // script.  Files + non-empty inline blocks = the actual script count.
+  const jsInlineNonEmpty = (totals.js.inlineFiles ?? []).reduce((n, f) => n + (f.raw > 0 ? f.blocks : 0), 0);
+  const jsScripts = Math.max(totals.js.files + jsInlineNonEmpty, jsInlineBlocks, totals.js.files);
+  if (jsScripts > JS_SCRIPT_BUDGET || totals.js.files > JS_SCRIPT_BUDGET || jsInlineBlocks > JS_SCRIPT_BUDGET) {
     const parts = [];
     if (totals.js.files > 0 || totals.js.raw > 0) parts.push(`${totals.js.files} file(s), ${totals.js.raw} B raw (files: ${totals.js.names.join(", ")})`);
     if (jsInlineBlocks > 0 || jsInlineRaw > 0) {
       const inlineNames = (totals.js.inlineFiles ?? []).filter((f) => f.raw > 0 || f.blocks > 0).map((f) => f.file);
       parts.push(`${jsInlineBlocks} inline <script> block(s), ${jsInlineRaw} B raw in: ${inlineNames.join(", ")}`);
     }
-    v.push(`js: ${parts.join(" + ")} — budget is ${JS_BUDGET} B`);
+    v.push(`js: ${jsScripts} script(s) — ${parts.join(" + ")} — budget is ${JS_SCRIPT_BUDGET} script, ${JS_GZIP_BUDGET} B gzipped`);
+  }
+  if (totals.js_total_gz > JS_GZIP_BUDGET) {
+    v.push(`js: ${totals.js_total_gz} B gzipped (files ${totals.js_files_gz} B + inline ${totals.js_inline_gz} B) — budget is ${JS_GZIP_BUDGET} B gzipped`);
   }
   if (totals.fonts.raw > FONTS_BUDGET || totals.fonts.files > 0) v.push(`fonts: ${totals.fonts.files} file(s), ${totals.fonts.raw} B raw — budget is 0 B (files: ${totals.fonts.names.join(", ")})`);
   if (totals.css_total_gz > CSS_GZIP_BUDGET) {
@@ -190,6 +200,6 @@ if (isMain()) {
     for (const v of violations) console.error(`budgets: FAIL: ${v}`);
     process.exit(1);
   }
-  console.log(`budgets: OK — js 0 B (0 files), fonts 0 B (0 files), css total gz ${totals.css_total_gz} B <= ${CSS_GZIP_BUDGET} B (files ${totals.css_files_gz} B + inline ${totals.css_inline_gz} B)`);
+  console.log(`budgets: OK — js ${totals.js_total_gz} B gz (${totals.js.files} files, ${totals.js.inlineBlocks} inline), fonts 0 B (0 files), css total gz ${totals.css_total_gz} B <= ${CSS_GZIP_BUDGET} B (files ${totals.css_files_gz} B + inline ${totals.css_inline_gz} B)`);
   process.exit(0);
 }
