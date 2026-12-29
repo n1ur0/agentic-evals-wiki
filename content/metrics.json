@@ -100,6 +100,8 @@
         "agentdojo",
         "inspect-ai",
         "lighteval",
+        "osworld",
+        "swe-bench",
         "tau-bench",
         "terminal-bench"
       ],
@@ -107,6 +109,10 @@
         "agentdojo-arxiv-html-benign-utility",
         "inspect-scorer-reference-accuracy",
         "lighteval-metric-list-accuracy",
+        "osworld-agents",
+        "osworld-reward",
+        "swe-bench-agents",
+        "swe-bench-resolved-metric",
         "taubench-paper-pass1",
         "terminal-bench-trajectory"
       ],
@@ -572,6 +578,7 @@
         "langfuse",
         "mlflow",
         "promptfoo",
+        "swe-bench",
         "terminal-bench",
         "weave"
       ],
@@ -580,6 +587,7 @@
         "langfuse-cost-tracking",
         "mlflow-token-cost",
         "promptfoo-expected-cost",
+        "swe-bench-leaderboard-cost",
         "terminal-bench-leaderboard-setup-cost",
         "weave-what-is-weave-cost"
       ],
@@ -688,6 +696,37 @@
         "definition": "agentharm-arxiv-abstract-refusal"
       },
       "last_verified": "2026-12-28"
+    },
+    {
+      "id": "partial-credit-score",
+      "name": "Partial-credit score (execution reward)",
+      "aliases": [
+        "partial success",
+        "graded task score",
+        "execution reward"
+      ],
+      "category": "outcome",
+      "definition": "Execution-based task score that awards 1 when the task objective is fully achieved and a positive decimal under 1 for partial achievement, returning 0 otherwise.",
+      "formula": null,
+      "measures": "How much of a task objective an agent achieved, credited by the task's own evaluation function rather than a binary pass/fail.",
+      "when_to_use": [
+        "Benchmarks whose evaluation scripts grade partially completed tasks (e.g. OSWorld's per-task reward functions)",
+        "Diagnosing progress on long-horizon tasks where binary success stays near zero"
+      ],
+      "pitfalls": [
+        "Partial credit is task-specific: percentages are not comparable across benchmarks with different rubrics",
+        "A positive decimal can hide an incomplete outcome unless the full-credit condition is inspected"
+      ],
+      "framework_ids": [
+        "osworld"
+      ],
+      "source_ids": [
+        "osworld-reward"
+      ],
+      "evidence": {
+        "definition": "osworld-reward"
+      },
+      "last_verified": "2026-12-29"
     }
   ]
 }

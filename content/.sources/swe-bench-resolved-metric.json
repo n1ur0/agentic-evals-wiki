@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2310.06770v3",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "e the unit and system tests associated with the task instance. If the patch applies successfully and all of these tests pass we consider the proposed solution to have successfully resolved the issue. The metric for our benchmark is the percentage of task instances that are resolved. Additional technical details in Appendix A.4. 2.3 Features of SWE-bench Traditional benchmarks in NLP typically involve only short input and output sequences and consider somewhat \"contrived\" problem"
+}

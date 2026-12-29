@@ -1066,6 +1066,117 @@
       },
       "evidence_note": "license=null and model=commercial cite the official AgentCore pricing page: consumption-based pricing and no open-source licence published for the hosted evaluators. human_eval=false is indirect: built-in evaluators use predefined evaluator models and prompt templates, with no human scoring mode documented.",
       "last_verified": "2026-12-28"
+    },
+    {
+      "id": "swe-bench",
+      "name": "SWE-bench",
+      "org": "SWE-bench team (Princeton NLP)",
+      "kind": "benchmark-harness",
+      "website": "https://www.swebench.com/",
+      "repo": "https://github.com/SWE-bench/SWE-bench",
+      "license": "MIT",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Benchmark and evaluation harness built from real GitHub issues across 12 Python repositories: a system submits a patch, the harness applies it and runs the repository's tests to decide whether the issue is resolved.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success-rate",
+        "token-cost"
+      ],
+      "metric_evidence": {
+        "task-success-rate": "swe-bench-resolved-metric",
+        "token-cost": "swe-bench-leaderboard-cost"
+      },
+      "strengths": [
+        "2,294 task instances from 12 popular Python repositories, each with a Docker environment and Fail-to-Pass tests",
+        "Execution-based grading: a submitted patch is applied and the repository's own tests decide whether the issue is resolved",
+        "MIT-licensed harness with a CLI and variants: Verified (500 instances), Lite (300), Multilingual and Multimodal"
+      ],
+      "limitations": [
+        "One metric per instance: the percentage of task instances that are resolved; no trajectory score, judge or annotation step is documented",
+        "The original benchmark covers Python repositories only; each task is a GitHub issue paired with its merged pull request",
+        "The leaderboard compares submissions on resolved rate and cost (Resolved vs average cost); cost figures are self-submitted",
+        "The `python -m swebench.harness.run_evaluation` form is legacy; the v5 CLI builds images from a separate task repository"
+      ],
+      "source_ids": [
+        "swe-bench-agents",
+        "swe-bench-leaderboard-cost",
+        "swe-bench-license",
+        "swe-bench-model",
+        "swe-bench-resolved-metric"
+      ],
+      "evidence": {
+        "license": "swe-bench-license",
+        "model": "swe-bench-model",
+        "capabilities.agents": "swe-bench-agents",
+        "capabilities.trajectory": "swe-bench-resolved-metric",
+        "capabilities.llm_judge": "swe-bench-resolved-metric",
+        "capabilities.human_eval": "swe-bench-resolved-metric"
+      },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: the paper says the metric is the percentage of task instances that are resolved, decided by applying the patch and running the repository's tests; the harness reports resolved per instance. GitHub code search in SWE-bench/SWE-bench: 'trajectory' hits only docs/reference/cli.md and swebench/cli/submit.py, 'judge' returns no hits, 'human' only CHANGELOG, lockfile fixtures and inference/test files. No judge, trajectory score or annotation step.",
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "osworld",
+      "name": "OSWorld",
+      "org": "XLANG Lab (HKU)",
+      "kind": "benchmark-harness",
+      "website": "https://os-world.github.io/",
+      "repo": "https://github.com/xlang-ai/OSWorld",
+      "license": "Apache-2.0",
+      "model": "open-source",
+      "languages": [
+        "Python"
+      ],
+      "summary": "Benchmark and executable environment of real computer tasks across Ubuntu, Windows and macOS; agents drive the machine with screenshots, mouse and keyboard, and every task ships its own execution-based evaluation script.",
+      "capabilities": {
+        "agents": "native",
+        "trajectory": false,
+        "llm_judge": false,
+        "human_eval": false
+      },
+      "metric_ids": [
+        "task-success-rate",
+        "partial-credit-score"
+      ],
+      "metric_evidence": {
+        "task-success-rate": "osworld-reward",
+        "partial-credit-score": "osworld-reward"
+      },
+      "strengths": [
+        "369 real computer tasks (361 without the 8 Google Drive tasks) covered by 134 execution-based evaluation functions",
+        "Agents control real VMs with free-form mouse and keyboard actions; initial states are configured per task",
+        "Task-specific evaluation scripts inspect the final environment state instead of one shared text metric"
+      ],
+      "limitations": [
+        "Each evaluation script is example-specific and hand-built (9 student authors, over 3 months, roughly 1,800 man-hours)",
+        "8 Google Drive tasks may fail to initialise; the docs allow excluding them for a 361-task evaluation",
+        "Grading is execution-based per task: no LLM judge, trajectory score or annotation workflow is documented",
+        "The project has moved on: OSWorld-Verified (2025-07-28) and OSWorld 2.0 (2026-06-26) are the maintained versions"
+      ],
+      "source_ids": [
+        "osworld-agents",
+        "osworld-license",
+        "osworld-model",
+        "osworld-reward"
+      ],
+      "evidence": {
+        "license": "osworld-license",
+        "model": "osworld-model",
+        "capabilities.agents": "osworld-agents",
+        "capabilities.trajectory": "osworld-reward",
+        "capabilities.llm_judge": "osworld-reward",
+        "capabilities.human_eval": "osworld-reward"
+      },
+      "evidence_note": "trajectory=false, llm_judge=false and human_eval=false are indirect: each task's evaluation script checks the final state and the reward is 1 or a positive decimal under 1; no judge model, trajectory score or annotation step is documented. GitHub code search in xlang-ai/OSWorld: 'judge' hits only evaluator utilities and agent prompts (e.g. mm_agents), 'human' only controllers and task text, not an annotation workflow; the human performance study is a baseline, not an evaluation mode.",
+      "last_verified": "2026-12-29"
     }
   ]
 }
