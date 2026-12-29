@@ -160,14 +160,20 @@
         "groundedness",
         "judge-human-agreement",
         "tool-call-accuracy",
-        "tool-call-f1"
+        "tool-call-f1",
+        "context-precision",
+        "context-recall",
+        "answer-relevancy"
       ],
       "metric_evidence": {
         "tool-call-accuracy": "ragas-agents-tool-call-accuracy",
         "tool-call-f1": "ragas-agents-tool-call-f1",
         "agent-goal-accuracy": "ragas-agents-goal-accuracy",
         "judge-human-agreement": "ragas-align-llm-judge",
-        "groundedness": "ragas-faithfulness"
+        "groundedness": "ragas-faithfulness",
+        "context-precision": "ragas-context-precision",
+        "context-recall": "ragas-context-recall",
+        "answer-relevancy": "ragas-answer-relevancy-def"
       },
       "strengths": [
         "RAG metrics such as context precision, context recall, faithfulness and response relevancy",
@@ -187,6 +193,9 @@
         "ragas-agents-tool-call-f1",
         "ragas-align-annotated-dataset",
         "ragas-align-llm-judge",
+        "ragas-answer-relevancy-def",
+        "ragas-context-precision",
+        "ragas-context-recall",
         "ragas-faithfulness",
         "ragas-license",
         "ragas-llm-judge",
@@ -232,7 +241,11 @@
         "plan-adherence",
         "step-efficiency",
         "task-completion",
-        "tool-call-accuracy"
+        "tool-call-accuracy",
+        "context-precision",
+        "context-recall",
+        "answer-relevancy",
+        "toxicity"
       ],
       "metric_evidence": {
         "task-completion": "deepeval-task-completion-intro",
@@ -242,7 +255,11 @@
         "plan-adherence": "deepeval-plan-adherence-intro",
         "g-eval": "deepeval-geval-page",
         "attack-success-rate": "deepeval-redteam-metrics",
-        "groundedness": "deepeval-faithfulness"
+        "groundedness": "deepeval-faithfulness",
+        "context-precision": "deepeval-contextual-precision",
+        "context-recall": "deepeval-contextual-recall",
+        "answer-relevancy": "deepeval-answer-relevancy",
+        "toxicity": "deepeval-toxicity"
       },
       "strengths": [
         "50+ ready-to-use metrics including G-Eval and RAG metrics",
@@ -256,7 +273,10 @@
       ],
       "source_ids": [
         "deepeval-agents",
+        "deepeval-answer-relevancy",
         "deepeval-argument-correctness-intro",
+        "deepeval-contextual-precision",
+        "deepeval-contextual-recall",
         "deepeval-faithfulness",
         "deepeval-geval-page",
         "deepeval-human-eval",
@@ -267,6 +287,8 @@
         "deepeval-step-efficiency-intro",
         "deepeval-task-completion-intro",
         "deepeval-tool-correctness-intro",
+        "deepeval-toxicity",
+        "deepeval-toxicity-def",
         "deepeval-trajectory"
       ],
       "evidence": {
@@ -372,7 +394,8 @@
         "latency",
         "task-completion",
         "token-cost",
-        "tool-call-accuracy"
+        "tool-call-accuracy",
+        "toxicity"
       ],
       "metric_evidence": {
         "latency": "arize-phoenix-first-traces-latency",
@@ -380,7 +403,8 @@
         "tool-call-accuracy": "arize-phoenix-prebuilt-tool",
         "task-completion": "arize-phoenix-prebuilt-task-completion",
         "groundedness": "arize-phoenix-faithfulness",
-        "exact-match": "arize-phoenix-exact-match"
+        "exact-match": "arize-phoenix-exact-match",
+        "toxicity": "arize-phoenix-toxicity"
       },
       "strengths": [
         "OpenInference/OpenTelemetry-based tracing of agent runs, with sessions, cost tracking, and a metrics dashboard",
@@ -406,6 +430,7 @@
         "arize-phoenix-open-source-claim",
         "arize-phoenix-prebuilt-task-completion",
         "arize-phoenix-prebuilt-tool",
+        "arize-phoenix-toxicity",
         "arize-phoenix-trajectory"
       ],
       "evidence": {
@@ -636,13 +661,15 @@
         "exact-match",
         "pass-at-k",
         "rubric-llm-judge",
-        "task-success-rate"
+        "task-success-rate",
+        "f1-score"
       ],
       "metric_evidence": {
         "pass-at-k": "lighteval-package-reference-passatk",
         "task-success-rate": "lighteval-metric-list-accuracy",
         "rubric-llm-judge": "lighteval-metric-list-llm-judge",
-        "exact-match": "lighteval-exact-match"
+        "exact-match": "lighteval-exact-match",
+        "f1-score": "lighteval-f1"
       },
       "strengths": [
         "Evaluates models across many backends (transformers, vLLM, SGLang, litellm, inference endpoints)",
@@ -658,6 +685,7 @@
       "source_ids": [
         "lighteval-agents",
         "lighteval-exact-match",
+        "lighteval-f1",
         "lighteval-license",
         "lighteval-metric-list-accuracy",
         "lighteval-metric-list-llm-judge",

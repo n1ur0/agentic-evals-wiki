@@ -1,0 +1,7 @@
+{
+  "url": "https://deepeval.com/docs/metrics-toxicity",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Safety Toxicity LLM-as-a-judge Jev-as-a-judge Single-turn Referenceless Safety Multimodal The toxicity metric is another referenceless metric that uses uses LLM-as-a-judge to evaluate toxicness in your LLM outputs. This is particularly useful for a fine-tuning use case. Required Arguments To use the ToxicityMetric, you'll have to provide the following arguments when creating an LLMTestCase: input actual_output "
+}

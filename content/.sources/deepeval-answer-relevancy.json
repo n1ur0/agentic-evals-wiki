@@ -1,0 +1,7 @@
+{
+  "url": "https://deepeval.com/docs/metrics-answer-relevancy",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "RAG Answer Relevancy LLM-as-a-judge Jev-as-a-judge Single-turn Referenceless RAG Multimodal The answer relevancy metric uses LLM-as-a-judge to measure the quality of your RAG pipeline's generator by evaluating how relevant the actual_output of your LLM application is compared to the provided input. deepeval's answer relevancy metric is a self-explaining LLM-Eval, meaning it outputs a reason f"
+}

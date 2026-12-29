@@ -1,0 +1,7 @@
+{
+  "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Response Relevancy Answer Relevancy The Answer Relevancy metric measures how relevant a response is to the user input. It ranges from 0 to 1, with higher scores indicating better alignment with the user input. An answer is considered relevant if it directly and appropriately addresses the original question. This metric focuses on how well the answer matches the intent of the question, without evaluating fa"
+}

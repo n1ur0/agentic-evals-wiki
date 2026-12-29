@@ -1,0 +1,7 @@
+{
+  "url": "https://deepeval.com/docs/metrics-contextual-precision",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "vant ones ranked ahead. The same chunks in a different order score differently, which is why this metric targets your re-ranker. My retrieved chunks are all relevant but precision is still low - why? It asks whether relevant chunks are ranked above irrelevant ones, not just present. Relevant nodes buried beneath noise in the retrieval_context drop the score even when everything was retrieved - implicating your re-ranker or top-K ordering. Should I use Contextual Precision or Con"
+}

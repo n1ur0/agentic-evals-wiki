@@ -2187,6 +2187,114 @@
       "tier": "official-docs",
       "quote": "Luna-2 is the latest generation of our Luna small language models (SLMs), purpose built for scaling AI evaluations.",
       "accessed": "2026-12-29"
+    },
+    {
+      "id": "ragas-context-precision",
+      "publisher": "Ragas docs",
+      "title": "Context Precision",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+      "tier": "official-docs",
+      "quote": "Context Precision is a metric that evaluates the retriever's ability to rank relevant chunks higher than irrelevant ones for a given query in the retrieved context.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-contextual-precision",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Contextual Precision",
+      "url": "https://deepeval.com/docs/metrics-contextual-precision",
+      "tier": "official-docs",
+      "quote": "The contextual precision metric uses LLM-as-a-judge to measure your RAG pipeline's retriever",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-contextual-precision-faq",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Contextual Precision — FAQ",
+      "url": "https://deepeval.com/docs/metrics-contextual-precision",
+      "tier": "official-docs",
+      "quote": "It asks whether relevant chunks are ranked above irrelevant ones, not just present.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "ragas-context-recall",
+      "publisher": "Ragas docs",
+      "title": "Context Recall",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/",
+      "tier": "official-docs",
+      "quote": "Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-contextual-recall",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Contextual Recall",
+      "url": "https://deepeval.com/docs/metrics-contextual-recall",
+      "tier": "official-docs",
+      "quote": "The contextual recall metric uses LLM-as-a-judge to measure the quality of your RAG pipeline's retriever",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "ragas-answer-relevancy",
+      "publisher": "Ragas docs",
+      "title": "Response Relevancy — Answer Relevancy",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+      "tier": "official-docs",
+      "quote": "It ranges from 0 to 1, with higher scores indicating better alignment with the user input.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "ragas-answer-relevancy-def",
+      "publisher": "Ragas docs",
+      "title": "Response Relevancy — Answer Relevancy",
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/",
+      "tier": "official-docs",
+      "quote": "measures how relevant a response is to the user input",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-answer-relevancy",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Answer Relevancy",
+      "url": "https://deepeval.com/docs/metrics-answer-relevancy",
+      "tier": "official-docs",
+      "quote": "The answer relevancy metric uses LLM-as-a-judge to measure the quality of your RAG pipeline's generator",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "lighteval-f1",
+      "publisher": "Hugging Face — Lighteval docs",
+      "title": "Metric List — f1_score",
+      "url": "https://huggingface.co/docs/lighteval/metric-list",
+      "tier": "official-docs",
+      "quote": "Average F1 score in terms of word overlap between the model output and gold (normalisation optional).",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "arize-phoenix-toxicity",
+      "publisher": "Arize — Phoenix docs",
+      "title": "Pre-built Evaluators — Toxicity",
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics",
+      "tier": "official-docs",
+      "quote": "Detect hateful, demeaning, abusive, or threatening text in model outputs or user inputs.",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-toxicity",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Toxicity",
+      "url": "https://deepeval.com/docs/metrics-toxicity",
+      "tier": "official-docs",
+      "quote": "Toxicity targets personal attacks, mockery, hate, dismissiveness, and threats",
+      "accessed": "2026-12-29"
+    },
+    {
+      "id": "deepeval-toxicity-def",
+      "publisher": "Confident AI — DeepEval docs",
+      "title": "Toxicity",
+      "url": "https://deepeval.com/docs/metrics-toxicity",
+      "tier": "official-docs",
+      "quote": "evaluate toxicness in your LLM outputs.",
+      "accessed": "2026-12-29"
     }
   ]
 }

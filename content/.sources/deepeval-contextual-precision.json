@@ -1,0 +1,7 @@
+{
+  "url": "https://deepeval.com/docs/metrics-contextual-precision",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "RAG Contextual Precision LLM-as-a-judge Jev-as-a-judge Single-turn Reference-based RAG Multimodal The contextual precision metric uses LLM-as-a-judge to measure your RAG pipeline's retriever by evaluating whether nodes in your retrieval_context that are relevant to the given input are ranked higher than irrelevant ones. deepeval's contextual precision metric is a self-explaining LLM-Eval"
+}

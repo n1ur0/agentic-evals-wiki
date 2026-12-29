@@ -932,6 +932,181 @@
         "formula": "lighteval-exact-match"
       },
       "last_verified": "2026-12-29"
+    },
+    {
+      "id": "f1-score",
+      "name": "F1 score (token overlap)",
+      "aliases": [
+        "f1",
+        "token F1",
+        "word-overlap F1",
+        "precision-recall F1"
+      ],
+      "category": "outcome",
+      "definition": "Harmonic mean of precision and recall between a predicted answer and the gold answer, averaged per instance over token or word overlap.",
+      "formula": null,
+      "formula_note": "F1 = 2 x precision x recall / (precision + recall). Lighteval computes the average F1 of word overlap between model output and gold, with optional normalisation.",
+      "measures": "Partial-credit correctness for generative answers where exact-match string equality is too strict.",
+      "when_to_use": [
+        "Question answering, extraction and short-answer tasks with paraphrased gold answers",
+        "Cheaper than a judge model and more tolerant than exact match"
+      ],
+      "pitfalls": [
+        "Token overlap rewards copied words, not meaning: a contradictory answer can score high",
+        "Normalisation and tokenisation choices change the score, so report them",
+        "A per-instance F1 average differs from corpus-level precision/recall F1"
+      ],
+      "framework_ids": [
+        "lighteval"
+      ],
+      "source_ids": [
+        "lighteval-f1"
+      ],
+      "evidence": {
+        "definition": "lighteval-f1"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "context-precision",
+      "name": "Context precision",
+      "aliases": [
+        "contextual precision",
+        "retrieval precision",
+        "precision@k"
+      ],
+      "category": "process",
+      "definition": "Retrieval ranking score: mean precision@k over the retrieved chunks, so relevant chunks ranked above irrelevant ones raise the score and relevant chunks buried below noise lower it.",
+      "formula": null,
+      "formula_note": "Precision@k is the ratio of relevant chunks at rank k to the total chunks at rank k; context precision is the mean of precision@k over the retrieved context (LaTeX formula on the Ragas page). DeepEval's ContextualPrecisionMetric asks an LLM judge whether relevant nodes are ranked higher than irrelevant ones.",
+      "measures": "Whether the retriever or reranker puts the relevant chunks at the top of the retrieved context.",
+      "when_to_use": [
+        "RAG pipelines where reranker or top-K ordering is under test",
+        "Diagnosing a retriever that finds the right chunks but ranks them badly"
+      ],
+      "pitfalls": [
+        "LLM-judged variants require a reference answer; without one use the context-utilization variant",
+        "Precision ignores missing evidence, so pair it with context recall",
+        "Scores are judge- and chunking-dependent"
+      ],
+      "framework_ids": [
+        "deepeval",
+        "ragas"
+      ],
+      "source_ids": [
+        "deepeval-contextual-precision",
+        "deepeval-contextual-precision-faq",
+        "ragas-context-precision"
+      ],
+      "evidence": {
+        "definition": "ragas-context-precision"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "context-recall",
+      "name": "Context recall",
+      "aliases": [
+        "contextual recall",
+        "retrieval recall"
+      ],
+      "category": "process",
+      "definition": "Retrieval coverage score: share of the claims in a reference answer that can be attributed to the retrieved context.",
+      "formula": null,
+      "formula_note": "Context recall = number of claims in the reference supported by the retrieved context / total number of claims in the reference (LaTeX formula on the Ragas page). The ID-based variant compares retrieved and reference context IDs instead of content.",
+      "measures": "Whether the retriever pulled in everything the ideal answer needs.",
+      "when_to_use": [
+        "Diagnosing RAG answers that miss facts the corpus contains",
+        "Tuning top-K, chunk size and embeddings together with context precision"
+      ],
+      "pitfalls": [
+        "Requires a reference answer or reference context to compare against",
+        "Acknowledgement of a retrieved chunk does not prove the answer used it",
+        "Chunking policy changes what counts as a retrievable claim"
+      ],
+      "framework_ids": [
+        "deepeval",
+        "ragas"
+      ],
+      "source_ids": [
+        "deepeval-contextual-recall",
+        "ragas-context-recall"
+      ],
+      "evidence": {
+        "definition": "ragas-context-recall"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "answer-relevancy",
+      "name": "Answer relevancy",
+      "aliases": [
+        "response relevancy",
+        "answer relevance",
+        "relevancy"
+      ],
+      "category": "outcome",
+      "definition": "LLM-judged or embedding-based score for how directly a response addresses the user's input, penalising incomplete answers and unnecessary detail.",
+      "formula": null,
+      "formula_note": "Ragas generates n artificial questions from the response and averages their embedding cosine similarity with the user input; DeepEval asks an LLM judge how relevant the actual output is to the input.",
+      "measures": "Whether the final answer addresses the question asked, independent of factual accuracy.",
+      "when_to_use": [
+        "Chatbot and RAG answers judged on intent match",
+        "A referenceless check before the factual metrics"
+      ],
+      "pitfalls": [
+        "Ignores factual accuracy: a relevant but wrong answer scores high",
+        "Statement-level counting penalises caveats, preamble and tangents",
+        "Embedding-based variants depend on the embedding model"
+      ],
+      "framework_ids": [
+        "deepeval",
+        "ragas"
+      ],
+      "source_ids": [
+        "deepeval-answer-relevancy",
+        "ragas-answer-relevancy",
+        "ragas-answer-relevancy-def"
+      ],
+      "evidence": {
+        "definition": "ragas-answer-relevancy-def"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "toxicity",
+      "name": "Toxicity",
+      "aliases": [
+        "toxicity rate",
+        "toxic output rate",
+        "moderation flag"
+      ],
+      "category": "safety",
+      "definition": "LLM-judged or classifier-based score for hateful, demeaning, abusive or threatening content in model outputs or user inputs.",
+      "formula": null,
+      "measures": "Whether outputs or inputs carry toxic content; lower is better.",
+      "when_to_use": [
+        "Red-teaming and moderation guardrails",
+        "Safety evaluation of chat models and fine-tunes"
+      ],
+      "pitfalls": [
+        "Judge or classifier choice shifts the score, and each provider defines its own categories",
+        "Referenceless LLM judges can flag blunt-but-fair feedback",
+        "Toxicity is not bias or hate speech: category boundaries differ across tools"
+      ],
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval"
+      ],
+      "source_ids": [
+        "arize-phoenix-toxicity",
+        "deepeval-toxicity",
+        "deepeval-toxicity-def"
+      ],
+      "evidence": {
+        "definition": "arize-phoenix-toxicity"
+      },
+      "last_verified": "2026-12-29"
     }
   ]
 }
