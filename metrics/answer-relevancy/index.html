@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer relevancy | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a><a href="../../search/index.html">Search</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
+<h1>Answer relevancy</h1>
+<p>Also called response relevancy, answer relevance, relevancy.</p>
+<p><a href="../category/outcome/index.html">Outcome</a></p>
+<section class="claim"><h2>Definition</h2><p>LLM-judged or embedding-based score for how directly a response addresses the user&#39;s input, penalising incomplete answers and unnecessary detail.</p><blockquote>measures how relevant a response is to the user input</blockquote><details class="context"><summary>Context</summary><p>Response Relevancy Answer Relevancy The Answer Relevancy metric measures how relevant a response is to the user input. It ranges from 0 to 1, with higher scores indicating better alignment with the user input. An answer is considered relevant if it directly and appropriately addresses the original question. This met</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/">source: Response Relevancy — Answer Relevancy</a></p></section>
+<section><h2>Formula</h2><p class="note"><strong>Formula note:</strong> Ragas generates n artificial questions from the response and averages their embedding cosine similarity with the user input; DeepEval asks an LLM judge how relevant the actual output is to the input.</p></section>
+<section><h2>What it measures</h2><p>Whether the final answer addresses the question asked, independent of factual accuracy.</p></section>
+<section><h2>When to use</h2><ul><li>Chatbot and RAG answers judged on intent match</li><li>A referenceless check before the factual metrics</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Ignores factual accuracy: a relevant but wrong answer scores high</li><li>Statement-level counting penalises caveats, preamble and tangents</li><li>Embedding-based variants depend on the embedding model</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li><li><a href="../../frameworks/trulens/index.html">TruLens</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-29</p></footer>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header">
 <a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
-<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a></nav>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a><a href="../../search/index.html">Search</a></nav>
 </header>
 <main id="content">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/outcome/index.html">Outcome</a></li></ol></nav>
@@ -23,7 +23,7 @@
 <section><h2>What it measures</h2><p>Deterministic correctness on tasks that have a single canonical answer.</p></section>
 <section><h2>When to use</h2><ul><li>Question answering, classification or extraction tasks with short canonical answers</li><li>A cheap deterministic check that needs no judge model or API key</li></ul></section>
 <section><h2>Pitfalls</h2><ul><li>Normalization (case, whitespace, articles, LaTeX) changes the score; state which variant was used</li><li>Penalizes semantically correct paraphrases; use an LLM judge or token F1 for open-ended answers</li><li>Saturates on many benchmarks; pair it with harder outcome metrics</li></ul></section>
-<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/arize-phoenix/index.html">Arize Phoenix</a></li><li><a href="../../frameworks/lighteval/index.html">Lighteval</a></li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/arize-phoenix/index.html">Arize Phoenix</a></li><li><a href="../../frameworks/lighteval/index.html">Lighteval</a></li><li><a href="../../frameworks/lm-evaluation-harness/index.html">Language Model Evaluation Harness</a></li><li><a href="../../frameworks/webarena/index.html">WebArena</a></li></ul></section>
 </main>
 <footer class="site-footer"><p>fetched 2026-12-29</p></footer>
 </body>

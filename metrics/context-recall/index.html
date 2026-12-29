@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context recall | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a><a href="../../search/index.html">Search</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Context recall</h1>
+<p>Also called contextual recall, retrieval recall.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Retrieval coverage score: share of the claims in a reference answer that can be attributed to the retrieved context.</p><blockquote>Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved.</blockquote><details class="context"><summary>Context</summary><p>Context Recall Context Recall measures how many of the relevant documents (or pieces of information) were successfully retrieved. It focuses on not missing important results. Higher recall means fewer relevant documents were left out. In short, recall is about not missing anything important. Since it is about not missing anythi</p></details><p><a class="source-link" href="https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/">source: Context Recall</a></p></section>
+<section><h2>Formula</h2><p class="note"><strong>Formula note:</strong> Context recall = number of claims in the reference supported by the retrieved context / total number of claims in the reference (LaTeX formula on the Ragas page). The ID-based variant compares retrieved and reference context IDs instead of content.</p></section>
+<section><h2>What it measures</h2><p>Whether the retriever pulled in everything the ideal answer needs.</p></section>
+<section><h2>When to use</h2><ul><li>Diagnosing RAG answers that miss facts the corpus contains</li><li>Tuning top-K, chunk size and embeddings together with context precision</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Requires a reference answer or reference context to compare against</li><li>Acknowledgement of a retrieved chunk does not prove the answer used it</li><li>Chunking policy changes what counts as a retrievable claim</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/deepeval/index.html">DeepEval</a></li><li><a href="../../frameworks/ragas/index.html">Ragas</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-29</p></footer>
+</body>
+</html>

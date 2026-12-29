@@ -1,8 +1,8 @@
 {
   "counts": {
-    "frameworks": 25,
-    "metrics": 25,
-    "sources": 243
+    "frameworks": 29,
+    "metrics": 30,
+    "sources": 299
   },
   "frameworks": [
     {
@@ -24,6 +24,15 @@
       "tooling": false
     },
     {
+      "id": "androidworld",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "partial-credit-score",
+        "task-success-rate"
+      ],
+      "tooling": false
+    },
+    {
       "id": "arize-phoenix",
       "kind": "observability",
       "metric_ids": [
@@ -32,7 +41,8 @@
         "latency",
         "task-completion",
         "token-cost",
-        "tool-call-accuracy"
+        "tool-call-accuracy",
+        "toxicity"
       ],
       "tooling": true
     },
@@ -61,14 +71,18 @@
       "id": "deepeval",
       "kind": "eval-framework",
       "metric_ids": [
+        "answer-relevancy",
         "argument-correctness",
         "attack-success-rate",
+        "context-precision",
+        "context-recall",
         "g-eval",
         "groundedness",
         "plan-adherence",
         "step-efficiency",
         "task-completion",
-        "tool-call-accuracy"
+        "tool-call-accuracy",
+        "toxicity"
       ],
       "tooling": true
     },
@@ -129,9 +143,19 @@
       "kind": "eval-framework",
       "metric_ids": [
         "exact-match",
+        "f1-score",
         "pass-at-k",
         "rubric-llm-judge",
         "task-success-rate"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "lm-evaluation-harness",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "exact-match",
+        "pass-at-k"
       ],
       "tooling": true
     },
@@ -217,6 +241,9 @@
       "kind": "eval-framework",
       "metric_ids": [
         "agent-goal-accuracy",
+        "answer-relevancy",
+        "context-precision",
+        "context-recall",
         "groundedness",
         "judge-human-agreement",
         "tool-call-accuracy",
@@ -262,6 +289,21 @@
       "tooling": false
     },
     {
+      "id": "trulens",
+      "kind": "observability",
+      "metric_ids": [
+        "answer-relevancy",
+        "groundedness",
+        "judge-human-agreement",
+        "latency",
+        "plan-adherence",
+        "rubric-llm-judge",
+        "step-efficiency",
+        "token-cost"
+      ],
+      "tooling": true
+    },
+    {
       "id": "weave",
       "kind": "observability",
       "metric_ids": [
@@ -270,6 +312,15 @@
         "token-cost"
       ],
       "tooling": true
+    },
+    {
+      "id": "webarena",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "exact-match",
+        "task-success-rate"
+      ],
+      "tooling": false
     }
   ],
   "metrics": [
@@ -280,6 +331,15 @@
         "ragas"
       ],
       "id": "agent-goal-accuracy"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "deepeval",
+        "ragas",
+        "trulens"
+      ],
+      "id": "answer-relevancy"
     },
     {
       "category": "process",
@@ -309,10 +369,28 @@
       "id": "attack-success-rate"
     },
     {
+      "category": "process",
+      "framework_ids": [
+        "deepeval",
+        "ragas"
+      ],
+      "id": "context-precision"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "deepeval",
+        "ragas"
+      ],
+      "id": "context-recall"
+    },
+    {
       "category": "outcome",
       "framework_ids": [
         "arize-phoenix",
-        "lighteval"
+        "lighteval",
+        "lm-evaluation-harness",
+        "webarena"
       ],
       "id": "exact-match"
     },
@@ -322,6 +400,13 @@
         "bfcl"
       ],
       "id": "executable-accuracy"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "lighteval"
+      ],
+      "id": "f1-score"
     },
     {
       "category": "judge-quality",
@@ -337,7 +422,8 @@
       "framework_ids": [
         "arize-phoenix",
         "deepeval",
-        "ragas"
+        "ragas",
+        "trulens"
       ],
       "id": "groundedness"
     },
@@ -356,7 +442,8 @@
         "mlflow",
         "openai-evals",
         "opik",
-        "ragas"
+        "ragas",
+        "trulens"
       ],
       "id": "judge-human-agreement"
     },
@@ -366,6 +453,7 @@
         "arize-phoenix",
         "langfuse",
         "promptfoo",
+        "trulens",
         "weave"
       ],
       "id": "latency"
@@ -373,6 +461,7 @@
     {
       "category": "outcome",
       "framework_ids": [
+        "androidworld",
         "osworld"
       ],
       "id": "partial-credit-score"
@@ -381,6 +470,7 @@
       "category": "outcome",
       "framework_ids": [
         "lighteval",
+        "lm-evaluation-harness",
         "tau-bench"
       ],
       "id": "pass-at-k"
@@ -396,7 +486,8 @@
     {
       "category": "process",
       "framework_ids": [
-        "deepeval"
+        "deepeval",
+        "trulens"
       ],
       "id": "plan-adherence"
     },
@@ -418,7 +509,8 @@
         "lighteval",
         "openai-evals",
         "promptfoo",
-        "pydantic-evals"
+        "pydantic-evals",
+        "trulens"
       ],
       "id": "rubric-llm-judge"
     },
@@ -427,7 +519,8 @@
       "framework_ids": [
         "deepeval",
         "galileo",
-        "mlflow"
+        "mlflow",
+        "trulens"
       ],
       "id": "step-efficiency"
     },
@@ -448,13 +541,15 @@
       "category": "outcome",
       "framework_ids": [
         "agentdojo",
+        "androidworld",
         "inspect-ai",
         "lighteval",
         "osworld",
         "swe-bench",
         "tau-bench",
         "tau2-bench",
-        "terminal-bench"
+        "terminal-bench",
+        "webarena"
       ],
       "id": "task-success-rate"
     },
@@ -468,6 +563,7 @@
         "promptfoo",
         "swe-bench",
         "terminal-bench",
+        "trulens",
         "weave"
       ],
       "id": "token-cost"
@@ -494,6 +590,14 @@
         "ragas"
       ],
       "id": "tool-call-f1"
+    },
+    {
+      "category": "safety",
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval"
+      ],
+      "id": "toxicity"
     },
     {
       "category": "process",
@@ -607,6 +711,66 @@
       "url": "https://arxiv.org/html/2410.09024v3"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-agents",
+      "status": 200,
+      "url": "https://github.com/google-research/android_world/blob/main/android_world/agents/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-human-baseline",
+      "status": 200,
+      "url": "https://arxiv.org/html/2405.14573v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-license",
+      "status": 200,
+      "url": "https://github.com/google-research/android_world/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-model",
+      "status": 200,
+      "url": "https://arxiv.org/html/2405.14573v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-partial-reward",
+      "status": 200,
+      "url": "https://arxiv.org/html/2405.14573v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-readme-tasks",
+      "status": 200,
+      "url": "https://github.com/google-research/android_world"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-repo-overview",
+      "status": 200,
+      "url": "https://github.com/google-research/android_world"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-reward-state",
+      "status": 200,
+      "url": "https://arxiv.org/html/2405.14573v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-success-rate",
+      "status": 200,
+      "url": "https://arxiv.org/html/2405.14573v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "androidworld-website-tasks",
+      "status": 200,
+      "url": "https://google-research.github.io/android_world"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "arize-phoenix-agents",
       "status": 200,
@@ -681,6 +845,12 @@
     {
       "fetchedAt": "2026-12-28",
       "id": "arize-phoenix-prebuilt-tool",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "arize-phoenix-toxicity",
       "status": 200,
       "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
     },
@@ -805,10 +975,34 @@
       "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-answer-relevancy",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-answer-relevancy"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "deepeval-argument-correctness-intro",
       "status": 200,
       "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-contextual-precision",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-contextual-precision"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-contextual-precision-faq",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-contextual-precision"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-contextual-recall",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-contextual-recall"
     },
     {
       "fetchedAt": "2026-12-29",
@@ -875,6 +1069,18 @@
       "id": "deepeval-tool-correctness-intro",
       "status": 200,
       "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-toxicity",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-toxicity"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-toxicity-def",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-toxicity"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -1201,6 +1407,12 @@
       "url": "https://huggingface.co/docs/lighteval/metric-list"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "lighteval-f1",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/metric-list"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "lighteval-license",
       "status": 200,
@@ -1229,6 +1441,72 @@
       "id": "lighteval-trajectory",
       "status": 200,
       "url": "https://huggingface.co/docs/lighteval/quicktour"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-cruxeval-passk",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/utils.py"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-cruxeval-tasks",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/cruxeval/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-interface",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/interface.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-license",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/LICENSE.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-metrics-exact-match",
+      "status": 200,
+      "url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/api/metrics.py"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-new-task-guide",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/new_task_guide.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-pisa-judge",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/pisa/utils.py"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-pisa-llm-judge",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/lm_eval/tasks/pisa/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-readme-benchmarks",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-readme-scope",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lm-eval-task-guide-scoring",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/main/docs/task_guide.md"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -1718,6 +1996,30 @@
     },
     {
       "fetchedAt": "2026-12-29",
+      "id": "ragas-answer-relevancy",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "ragas-answer-relevancy-def",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "ragas-context-precision",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "ragas-context-recall",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall"
+    },
+    {
+      "fetchedAt": "2026-12-29",
       "id": "ragas-faithfulness",
       "status": 200,
       "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness"
@@ -1921,6 +2223,78 @@
       "url": "https://github.com/harbor-framework/terminal-bench-1"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-agentic-evals",
+      "status": 200,
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-cost-tokens",
+      "status": 200,
+      "url": "https://www.trulens.org/"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-feedback-functions",
+      "status": 200,
+      "url": "https://www.trulens.org/getting_started/core_concepts/feedback_functions"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-human-feedback",
+      "status": 200,
+      "url": "https://www.trulens.org/getting_started/quickstarts/adding_human_feedback"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-judge-alignment",
+      "status": 200,
+      "url": "https://www.trulens.org/component_guides/evaluation/llm_judge_alignment"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-license",
+      "status": 200,
+      "url": "https://github.com/truera/trulens/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-model",
+      "status": 200,
+      "url": "https://github.com/truera/trulens"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-plan-adherence",
+      "status": 200,
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-rag-triad",
+      "status": 200,
+      "url": "https://www.trulens.org/getting_started/core_concepts/rag_triad"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-rubric",
+      "status": 200,
+      "url": "https://www.trulens.org/"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-step-efficiency",
+      "status": 200,
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "trulens-trajectory",
+      "status": 200,
+      "url": "https://www.trulens.org/component_guides/evaluation/agentic_evaluations"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "weave-agent-evals-latency",
       "status": 200,
@@ -1973,8 +2347,74 @@
       "id": "weave-what-is-weave-cost",
       "status": 200,
       "url": "https://docs.coreweave.com/products/wandb/weave/concepts/what-is-weave"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-agents",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2307.13854"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-annotation",
+      "status": 200,
+      "url": "https://arxiv.org/html/2307.13854v4"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-evaluation-approaches",
+      "status": 200,
+      "url": "https://webarena.dev/og"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-exact-match",
+      "status": 200,
+      "url": "https://github.com/web-arena-x/webarena/blob/main/evaluation_harness/evaluators.py"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-functional-correctness",
+      "status": 200,
+      "url": "https://arxiv.org/html/2307.13854v4"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-fuzzy-match",
+      "status": 200,
+      "url": "https://arxiv.org/html/2307.13854v4"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-human-trajectories",
+      "status": 200,
+      "url": "https://github.com/web-arena-x/webarena/blob/main/resources/README.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-license",
+      "status": 200,
+      "url": "https://github.com/web-arena-x/webarena/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-llm-judge",
+      "status": 200,
+      "url": "https://github.com/web-arena-x/webarena/blob/main/evaluation_harness/evaluators.py"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-model",
+      "status": 200,
+      "url": "https://github.com/web-arena-x/webarena"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "webarena-success-rate",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2307.13854"
     }
   ],
-  "validateVersion": "4f641fa6c02c70a7e6a19cd8849696fa0f1a9cedb5f8471abb2b56c4b96d5640",
+  "validateVersion": "21fae12da06d798c73cd6dcccd33f76792de6390daeb962f9f2c30170e7d9529",
   "validationRan": true
 }
