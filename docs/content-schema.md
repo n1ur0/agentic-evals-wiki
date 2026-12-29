@@ -231,6 +231,23 @@ in the future), `rendering` (`html` | `pdf` | `script-payload` |
 containing the source's normalised quote). Regenerate with
 `npm run fetch:sources`; check read-only with `npm run verify:sources`.
 
+## Perspectives (optional)
+
+`content/perspectives.json` — `{ "perspectives": Perspective[] }` — holds editorial
+pages rendered under `perspectives/<id>/index.html`, linked from the site nav
+only when the file exists and is non-empty. The validator does not cover them;
+`src/render.mjs` fails the build on an invalid id or a link to an unknown
+framework/metric.
+
+Each perspective is `{ id, title, summary, updated?, sections }`. `id` is a
+kebab slug; `updated` is an optional date string. A section is
+`{ heading?, paragraphs?, bullets?, table? }`; a table is `{ head: string[],
+rows: string[][] }`. Text cells may link into the catalogue with
+`[Label](metric:<metric-id>)` or `[Label](fw:<framework-id>)`; every other
+character is rendered as plain text. A perspective page carries no source
+blockquote and is labelled editorial, so it never counts toward the blockquote
+sweep.
+
 ## Rendered-check standard
 
 1. A reader opens the cited source and presses Ctrl-F with no clicks; cite dedicated pages, never tabbed landing pages.
