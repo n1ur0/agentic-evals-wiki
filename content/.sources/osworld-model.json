@@ -1,0 +1,7 @@
+{
+  "url": "https://arxiv.org/html/2404.07972v2",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "h GUI grounding and operational knowledge. Comprehensive analysis using OSWorld provides valuable insights for developing multimodal generalist agents that were not possible with previous benchmarks. Our code, environment, baseline models, and data are publicly available at https://os-world.github.io. 1 Introduction Humans interact with computers to perform essential tasks in the digital realm, including web browsing, video editing, file management, data analysis, an"
+}
