@@ -1512,6 +1512,330 @@
       "accessed": "2026-12-28",
       "tier": "official-docs",
       "quote": "For a managed platform, use Arize AX."
+    },
+    {
+      "id": "bfcl-agents",
+      "publisher": "UC Berkeley — Gorilla blog",
+      "title": "BFCL V3: Multi-Turn & Multi-Step Function Calling",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+      "accessed": "2026-12-29",
+      "tier": "official-blog",
+      "quote": "This setup mimics real-world cases where an AI might need to plan, gather info, and chain several actions together."
+    },
+    {
+      "id": "bfcl-ast-def",
+      "publisher": "UC Berkeley — Gorilla blog",
+      "title": "Berkeley Function-Calling Leaderboard — Function Matching",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+      "accessed": "2026-12-29",
+      "tier": "official-blog",
+      "quote": "The procedure first extracts the function name and verifies that it is consistent with the one in possible answer."
+    },
+    {
+      "id": "bfcl-ast-method",
+      "publisher": "UC Berkeley — Gorilla blog",
+      "title": "Berkeley Function-Calling Leaderboard — Evaluation Metrics",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+      "accessed": "2026-12-29",
+      "tier": "official-blog",
+      "quote": "We use two popular methods to evaluate the accuracy of the model-generated answers: AST evaluation and Executable evaluation."
+    },
+    {
+      "id": "bfcl-exec-def",
+      "publisher": "UC Berkeley — Gorilla blog",
+      "title": "Berkeley Function-Calling Leaderboard — Executable Function Evaluation",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+      "accessed": "2026-12-29",
+      "tier": "official-blog",
+      "quote": "we execute the generated API call to check for response correctness."
+    },
+    {
+      "id": "bfcl-intro",
+      "publisher": "UC Berkeley — Gorilla GitHub repository",
+      "title": "Berkeley Function Calling Leaderboard (BFCL) README",
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "We introduce the Berkeley Function Calling Leaderboard (BFCL)"
+    },
+    {
+      "id": "bfcl-license",
+      "publisher": "UC Berkeley — Gorilla GitHub repository",
+      "title": "ShishirPatil/gorilla LICENSE",
+      "url": "https://github.com/ShishirPatil/gorilla/blob/main/LICENSE",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Version 2.0, January 2004"
+    },
+    {
+      "id": "bfcl-model",
+      "publisher": "UC Berkeley — Gorilla GitHub repository",
+      "title": "Berkeley Function Calling Leaderboard (BFCL) README",
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "BFCL is an open source effort from UC Berkeley and we welcome contributors."
+    },
+    {
+      "id": "bfcl-trajectory",
+      "publisher": "UC Berkeley — Gorilla blog",
+      "title": "BFCL V3: Multi-Turn & Multi-Step Function Calling — Evaluation Metrics",
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+      "accessed": "2026-12-29",
+      "tier": "official-blog",
+      "quote": "evaluation compares the model's execution path against the minimial viable execution result paths as labeled in ground truth."
+    },
+    {
+      "id": "opik-agents",
+      "publisher": "Comet — Opik GitHub repository",
+      "title": "comet-ml/opik README — What is Opik?",
+      "url": "https://github.com/comet-ml/opik",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Deep tracing of LLM calls, conversation logging, and agent activity, with full trace trees for multi-step agents and tool calls."
+    },
+    {
+      "id": "opik-g-eval",
+      "publisher": "Comet — Opik docs",
+      "title": "G-Eval",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/g_eval",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "G-Eval is a task-agnostic LLM-as-a-judge metric that allows you to specify a task description and evaluation criteria."
+    },
+    {
+      "id": "opik-human",
+      "publisher": "Comet — Opik docs",
+      "title": "Annotation Queues",
+      "url": "https://www.comet.com/docs/opik/evaluation/annotation_queues",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "An annotation queue gives them a list of traces or threads to label, in a view that shows each item the way they judge it."
+    },
+    {
+      "id": "opik-license",
+      "publisher": "Comet — Opik GitHub repository",
+      "title": "comet-ml/opik LICENSE",
+      "url": "https://github.com/comet-ml/opik/blob/main/LICENSE",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Version 2.0, January 2004"
+    },
+    {
+      "id": "opik-llm-judge",
+      "publisher": "Comet — Opik docs",
+      "title": "Metrics overview",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/overview",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "delegate scoring to an LLM so you can capture semantic, task-specific, or conversation-level quality signals."
+    },
+    {
+      "id": "opik-model",
+      "publisher": "Comet — Opik GitHub repository",
+      "title": "comet-ml/opik README",
+      "url": "https://github.com/comet-ml/opik",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Apache-2.0 licensed, free to self-host the full platform"
+    },
+    {
+      "id": "opik-overview",
+      "publisher": "Comet — Opik GitHub repository",
+      "title": "comet-ml/opik README",
+      "url": "https://github.com/comet-ml/opik",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Opik is the open-source LLM observability and evaluation platform for AI agent tracing, LLM evaluation, prompt management, and production monitoring."
+    },
+    {
+      "id": "opik-task-completion",
+      "publisher": "Comet — Opik docs",
+      "title": "Agent task completion",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_task_completion",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "reviews an agent run (often a natural-language summary of what happened) and decides whether the high-level objective was met."
+    },
+    {
+      "id": "opik-tool-correctness",
+      "publisher": "Comet — Opik docs",
+      "title": "Agent tool correctness",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_tool_correctness",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "checks if an agent called the right tools with valid arguments and interpreted the outputs accurately."
+    },
+    {
+      "id": "opik-trajectory",
+      "publisher": "Comet — Opik docs",
+      "title": "Trajectory accuracy",
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/trajectory_accuracy",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "checks how closely a ReAct-style agent followed a sensible sequence of thoughts, actions, and observations to achieve the stated goal."
+    },
+    {
+      "id": "pydantic-evals-agentic",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Agentic Evaluators",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "Deterministic, span-based evaluators that grade an agent’s trajectory — the sequence and arguments of tool calls — rather than just its final output."
+    },
+    {
+      "id": "pydantic-evals-arg-quality",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Agentic Evaluators — Argument quality",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "did the tool receive the expected inputs?"
+    },
+    {
+      "id": "pydantic-evals-deterministic",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Agentic Evaluators — What counts as a tool call",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "They are all deterministic, never call an LLM, and are cheap enough to run on every case in every experiment."
+    },
+    {
+      "id": "pydantic-evals-human",
+      "publisher": "Pydantic — Pydantic Logfire docs",
+      "title": "Review AI outputs by hand",
+      "url": "https://pydantic.dev/docs/logfire/evaluate/human-review/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "is a deliberate verdict from someone you trust to judge quality, attached to one end-to-end agent invocation."
+    },
+    {
+      "id": "pydantic-evals-license",
+      "publisher": "Pydantic — pydantic-ai GitHub repository",
+      "title": "pydantic/pydantic-ai LICENSE (pydantic_evals lives in this repository)",
+      "url": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "The MIT License (MIT)"
+    },
+    {
+      "id": "pydantic-evals-llm-judge",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "LLM Judge Deep Dive",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "evaluator uses an LLM to assess subjective qualities of outputs based on a rubric."
+    },
+    {
+      "id": "pydantic-evals-model",
+      "publisher": "Pydantic — Logfire pricing",
+      "title": "Pricing and Plans for Pydantic Logfire",
+      "url": "https://pydantic.dev/pricing",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "One record-based meter covers AI observability, evals, application performance, and infrastructure."
+    },
+    {
+      "id": "pydantic-evals-overview",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Pydantic Evals",
+      "url": "https://pydantic.dev/docs/ai/evals/evals/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "a powerful evaluation framework for systematically testing and evaluating AI systems, from simple LLM calls to complex multi-agent applications."
+    },
+    {
+      "id": "pydantic-evals-tool-coverage",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Agentic Evaluators — Tool coverage",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "did the agent call the specific tools it was supposed to?"
+    },
+    {
+      "id": "pydantic-evals-trajectory-match",
+      "publisher": "Pydantic — Pydantic Evals docs",
+      "title": "Agentic Evaluators — TrajectoryMatch",
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "Compare the actual ordered list of tool names to an expected one, using one of three modes."
+    },
+    {
+      "id": "tau2-agents",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "sierra-research/tau2-bench README",
+      "url": "https://github.com/sierra-research/tau2-bench",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "is a simulation framework for evaluating customer service agents across multiple domains"
+    },
+    {
+      "id": "tau2-dual-control",
+      "publisher": "arXiv — Barres et al. (Sierra, Princeton)",
+      "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (arXiv:2506.07982)",
+      "url": "https://arxiv.org/abs/2506.07982",
+      "accessed": "2026-12-29",
+      "tier": "official-docs",
+      "quote": "Existing benchmarks for conversational AI agents simulate single-control environments, where only the AI agent can use tools to interact with the world, while the user remains a passive information provider."
+    },
+    {
+      "id": "tau2-license",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "sierra-research/tau2-bench LICENSE",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "MIT License"
+    },
+    {
+      "id": "tau2-llm-judge",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "sierra-research/tau2-bench README — Comparing with v1.0.1",
+      "url": "https://github.com/sierra-research/tau2-bench",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Communication checks use a semantic LLM judge instead of substring matching."
+    },
+    {
+      "id": "tau2-model",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "sierra-research/tau2-bench LICENSE",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+    },
+    {
+      "id": "tau2-passk",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "docs/glossary.md — Trial",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/glossary.md",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "is the share of tasks passed in all k trials"
+    },
+    {
+      "id": "tau2-task-success",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "docs/evaluation.md — Task Schema and Evaluation",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "any sequence of tool calls that produces an equivalent DB end state passes the DB check."
+    },
+    {
+      "id": "tau2-trajectory",
+      "publisher": "Sierra — τ²-bench GitHub repository",
+      "title": "docs/evaluation.md — Task Schema and Evaluation",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+      "accessed": "2026-12-29",
+      "tier": "official-repo",
+      "quote": "the listed actions are treated as the assumed-unique correct trajectory"
     }
   ]
 }

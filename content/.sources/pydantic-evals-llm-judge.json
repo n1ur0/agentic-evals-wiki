@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/ai/evals/evaluators/llm-judge/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "LLM Judge Deep Dive The LLMJudge evaluator uses an LLM to assess subjective qualities of outputs based on a rubric. When to Use LLM-as-a-Judge LLM judges are ideal for evaluating qualities that require understanding and judgment: Good Use Cases: Factual accuracy Helpfulness and relevance Tone and style compliance "
+}

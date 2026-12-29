@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/logfire/evaluate/human-review/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Review AI outputs by hand Review an agent run to record a trusted human verdict about whether the result was helpful, safe, or appropriate. A run annotation is a deliberate verdict from someone you trust to judge quality, attached to one end-to-end agent invocation. It can record a pass, neutral, or fail verdict, plus a comment and tags that explain the decision. You can edit a saved annotation. Reviewers often apply a rubric: shared criteria for judging quality"
+}

@@ -314,9 +314,61 @@ ol {
   padding-left: 1.2rem;
 }
 
+.table-wrap {
+  overflow-x: auto;
+  margin: 0.75rem 0 1rem;
+}
+
+.perspective-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.perspective-table th,
+.perspective-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.6rem;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.perspective-table th {
+  font-weight: 600;
+}
+
+.perspective-table a {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+
 @media (max-width: 45rem) {
   .rows > div,
   .toc-cols {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perspective-table,
+  .perspective-table tbody,
+  .perspective-table tr,
+  .perspective-table td {
+    display: block;
+    width: auto;
+  }
+
+  .perspective-table thead {
+    display: none;
+  }
+
+  .perspective-table tr {
+    border-top: 1px solid var(--rule);
+    padding: 0.5rem 0;
+  }
+
+  .perspective-table td {
+    border-top: 0;
+    padding: 0.15rem 0;
   }
 }

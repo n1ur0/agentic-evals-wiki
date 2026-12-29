@@ -78,6 +78,8 @@ for (const name of ['frameworks.json', 'metrics.json', 'sources.json']) {
 const frameworks = readJson(path.join(contentDir, 'frameworks.json')).frameworks || []
 const metrics = readJson(path.join(contentDir, 'metrics.json')).metrics || []
 const sources = readJson(path.join(contentDir, 'sources.json')).sources || []
+const perspectivesPath = path.join(contentDir, 'perspectives.json')
+const perspectives = existsSync(perspectivesPath) ? readJson(perspectivesPath).perspectives || [] : []
 const excerpts = new Map()
 for (const source of sources) {
   const excerptPath = path.join(contentDir, '.sources', `${source.id}.json`)
@@ -103,7 +105,7 @@ const cssFile = path.relative(dist, cssFiles[0]).split(path.sep).join('/')
 let pages
 try {
   pages = renderAll(
-    { frameworks, metrics, sources, excerpts },
+    { frameworks, metrics, sources, excerpts, perspectives },
     { cssFile, normaliseUrl },
   )
 } catch (err) {

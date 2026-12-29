@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/sierra-research/tau2-bench",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "50 reviewed task replacements. The prompts add a language clause and an entity-order rule (keep multi-part values such as addresses in the task's order). The text user simulator gets a persona block. Communication checks use a semantic LLM judge instead of substring matching. The NL-assertion judge is gpt-5.4-mini-2026-03-17 (was gpt-4.1). Name, ID and phone lookups fold case, accents and formatting. Voice defaults: user simulator gpt-5.5 (was gpt-4.1), a 2400-second call"
+}

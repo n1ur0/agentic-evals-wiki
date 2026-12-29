@@ -155,13 +155,14 @@ export function conflictEntries(fw) {
   return entries.filter((entry) => entry && typeof entry === 'object' && !CONFLICT_META_FIELDS.has(entry.field))
 }
 
-function shell({ title, fromFile, cssFile, current, crumbs, main, fetched }) {
+function shell({ title, fromFile, cssFile, current, crumbs, main, fetched, hasPerspectives = false }) {
   const home = relHref(fromFile, 'index.html')
   const sections = [
     ['frameworks', 'Frameworks', relHref(fromFile, 'frameworks/index.html')],
     ['metrics', 'Metrics', relHref(fromFile, 'metrics/index.html')],
     ['sources', 'Sources', relHref(fromFile, 'sources/index.html')],
   ]
+  if (hasPerspectives) sections.push(['perspectives', 'Perspectives', relHref(fromFile, 'perspectives/index.html')])
   const nav = sections
     .map(([key, text, href]) => `<a href="${esc(href)}"${current === key ? ' aria-current="page"' : ''}>${text}</a>`)
     .join('')
@@ -233,6 +234,38 @@ function emptyBlock(href, text) {
   return `<p class="empty">0 entries</p><p><a href="${esc(href)}">${esc(text)}</a></p>`
 }
 
+// Perspective prose links to catalogue entries with a small inline form:
+// [Label](metric:g-eval) or [Label](fw:opik). Targets must resolve to an
+// existing framework or metric page, so a renamed id fails the build instead
+// of leaving a dead link in an editorial page.
+const PERSPECTIVE_LINK = /\[([^\]]+)\]\((fw|metric):([a-z0-9]+(?:-[a-z0-9]+)*)\)/g
+
+function inlineText(text, fromFile, refs) {
+  const source = String(text)
+  let out = ''
+  let last = 0
+  let match
+  PERSPECTIVE_LINK.lastIndex = 0
+  while ((match = PERSPECTIVE_LINK.exec(source))) {
+    out += esc(source.slice(last, match.index))
+    const [, label, kind, id] = match
+    const target = refs[kind].get(id)
+    if (!target) throw new Error(`perspective: unknown ${kind} target ${JSON.stringify(id)}`)
+    out += `<a href="${esc(relHref(fromFile, target))}">${esc(label)}</a>`
+    last = match.index + match[0].length
+  }
+  out += esc(source.slice(last))
+  return out
+}
+
+function perspectiveTable(table, fromFile, refs) {
+  const head = (table.head || []).map((cell) => `<th scope="col">${inlineText(cell, fromFile, refs)}</th>`).join('')
+  const rows = (table.rows || [])
+    .map((row) => `<tr>${row.map((cell) => `<td>${inlineText(cell, fromFile, refs)}</td>`).join('')}</tr>`)
+    .join('')
+  return `<div class="table-wrap"><table class="perspective-table"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`
+}
+
 export function renderAll(data, opts) {
   const cssFile = opts.cssFile
   const normaliseUrl = opts.normaliseUrl
@@ -264,6 +297,9 @@ export function renderAll(data, opts) {
     pages.push({ file, html })
   }
 
+  const perspectives = [...(data.perspectives || [])].sort(byId)
+  const shellFor = (args) => shell({ ...args, hasPerspectives: perspectives.length > 0 })
+
   const homeFile = 'index.html'
   const tocItems = frameworks.length + metrics.length
   const toc = tocItems
@@ -279,7 +315,7 @@ export function renderAll(data, opts) {
       : `<p class="counts">${frameworks.length} frameworks, ${metrics.length} metrics, ${sources.length} sources.</p>`
   add(
     homeFile,
-    shell({
+    shellFor({
       title: 'Agentic Evals Wiki',
       fromFile: homeFile,
       cssFile,
@@ -302,7 +338,7 @@ ${toc}`,
     .join('')
   add(
     fwIndex,
-    shell({
+    shellFor({
       title: 'Frameworks | Agentic Evals Wiki',
       fromFile: fwIndex,
       cssFile,
@@ -325,7 +361,7 @@ ${frameworks.length ? fwList : emptyBlock(relHref(fwIndex, 'index.html'), 'Home'
       .join('')
     add(
       file,
-      shell({
+      shellFor({
         title: `${label(kind)} | Agentic Evals Wiki`,
         fromFile: file,
         cssFile,
@@ -401,7 +437,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
       .join('')
     add(
       file,
-      shell({
+      shellFor({
         title: `${fw.name} | Agentic Evals Wiki`,
         fromFile: file,
         cssFile,
@@ -432,7 +468,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'frameworks/index.html'), 'All f
     .join('')
   add(
     metIndex,
-    shell({
+    shellFor({
       title: 'Metrics | Agentic Evals Wiki',
       fromFile: metIndex,
       cssFile,
@@ -455,7 +491,7 @@ ${metrics.length ? metList : emptyBlock(relHref(metIndex, 'index.html'), 'Home')
       .join('')
     add(
       file,
-      shell({
+      shellFor({
         title: `${label(category)} | Agentic Evals Wiki`,
         fromFile: file,
         cssFile,
@@ -498,7 +534,7 @@ ${rows.length ? list : emptyBlock(relHref(file, 'metrics/index.html'), 'All metr
       : emptyBlock(relHref(file, 'frameworks/index.html'), 'All frameworks')
     add(
       file,
-      shell({
+      shellFor({
         title: `${metric.name} | Agentic Evals Wiki`,
         fromFile: file,
         cssFile,
@@ -551,7 +587,7 @@ ${formula}
     : ''
   add(
     srcFile,
-    shell({
+    shellFor({
       title: 'Sources | Agentic Evals Wiki',
       fromFile: srcFile,
       cssFile,
@@ -562,6 +598,70 @@ ${formula}
 ${sources.length ? `<p class="lede">${groups.size} ${groups.size === 1 ? 'page' : 'pages'}, ${sources.length} quotes.</p>${pdfNote}${groupHtml}` : emptyBlock(relHref(srcFile, 'index.html'), 'Home')}`,
     }),
   )
+
+  if (perspectives.length) {
+    const refs = {
+      fw: new Map(frameworks.map((fw) => [fw.id, `frameworks/${fw.id}/index.html`])),
+      metric: new Map(metrics.map((m) => [m.id, `metrics/${m.id}/index.html`])),
+    }
+    const perIndex = 'perspectives/index.html'
+    const perList = perspectives
+      .map(
+        (p) => `<article class="entry"><h2><a href="${esc(relHref(perIndex, `perspectives/${p.id}/index.html`))}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p><p class="meta">Perspective${p.updated ? ` · updated ${esc(p.updated)}` : ''}</p></article>`,
+      )
+      .join('')
+    add(
+      perIndex,
+      shellFor({
+        title: 'Perspectives | Agentic Evals Wiki',
+        fromFile: perIndex,
+        cssFile,
+        current: 'perspectives',
+        crumbs: crumbNav(perIndex, [{ file: 'index.html', label: 'Home' }]),
+        fetched: maxFetched(sources.map((s) => s.id), excerpts),
+        main: `<h1>Perspectives</h1>
+<p class="lede">How teams can use the catalogue. These pages are editorial: they are not backed by a source quote.</p>
+${perList}`,
+      }),
+    )
+    for (const p of perspectives) {
+      if (!p || typeof p.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id)) {
+        throw new Error(`perspective: invalid id ${JSON.stringify(p && p.id)}`)
+      }
+      const file = `perspectives/${p.id}/index.html`
+      const sections = (p.sections || [])
+        .map((section) => {
+          const parts = ['<section>']
+          if (section.heading) parts.push(`<h2>${esc(section.heading)}</h2>`)
+          for (const para of section.paragraphs || []) parts.push(`<p>${inlineText(para, file, refs)}</p>`)
+          if ((section.bullets || []).length) {
+            parts.push(`<ul>${section.bullets.map((b) => `<li>${inlineText(b, file, refs)}</li>`).join('')}</ul>`)
+          }
+          if (section.table) parts.push(perspectiveTable(section.table, file, refs))
+          parts.push('</section>')
+          return parts.join('\n')
+        })
+        .join('\n')
+      add(
+        file,
+        shellFor({
+          title: `${p.title} | Agentic Evals Wiki`,
+          fromFile: file,
+          cssFile,
+          current: 'perspectives',
+          crumbs: crumbNav(file, [
+            { file: 'index.html', label: 'Home' },
+            { file: perIndex, label: 'Perspectives' },
+          ]),
+          fetched: maxFetched(sources.map((s) => s.id), excerpts),
+          main: `<h1>${esc(p.title)}</h1>
+<p class="lede">${esc(p.summary)}</p>
+<p class="meta">Perspective${p.updated ? ` · updated ${esc(p.updated)}` : ''}. Editorial: claims about products are ours; linked metrics and frameworks point to catalogue entries and their evidence.</p>
+${sections}`,
+        }),
+      )
+    }
+  }
 
   add(
     '404.html',

@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " Evaluating Generated Responses Output Structure (Optional) WandB Evaluation Logging (Alternate) Script Execution for Evaluation Contributing & How to Add New Models Additional Resources Introduction We introduce the Berkeley Function Calling Leaderboard (BFCL), the first comprehensive and executable function call evaluation dedicated to assessing Large Language Models' (LLMs) ability to invoke functions. Unlike previous evaluations, BFCL accounts for vario"
+}

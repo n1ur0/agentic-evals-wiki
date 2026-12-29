@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": " is required to match actions only when RewardType.ACTION is in reward_basis (used in a small subset of banking_knowledge tasks; not used at all in airline / retail / telecom). When that flag is set, the listed actions are treated as the assumed-unique correct trajectory - which is a strong assumption and is why most τ-bench tasks deliberately do not use it. This was a deliberate design choice (see issue #224 and RFC #129 for the discussion). We surface this here so "
+}

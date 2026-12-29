@@ -1,0 +1,7 @@
+{
+  "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "riangle_area', ctx=Load()), args=[], keywords=[ keyword(arg='base', value=Constant(value=10)), keyword(arg='height', value=Constant(value=5)) ] ) ], ctx=Load())) ], type_ignores=[]) Function Matching The procedure first extracts the function name and verifies that it is consistent with the one in possible answer. Here, note that the function name may contain a .. Given that certain models (e.g. OpenAI series) may not support the dots . in their input, we substitute dots with underscores _ in function names wh"
+}

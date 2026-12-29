@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/ai/evals/evals/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Pydantic Evals Pydantic Evals is a powerful evaluation framework for systematically testing and evaluating AI systems, from simple LLM calls to complex multi-agent applications. It grades an agent's final outputs and its trajectory (the sequence and arguments of its tool calls), against datasets in code or, with online evaluation, against a sample of live production traffic."
+}

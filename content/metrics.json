@@ -60,14 +60,16 @@
         "Needs enough trials per task (n ≥ k) to be estimable"
       ],
       "framework_ids": [
-        "tau-bench"
+        "tau-bench",
+        "tau2-bench"
       ],
       "source_ids": [
         "taubench-abstract-inconsistent",
         "taubench-abstract-passk",
         "taubench-paper-passk-def",
         "taubench-paper-passk-formula",
-        "taubench-paper-passk-intro"
+        "taubench-paper-passk-intro",
+        "tau2-passk"
       ],
       "evidence": {
         "definition": "taubench-paper-passk-def",
@@ -101,14 +103,16 @@
         "inspect-ai",
         "lighteval",
         "tau-bench",
-        "terminal-bench"
+        "terminal-bench",
+        "tau2-bench"
       ],
       "source_ids": [
         "agentdojo-arxiv-html-benign-utility",
         "inspect-scorer-reference-accuracy",
         "lighteval-metric-list-accuracy",
         "taubench-paper-pass1",
-        "terminal-bench-trajectory"
+        "terminal-bench-trajectory",
+        "tau2-task-success"
       ],
       "evidence": {
         "definition": "taubench-paper-pass1",
@@ -139,7 +143,8 @@
         "deepeval",
         "langfuse",
         "microsoft-foundry",
-        "weave"
+        "weave",
+        "opik"
       ],
       "source_ids": [
         "arize-phoenix-prebuilt-task-completion",
@@ -147,7 +152,8 @@
         "deepeval-task-completion-selfexplain",
         "langfuse-agent-eval-task-completion",
         "ms-foundry-agent-evaluators-task-completion",
-        "weave-agent-evals-task-completion"
+        "weave-agent-evals-task-completion",
+        "opik-task-completion"
       ],
       "evidence": {
         "definition": "deepeval-task-completion-intro"
@@ -214,7 +220,9 @@
         "deepeval",
         "microsoft-foundry",
         "mlflow",
-        "ragas"
+        "ragas",
+        "opik",
+        "pydantic-evals"
       ],
       "source_ids": [
         "arize-phoenix-prebuilt-tool",
@@ -223,7 +231,9 @@
         "mlflow-tool-correctness",
         "ms-foundry-agent-evaluators-tool-call-accuracy",
         "ragas-agents-tool-call-accuracy",
-        "ragas-agents-tool-call-accuracy-formula"
+        "ragas-agents-tool-call-accuracy-formula",
+        "opik-tool-correctness",
+        "pydantic-evals-tool-coverage"
       ],
       "evidence": {
         "definition": "ragas-agents-tool-call-accuracy",
@@ -253,12 +263,14 @@
       "framework_ids": [
         "bedrock-agentcore-evaluations",
         "deepeval",
-        "promptfoo"
+        "promptfoo",
+        "pydantic-evals"
       ],
       "source_ids": [
         "aws-agentcore-blog-tool-use",
         "deepeval-argument-correctness-intro",
-        "promptfoo-expected-tool-args"
+        "promptfoo-expected-tool-args",
+        "pydantic-evals-arg-quality"
       ],
       "evidence": {
         "definition": "deepeval-argument-correctness-intro"
@@ -382,13 +394,17 @@
       ],
       "framework_ids": [
         "bedrock-agentcore-evaluations",
-        "promptfoo"
+        "promptfoo",
+        "bfcl",
+        "pydantic-evals"
       ],
       "source_ids": [
         "aws-agentcore-blog-trajectory",
         "promptfoo-expected-tool-args",
         "promptfoo-expected-tool-sequence",
-        "promptfoo-expected-trajectory-used"
+        "promptfoo-expected-trajectory-used",
+        "bfcl-trajectory",
+        "pydantic-evals-trajectory-match"
       ],
       "evidence": {
         "definition": "promptfoo-expected-tool-sequence"
@@ -415,14 +431,16 @@
       ],
       "framework_ids": [
         "deepeval",
-        "promptfoo"
+        "promptfoo",
+        "opik"
       ],
       "source_ids": [
         "deepeval-geval-page",
         "geval-arxiv-abstract",
         "mtbench-arxiv-html-position-bias",
         "mtbench-arxiv-html-verbosity-bias",
-        "promptfoo-geval-desc"
+        "promptfoo-geval-desc",
+        "opik-g-eval"
       ],
       "evidence": {
         "definition": "geval-arxiv-abstract"
@@ -494,7 +512,8 @@
         "langfuse",
         "lighteval",
         "openai-evals",
-        "promptfoo"
+        "promptfoo",
+        "pydantic-evals"
       ],
       "source_ids": [
         "giskard-llm-judge",
@@ -502,7 +521,8 @@
         "langfuse-llm-as-a-judge",
         "lighteval-metric-list-llm-judge",
         "openai-evals-build-eval-rubric",
-        "promptfoo-expected-llm-rubric"
+        "promptfoo-expected-llm-rubric",
+        "pydantic-evals-llm-judge"
       ],
       "evidence": {
         "definition": "inspect-scorers-model-graded-qa"
@@ -688,6 +708,99 @@
         "definition": "agentharm-arxiv-abstract-refusal"
       },
       "last_verified": "2026-12-28"
+    },
+    {
+      "id": "ast-accuracy",
+      "name": "AST accuracy (BFCL)",
+      "aliases": [
+        "AST evaluation",
+        "abstract syntax tree accuracy",
+        "AST matching"
+      ],
+      "category": "process",
+      "definition": "Share of generated function calls whose parsed abstract-syntax tree matches a curated answer: function name, required parameters, and parameter types and values, used where execution is not feasible.",
+      "formula": null,
+      "measures": "Correctness of function selection and arguments when generated calls cannot be executed.",
+      "when_to_use": [
+        "Benchmarking function calling in languages or APIs whose calls cannot be executed",
+        "Offline checks against curated possible answers"
+      ],
+      "pitfalls": [
+        "Strict type and string rules make matching brittle",
+        "Depends on curated possible answers and can miss valid alternatives"
+      ],
+      "framework_ids": [
+        "bfcl"
+      ],
+      "source_ids": [
+        "bfcl-ast-def",
+        "bfcl-ast-method"
+      ],
+      "evidence": {
+        "definition": "bfcl-ast-def"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "executable-accuracy",
+      "name": "Executable accuracy (BFCL)",
+      "aliases": [
+        "Executable function evaluation",
+        "executable evaluation"
+      ],
+      "category": "process",
+      "definition": "Share of generated API calls that run and return the expected response: exact, real-time within a tolerance, or structurally matching the ground-truth output.",
+      "formula": null,
+      "measures": "Whether a model's function call executes and yields the correct API result.",
+      "when_to_use": [
+        "Function-calling benchmarks where generated calls can be executed",
+        "Validating argument values against live or mocked APIs"
+      ],
+      "pitfalls": [
+        "Not all functions are executable, so coverage depends on the category",
+        "Live API responses drift, so stored ground truth needs refreshing"
+      ],
+      "framework_ids": [
+        "bfcl"
+      ],
+      "source_ids": [
+        "bfcl-ast-method",
+        "bfcl-exec-def"
+      ],
+      "evidence": {
+        "definition": "bfcl-exec-def"
+      },
+      "last_verified": "2026-12-29"
+    },
+    {
+      "id": "trajectory-accuracy",
+      "name": "Trajectory accuracy (judged)",
+      "aliases": [
+        "TrajectoryAccuracy",
+        "trajectory accuracy"
+      ],
+      "category": "process",
+      "definition": "LLM-judge score of how closely an agent's sequence of thoughts, actions and observations follows a sensible path to the stated goal, with a reason naming missing or misaligned steps.",
+      "formula": null,
+      "measures": "Quality and coherence of an agent's action path, judged rather than exact-matched.",
+      "when_to_use": [
+        "Auditing multi-step or ReAct-style agent traces",
+        "Cases where a valid path may differ from one reference trajectory"
+      ],
+      "pitfalls": [
+        "Judge-based and model-dependent; calibrate against annotator labels",
+        "Rewards plausible-looking steps, so pair it with deterministic checks"
+      ],
+      "framework_ids": [
+        "opik"
+      ],
+      "source_ids": [
+        "opik-trajectory"
+      ],
+      "evidence": {
+        "definition": "opik-trajectory"
+      },
+      "last_verified": "2026-12-29"
     }
   ]
 }

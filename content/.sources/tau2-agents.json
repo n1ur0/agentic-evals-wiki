@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/sierra-research/tau2-bench",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ore 1.0.1 are not comparable on that domain (see the CHANGELOG). Upgrading from τ²-bench? Installation uses uv instead of pip install -e ., and Python >=3.12, <3.14 is required. Overview $\\tau$-bench is a simulation framework for evaluating customer service agents across multiple domains. It supports text-based half-duplex (turn-based) evaluation and voice full-duplex (simultaneous) evaluation using real-time audio APIs. Each domain specifies: A policy that the agent must follow A se"
+}

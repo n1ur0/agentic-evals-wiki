@@ -10,7 +10,7 @@ The build reads `WIKI_CONTENT_DIR` (default `content`) and writes one directory 
 
 ## Content schema
 
-The dataset lives in `content/` (`frameworks.json`, `metrics.json`, `sources.json`, with fetched excerpts in `content/.sources/`). The full data model, including the optional `evidence_note` (framework) and `formula_note` (metric or source) fields, is documented in [`docs/content-schema.md`](docs/content-schema.md). The "sources disagree" aside is the framework's `conflicts` field, not a prose detector: each entry renders one aside (the note, then a link to each cited source), and a framework with no entries renders none.
+The dataset lives in `content/` (`frameworks.json`, `metrics.json`, `sources.json`, with fetched excerpts in `content/.sources/`), plus optional editorial pages in `content/perspectives.json`. The full data model, including the optional `evidence_note` (framework) and `formula_note` (metric or source) fields, is documented in [`docs/content-schema.md`](docs/content-schema.md). The "sources disagree" aside is the framework's `conflicts` field, not a prose detector: each entry renders one aside (the note, then a link to each cited source), and a framework with no entries renders none.
 
 ## Commit identity
 

@@ -1,0 +1,7 @@
+{
+  "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "back-and-forth, asking questions and refining their approach. Multi-step calls (user t0, assistant t1, assistant t2,..) let a model break its response into smaller parts before giving a final answer. This setup mimics real-world cases where an AI might need to plan, gather info, and chain several actions together. Another new twist in BFCL V3 is how we check the model's answers. Instead of dissecting function parameter pairs using AST and matching them in a list of possible answers, we now verify the actual st"
+}

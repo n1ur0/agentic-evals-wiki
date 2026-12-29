@@ -1,0 +1,7 @@
+{
+  "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic/",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "ent quality - did the tool receive the expected inputs? (ArgumentCorrectness) Budget discipline - did the agent finish within a tool-call and/or model-request budget? (MaxToolCalls, MaxModelRequests) They are all deterministic, never call an LLM, and are cheap enough to run on every case in every experiment. ToolCorrectness Assert that the agent called a specific multiset of tools. Repeated names require repeated calls. from pydantic_evals import Case, Dataset from pydantic_evals.evaluators import ToolCo"
+}

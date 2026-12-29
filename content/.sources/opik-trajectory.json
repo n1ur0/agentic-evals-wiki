@@ -1,0 +1,7 @@
+{
+  "url": "https://www.comet.com/docs/opik/evaluation/metrics/trajectory_accuracy",
+  "fetchedAt": "2026-12-29",
+  "rendering": "html",
+  "status": 200,
+  "excerpt": "Evaluation Metrics Trajectory accuracy View as Markdown Trajectory Accuracy TrajectoryAccuracy checks how closely a ReAct-style agent followed a sensible sequence of thoughts, actions, and observations to achieve the stated goal. It is useful for auditing complex workflow agents and reinforcement-learning traces. Auditing an agent run from opik.evaluation.metrics import TrajectoryAccuracy metric = TrajectoryAccuracy() score ="
+}
