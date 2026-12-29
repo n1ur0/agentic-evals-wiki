@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajectory accuracy (judged) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Trajectory accuracy (judged)</h1>
+<p>Also called TrajectoryAccuracy, trajectory accuracy.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>LLM-judge score of how closely an agent&#39;s sequence of thoughts, actions and observations follows a sensible path to the stated goal, with a reason naming missing or misaligned steps.</p><blockquote>checks how closely a ReAct-style agent followed a sensible sequence of thoughts, actions, and observations to achieve the stated goal.</blockquote><details class="context"><summary>Context</summary><p>Evaluation Metrics Trajectory accuracy View as Markdown Trajectory Accuracy TrajectoryAccuracy checks how closely a ReAct-style agent followed a sensible sequence of thoughts, actions, and observations to achieve the stated goal. It is useful for auditing complex workflow agents and reinforcement-learning traces. Auditing an agent run from opik.evaluation.metrics import TrajectoryAccuracy metric = TrajectoryAccuracy() score =</p></details><p><a class="source-link" href="https://www.comet.com/docs/opik/evaluation/metrics/trajectory_accuracy">source: Trajectory accuracy</a></p></section>
+
+<section><h2>What it measures</h2><p>Quality and coherence of an agent&#39;s action path, judged rather than exact-matched.</p></section>
+<section><h2>When to use</h2><ul><li>Auditing multi-step or ReAct-style agent traces</li><li>Cases where a valid path may differ from one reference trajectory</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Judge-based and model-dependent; calibrate against annotator labels</li><li>Rewards plausible-looking steps, so pair it with deterministic checks</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/opik/index.html">Opik</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-29</p></footer>
+</body>
+</html>

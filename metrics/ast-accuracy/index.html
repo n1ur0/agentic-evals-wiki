@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AST accuracy (BFCL) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>AST accuracy (BFCL)</h1>
+<p>Also called AST evaluation, abstract syntax tree accuracy, AST matching.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Share of generated function calls whose parsed abstract-syntax tree matches a curated answer: function name, required parameters, and parameter types and values, used where execution is not feasible.</p><blockquote>The procedure first extracts the function name and verifies that it is consistent with the one in possible answer.</blockquote><details class="context"><summary>Context</summary><p>riangle_area', ctx=Load()), args=[], keywords=[ keyword(arg='base', value=Constant(value=10)), keyword(arg='height', value=Constant(value=5)) ] ) ], ctx=Load())) ], type_ignores=[]) Function Matching The procedure first extracts the function name and verifies that it is consistent with the one in possible answer. Here, note that the function name may contain a .. Given that certain models (e.g. OpenAI series) may not support the dots . in their input, we substitute dots with underscores _ in function names wh</p></details><p><a class="source-link" href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html">source: Berkeley Function-Calling Leaderboard — Function Matching</a></p></section>
+
+<section><h2>What it measures</h2><p>Correctness of function selection and arguments when generated calls cannot be executed.</p></section>
+<section><h2>When to use</h2><ul><li>Benchmarking function calling in languages or APIs whose calls cannot be executed</li><li>Offline checks against curated possible answers</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Strict type and string rules make matching brittle</li><li>Depends on curated possible answers and can miss valid alternatives</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/bfcl/index.html">Berkeley Function Calling Leaderboard (BFCL)</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-29</p></footer>
+</body>
+</html>

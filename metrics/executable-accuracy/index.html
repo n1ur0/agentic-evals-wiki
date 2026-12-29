@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executable accuracy (BFCL) | Agentic Evals Wiki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230f3d56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<a class="home-mark" href="../../index.html">Agentic Evals Wiki</a>
+<nav aria-label="Sections"><a href="../../frameworks/index.html">Frameworks</a><a href="../index.html" aria-current="page">Metrics</a><a href="../../sources/index.html">Sources</a><a href="../../perspectives/index.html">Perspectives</a></nav>
+</header>
+<main id="content">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Metrics</a></li><li><a href="../category/process/index.html">Process</a></li></ol></nav>
+<h1>Executable accuracy (BFCL)</h1>
+<p>Also called Executable function evaluation, executable evaluation.</p>
+<p><a href="../category/process/index.html">Process</a></p>
+<section class="claim"><h2>Definition</h2><p>Share of generated API calls that run and return the expected response: exact, real-time within a tolerance, or structurally matching the ground-truth output.</p><blockquote>we execute the generated API call to check for response correctness.</blockquote><details class="context"><summary>Context</summary><p>proach to evaluation. Failure to find a match across all model outputs for any given possible answer results in a failed evaluation. Executable Function Evaluation ⚙️ In the executable test category, we execute the generated API call to check for response correctness. The evaluation process differs for Non-REST and REST tests due to their distinct characteristics: Executable Function (Non-REST) Evaluation: Execution involves running the specified function and exam</p></details><p><a class="source-link" href="https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html">source: Berkeley Function-Calling Leaderboard — Executable Function Evaluation</a></p></section>
+
+<section><h2>What it measures</h2><p>Whether a model&#39;s function call executes and yields the correct API result.</p></section>
+<section><h2>When to use</h2><ul><li>Function-calling benchmarks where generated calls can be executed</li><li>Validating argument values against live or mocked APIs</li></ul></section>
+<section><h2>Pitfalls</h2><ul><li>Not all functions are executable, so coverage depends on the category</li><li>Live API responses drift, so stored ground truth needs refreshing</li></ul></section>
+<section><h2>Frameworks</h2><ul><li><a href="../../frameworks/bfcl/index.html">Berkeley Function Calling Leaderboard (BFCL)</a></li></ul></section>
+</main>
+<footer class="site-footer"><p>fetched 2026-12-29</p></footer>
+</body>
+</html>

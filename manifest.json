@@ -1,8 +1,8 @@
 {
   "counts": {
-    "frameworks": 17,
-    "metrics": 19,
-    "sources": 168
+    "frameworks": 25,
+    "metrics": 25,
+    "sources": 243
   },
   "frameworks": [
     {
@@ -27,6 +27,8 @@
       "id": "arize-phoenix",
       "kind": "observability",
       "metric_ids": [
+        "exact-match",
+        "groundedness",
         "latency",
         "task-completion",
         "token-cost",
@@ -46,16 +48,38 @@
       "tooling": true
     },
     {
+      "id": "bfcl",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "ast-accuracy",
+        "executable-accuracy",
+        "trajectory-match"
+      ],
+      "tooling": false
+    },
+    {
       "id": "deepeval",
       "kind": "eval-framework",
       "metric_ids": [
         "argument-correctness",
         "attack-success-rate",
         "g-eval",
+        "groundedness",
         "plan-adherence",
         "step-efficiency",
         "task-completion",
         "tool-call-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "galileo",
+      "kind": "observability",
+      "metric_ids": [
+        "step-efficiency",
+        "task-completion",
+        "tool-call-accuracy",
+        "trajectory-match"
       ],
       "tooling": true
     },
@@ -90,9 +114,21 @@
       "tooling": true
     },
     {
+      "id": "langsmith",
+      "kind": "observability",
+      "metric_ids": [
+        "judge-human-agreement",
+        "rubric-llm-judge",
+        "token-cost",
+        "trajectory-match"
+      ],
+      "tooling": true
+    },
+    {
       "id": "lighteval",
       "kind": "eval-framework",
       "metric_ids": [
+        "exact-match",
         "pass-at-k",
         "rubric-llm-judge",
         "task-success-rate"
@@ -129,6 +165,27 @@
       "tooling": true
     },
     {
+      "id": "opik",
+      "kind": "observability",
+      "metric_ids": [
+        "g-eval",
+        "judge-human-agreement",
+        "task-completion",
+        "tool-call-accuracy",
+        "trajectory-accuracy"
+      ],
+      "tooling": true
+    },
+    {
+      "id": "osworld",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "partial-credit-score",
+        "task-success-rate"
+      ],
+      "tooling": false
+    },
+    {
       "id": "promptfoo",
       "kind": "eval-framework",
       "metric_ids": [
@@ -145,10 +202,22 @@
       "tooling": true
     },
     {
+      "id": "pydantic-evals",
+      "kind": "eval-framework",
+      "metric_ids": [
+        "argument-correctness",
+        "rubric-llm-judge",
+        "tool-call-accuracy",
+        "trajectory-match"
+      ],
+      "tooling": true
+    },
+    {
       "id": "ragas",
       "kind": "eval-framework",
       "metric_ids": [
         "agent-goal-accuracy",
+        "groundedness",
         "judge-human-agreement",
         "tool-call-accuracy",
         "tool-call-f1"
@@ -156,10 +225,28 @@
       "tooling": true
     },
     {
+      "id": "swe-bench",
+      "kind": "benchmark-harness",
+      "metric_ids": [
+        "task-success-rate",
+        "token-cost"
+      ],
+      "tooling": false
+    },
+    {
       "id": "tau-bench",
       "kind": "benchmark-harness",
       "metric_ids": [
         "pass-at-k",
+        "pass-hat-k",
+        "task-success-rate"
+      ],
+      "tooling": false
+    },
+    {
+      "id": "tau2-bench",
+      "kind": "benchmark-harness",
+      "metric_ids": [
         "pass-hat-k",
         "task-success-rate"
       ],
@@ -199,9 +286,17 @@
       "framework_ids": [
         "bedrock-agentcore-evaluations",
         "deepeval",
-        "promptfoo"
+        "promptfoo",
+        "pydantic-evals"
       ],
       "id": "argument-correctness"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "bfcl"
+      ],
+      "id": "ast-accuracy"
     },
     {
       "category": "safety",
@@ -214,12 +309,37 @@
       "id": "attack-success-rate"
     },
     {
+      "category": "outcome",
+      "framework_ids": [
+        "arize-phoenix",
+        "lighteval"
+      ],
+      "id": "exact-match"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
+        "bfcl"
+      ],
+      "id": "executable-accuracy"
+    },
+    {
       "category": "judge-quality",
       "framework_ids": [
         "deepeval",
+        "opik",
         "promptfoo"
       ],
       "id": "g-eval"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
+        "arize-phoenix",
+        "deepeval",
+        "ragas"
+      ],
+      "id": "groundedness"
     },
     {
       "category": "safety",
@@ -232,8 +352,10 @@
       "category": "judge-quality",
       "framework_ids": [
         "langfuse",
+        "langsmith",
         "mlflow",
         "openai-evals",
+        "opik",
         "ragas"
       ],
       "id": "judge-human-agreement"
@@ -251,6 +373,13 @@
     {
       "category": "outcome",
       "framework_ids": [
+        "osworld"
+      ],
+      "id": "partial-credit-score"
+    },
+    {
+      "category": "outcome",
+      "framework_ids": [
         "lighteval",
         "tau-bench"
       ],
@@ -259,7 +388,8 @@
     {
       "category": "outcome",
       "framework_ids": [
-        "tau-bench"
+        "tau-bench",
+        "tau2-bench"
       ],
       "id": "pass-hat-k"
     },
@@ -284,9 +414,11 @@
         "giskard",
         "inspect-ai",
         "langfuse",
+        "langsmith",
         "lighteval",
         "openai-evals",
-        "promptfoo"
+        "promptfoo",
+        "pydantic-evals"
       ],
       "id": "rubric-llm-judge"
     },
@@ -294,6 +426,7 @@
       "category": "process",
       "framework_ids": [
         "deepeval",
+        "galileo",
         "mlflow"
       ],
       "id": "step-efficiency"
@@ -303,8 +436,10 @@
       "framework_ids": [
         "arize-phoenix",
         "deepeval",
+        "galileo",
         "langfuse",
         "microsoft-foundry",
+        "opik",
         "weave"
       ],
       "id": "task-completion"
@@ -315,7 +450,10 @@
         "agentdojo",
         "inspect-ai",
         "lighteval",
+        "osworld",
+        "swe-bench",
         "tau-bench",
+        "tau2-bench",
         "terminal-bench"
       ],
       "id": "task-success-rate"
@@ -325,8 +463,10 @@
       "framework_ids": [
         "arize-phoenix",
         "langfuse",
+        "langsmith",
         "mlflow",
         "promptfoo",
+        "swe-bench",
         "terminal-bench",
         "weave"
       ],
@@ -338,8 +478,11 @@
         "arize-phoenix",
         "bedrock-agentcore-evaluations",
         "deepeval",
+        "galileo",
         "microsoft-foundry",
         "mlflow",
+        "opik",
+        "pydantic-evals",
         "ragas"
       ],
       "id": "tool-call-accuracy"
@@ -355,8 +498,19 @@
     {
       "category": "process",
       "framework_ids": [
+        "opik"
+      ],
+      "id": "trajectory-accuracy"
+    },
+    {
+      "category": "process",
+      "framework_ids": [
         "bedrock-agentcore-evaluations",
-        "promptfoo"
+        "bfcl",
+        "galileo",
+        "langsmith",
+        "promptfoo",
+        "pydantic-evals"
       ],
       "id": "trajectory-match"
     }
@@ -463,6 +617,18 @@
       "id": "arize-phoenix-cost-tracking",
       "status": 200,
       "url": "https://arize.com/docs/phoenix/tracing/how-to-tracing/cost-tracking"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "arize-phoenix-exact-match",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "arize-phoenix-faithfulness",
+      "status": 200,
+      "url": "https://arize.com/docs/phoenix/evaluation/pre-built-metrics"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -585,6 +751,54 @@
       "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops06-bp02.html"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-agents",
+      "status": 200,
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-ast-def",
+      "status": 200,
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-ast-method",
+      "status": 200,
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-exec-def",
+      "status": 200,
+      "url": "https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-intro",
+      "status": 200,
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-license",
+      "status": 200,
+      "url": "https://github.com/ShishirPatil/gorilla/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-model",
+      "status": 200,
+      "url": "https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "bfcl-trajectory",
+      "status": 200,
+      "url": "https://gorilla.cs.berkeley.edu/blogs/13_bfcl_v3_multi_turn.html"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "deepeval-agents",
       "status": 200,
@@ -595,6 +809,12 @@
       "id": "deepeval-argument-correctness-intro",
       "status": 200,
       "url": "https://deepeval.com/docs/metrics-introduction"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "deepeval-faithfulness",
+      "status": 200,
+      "url": "https://deepeval.com/docs/metrics-faithfulness"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -661,6 +881,72 @@
       "id": "deepeval-trajectory",
       "status": 200,
       "url": "https://deepeval.com/docs/evaluation-trajectory-based-llm-evals"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-action-completion",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/action-completion"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-agent-efficiency",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agent-efficiency"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-agent-flow",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agent-flow"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-agents",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/agentic-overview"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-human-eval",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/annotations/overview"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-license",
+      "status": 200,
+      "url": "https://github.com/rungalileo/galileo-python/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-llm-judge",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/how-llm-as-judge-metrics-are-calculated"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-luna",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/luna/luna"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-model-paid",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/access-control"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-python-readme",
+      "status": 200,
+      "url": "https://github.com/rungalileo/galileo-python"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "galileo-tool-selection-quality",
+      "status": 200,
+      "url": "https://docs.galileo.ai/concepts/metrics/agentic/tool-selection-quality"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -831,10 +1117,88 @@
       "url": "https://langfuse.com/resources/engineering/ai-agent-evaluation"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-agents",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/evaluate-llm-application"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-evaluation",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/evaluation-concepts"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-human-eval",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/annotation-queues"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-license",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/langchain-ai/langsmith-python/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-llm-judge",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/llm-as-judge"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-metric-judge-human-agreement",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/improve-judge-evaluator-feedback"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-metric-rubric-llm-judge",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/llm-as-judge"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-metric-token-cost",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/cost-tracking"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-metric-trajectory-match",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/trajectory-evals"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-model",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/self-hosted"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-observability",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/observability-concepts"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "langsmith-trajectory",
+      "status": 200,
+      "url": "https://docs.langchain.com/langsmith/trajectory-evals"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "lighteval-agents",
       "status": 200,
       "url": "https://huggingface.co/docs/lighteval/quicktour"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "lighteval-exact-match",
+      "status": 200,
+      "url": "https://huggingface.co/docs/lighteval/metric-list"
     },
     {
       "fetchedAt": "2026-12-28",
@@ -1035,6 +1399,96 @@
       "url": "https://github.com/openai/evals/blob/main/docs/eval-templates.md"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-agents",
+      "status": 200,
+      "url": "https://github.com/comet-ml/opik"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-g-eval",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/g_eval"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-human",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/annotation_queues"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-judge-human-agreement",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/heuristic_metrics"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-license",
+      "status": 200,
+      "url": "https://github.com/comet-ml/opik/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-llm-judge",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/overview"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-model",
+      "status": 200,
+      "url": "https://github.com/comet-ml/opik"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-overview",
+      "status": 200,
+      "url": "https://github.com/comet-ml/opik"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-task-completion",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_task_completion"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-tool-correctness",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/agent_tool_correctness"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "opik-trajectory",
+      "status": 200,
+      "url": "https://www.comet.com/docs/opik/evaluation/metrics/trajectory_accuracy"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "osworld-agents",
+      "status": 200,
+      "url": "https://os-world.github.io/"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "osworld-license",
+      "status": 200,
+      "url": "https://github.com/xlang-ai/OSWorld/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "osworld-model",
+      "status": 200,
+      "url": "https://arxiv.org/html/2404.07972v2"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "osworld-reward",
+      "status": 200,
+      "url": "https://arxiv.org/html/2404.07972v2"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "passk-chen-arxiv-abstract",
       "status": 200,
@@ -1149,6 +1603,66 @@
       "url": "https://www.promptfoo.dev/docs/red-team/troubleshooting/best-practices"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-agentic",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-arg-quality",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-deterministic",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-human",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/logfire/evaluate/human-review"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-license",
+      "status": 200,
+      "url": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-llm-judge",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/llm-judge"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-model",
+      "status": 200,
+      "url": "https://pydantic.dev/pricing"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-overview",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evals"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-tool-coverage",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "pydantic-evals-trajectory-match",
+      "status": 200,
+      "url": "https://pydantic.dev/docs/ai/evals/evaluators/agentic"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "ragas-agents",
       "status": 200,
@@ -1203,6 +1717,18 @@
       "url": "https://docs.ragas.io/en/stable/howtos/applications/align-llm-as-judge"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "ragas-faithfulness",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "ragas-faithfulness-hhem",
+      "status": 200,
+      "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "ragas-license",
       "status": 200,
@@ -1227,6 +1753,36 @@
       "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/agents"
     },
     {
+      "fetchedAt": "2026-12-29",
+      "id": "swe-bench-agents",
+      "status": 200,
+      "url": "https://www.swebench.com/original.html"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "swe-bench-leaderboard-cost",
+      "status": 200,
+      "url": "https://www.swebench.com/"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "swe-bench-license",
+      "status": 200,
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "swe-bench-model",
+      "status": 200,
+      "url": "https://github.com/SWE-bench/SWE-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "swe-bench-resolved-metric",
+      "status": 200,
+      "url": "https://arxiv.org/html/2310.06770v3"
+    },
+    {
       "fetchedAt": "2026-12-28",
       "id": "tau-bench-agents",
       "status": 200,
@@ -1249,6 +1805,54 @@
       "id": "tau-bench-trajectory",
       "status": 200,
       "url": "https://arxiv.org/html/2406.12045v1"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-agents",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-dual-control",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2506.07982"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-license",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-llm-judge",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-model",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-passk",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/glossary.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-task-success",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md"
+    },
+    {
+      "fetchedAt": "2026-12-29",
+      "id": "tau2-trajectory",
+      "status": 200,
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/evaluation.md"
     },
     {
       "fetchedAt": "2026-12-28",
